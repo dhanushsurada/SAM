@@ -486,6 +486,18 @@ class DeviceRegistry:
             if cur.rowcount:
                 logger.info(f"Cleaned up {cur.rowcount} expired pairing token(s)")
 
+    def remove_revoked_and_expired(self) -> int:
+        """Removes expired pairing tokens and revoked historical rows."""
+        with sqlite3.connect(DEVICES_DB_PATH) as conn:
+            now = datetime.now().isoformat()
+            cur = conn.execute(
+                "DELETE FROM devices WHERE status = 'revoked' OR "
+                "(status = 'awaiting_redemption' AND token_expires_at < ?)",
+                (now,)
+            )
+            conn.commit()
+            return int(cur.rowcount or 0)
+
     @staticmethod
     def db_path() -> Path:
         return DEVICES_DB_PATH

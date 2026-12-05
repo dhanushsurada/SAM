@@ -170,11 +170,13 @@ SETTINGS_EDITABLE_FIELDS = {
     "embedding_model", "founder_mode_enabled", "founder_mode_llm_capture",
     "founder_mode_classifier_model", "founder_mode_min_confidence_to_show",
     "planner_model", "reflection_model", "allow_risky_terminal_commands",
-    "telegram_bot_token", "telegram_bot_username", "incognito", "log_level",
+    "telegram_bot_token", "telegram_bot_username",
+    "whatsapp_phone_number", "whatsapp_phone_number_id", "whatsapp_access_token", "whatsapp_verify_token",
+    "incognito", "log_level",
     "license_enforcement_enabled", "api_auth_token",
 }
 SETTINGS_READ_ONLY_FIELDS = {"api_host", "api_port"}
-SETTINGS_SECRET_FIELDS = {"telegram_bot_token", "api_auth_token"}
+SETTINGS_SECRET_FIELDS = {"telegram_bot_token", "whatsapp_access_token", "api_auth_token"}
 SETTINGS_SESSION_ONLY_FIELDS = {"incognito"}
 
 

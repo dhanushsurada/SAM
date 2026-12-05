@@ -185,6 +185,8 @@ fn main() {
             runtime::ollama_status,
             runtime::ollama_start,
             runtime::open_ollama_download,
+            runtime::open_external_url,
+            runtime::open_macos_privacy_pane,
             runtime::runtime_repair_configuration,
             runtime::setup_state_get,
             runtime::setup_state_set,

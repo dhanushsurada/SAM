@@ -192,11 +192,12 @@ class Settings:
     detected_platform: str = PLATFORM
 
     def __post_init__(self):
-        # Allow test subclasses or custom subclasses to preserve class-level attribute overrides
-        for k, v in self.__class__.__dict__.items():
-            if not k.startswith("_") and not callable(v):
-                setattr(self, k, v)
         self._load_yaml()
+        # Allow test subclasses or custom subclasses to preserve class-level attribute overrides
+        if self.__class__ is not Settings:
+            for k, v in self.__class__.__dict__.items():
+                if not k.startswith("_") and not callable(v) and not isinstance(v, staticmethod):
+                    setattr(self, k, v)
         self._detect_hardware()
         self._select_model()
 
@@ -269,6 +270,7 @@ class Settings:
             self.primary_model = "qwen2.5:7b"
 
     def save(self):
+        SAM_DATA_DIR.mkdir(parents=True, exist_ok=True)
         data = {
             k: v for k, v in self.__dict__.items()
             if not k.startswith("_") and not callable(v) and not isinstance(v, staticmethod)

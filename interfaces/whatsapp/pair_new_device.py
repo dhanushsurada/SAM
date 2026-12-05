@@ -27,13 +27,16 @@ def generate_whatsapp_pairing_link(phone_number: str = "") -> dict:
     
     if clean_bot:
         deep_link = f"https://wa.me/{clean_bot}?text=/start%20{token}"
+        instructions = f"Open WhatsApp link or send '/start {token}' to +{clean_bot}."
     else:
-        deep_link = f"Send '/start {token}' to your SAM WhatsApp bot number."
+        deep_link = None
+        instructions = f"Configure your WhatsApp Bot Phone Number first, or send '/start {token}' to your WhatsApp bot number."
 
     return {
         "channel": "whatsapp",
         "token": token,
         "deep_link": deep_link,
+        "instructions": instructions,
         "bot_phone": clean_bot or None
     }
 

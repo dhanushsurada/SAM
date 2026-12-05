@@ -10,8 +10,11 @@ and seamless multi-device task handoff across:
 """
 
 import logging
+import platform
+import socket
 import time
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Dict, List, Optional, Any
 
 from connect.core.device_registry import DeviceRegistry, DIRECT_CHANNEL
@@ -59,15 +62,20 @@ class DeviceFabric:
         nodes: List[Dict[str, Any]] = []
 
         # 1. Host Desktop Node
+        host_name = socket.gethostname() or "Host SAM"
+        os_name = platform.system() or "Desktop"
+        host_label = f"Host SAM ({os_name})"
         nodes.append({
+            "node_id": "desktop_primary",
             "device_id": "desktop_primary",
-            "name": "Host SAM (macOS)",
+            "name": host_label,
+            "device_name": host_label,
             "device_type": "desktop",
             "channel": "local",
             "is_online": True,
             "capabilities": ["browser", "terminal", "documents", "device-control", "model-inference", "voice"],
             "last_seen": time.time(),
-            "metadata": {"role": "coordinator", "status": "active"}
+            "metadata": {"role": "coordinator", "status": "active", "hostname": host_name}
         })
 
         # 2. Registered Trusted Devices from Registry
@@ -89,10 +97,14 @@ class DeviceFabric:
 
             caps = list(d.get("capabilities", {}).keys()) if isinstance(d.get("capabilities"), dict) else []
             is_online = d.get("connection_state") == "online" or channel in ("telegram", "whatsapp")
+            ext_id = d.get("external_id") or str(d.get("id"))
+            label = d.get("device_name") or f"{dtype.capitalize()} Node"
 
             nodes.append({
-                "device_id": d.get("external_id") or str(d.get("id")),
-                "name": d.get("device_name") or f"{dtype.capitalize()} Node",
+                "node_id": ext_id,
+                "device_id": ext_id,
+                "name": label,
+                "device_name": label,
                 "device_type": dtype,
                 "channel": channel,
                 "is_online": is_online,
@@ -104,12 +116,25 @@ class DeviceFabric:
                 }
             })
 
+        clipboard_ts = datetime.fromtimestamp(self._clipboard.updated_at).isoformat() if self._clipboard.updated_at else ""
         return {
+            "hub": {
+                "id": "desktop_primary",
+                "name": host_name,
+                "platform": f"{os_name} ({platform.machine() or 'local'})",
+                "protocol_version": "2.1",
+                "status": "online",
+            },
             "total_nodes": len(nodes),
             "online_nodes": sum(1 for n in nodes if n["is_online"]),
             "nodes": nodes,
             "active_flows": len(self._active_matter_flows),
-            "clipboard_synced_at": self._clipboard.updated_at
+            "clipboard_synced_at": self._clipboard.updated_at,
+            "shared_clipboard": {
+                "has_content": bool(self._clipboard.content),
+                "source": self._clipboard.source_device_id,
+                "updated_at": clipboard_ts,
+            },
         }
 
     # ─── Cross-Device Shared Clipboard ────────────────────────────────────
@@ -125,6 +150,7 @@ class DeviceFabric:
         logger.info(f"Shared clipboard updated from {source_device_id} ({len(content)} chars)")
         return {
             "synced": True,
+            "length": len(content),
             "updated_at": self._clipboard.updated_at,
             "source": source_device_id
         }

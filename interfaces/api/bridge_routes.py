@@ -2,7 +2,7 @@
 SAM Interfaces — API — Omnichannel Bridge & Apple iOS Routes
 
 Provides HTTP endpoints for:
-1. Omnichannel Bridge status, control & pairing (Telegram, WhatsApp, Android, iOS)
+1. Omnichannel Bridge status, control, inline config & pairing (Telegram, WhatsApp, Android, iOS)
 2. WhatsApp Webhook (GET verification challenge & POST events)
 3. Apple iOS Siri & Action Button API (/api/ios/shortcut)
 4. Apple Shortcuts template & setup config
@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 
 from connect.bridges.omnichannel_manager import get_bridge_manager
 from connect.bridges.apple_ios.shortcuts_bridge import IOSShortcutRequest
+from interfaces.api.connect_routes import require_local_caller
 
 logger = logging.getLogger("SAM.API.BridgeRoutes")
 
@@ -38,20 +39,43 @@ class ClipboardPayload(BaseModel):
 
 
 class BroadcastRequest(BaseModel):
-    text: str
+    text: Optional[str] = None
+    message: Optional[str] = None
     channels: Optional[List[str]] = None
+
+
+class BridgeConfigRequest(BaseModel):
+    telegram_bot_token: Optional[str] = None
+    telegram_bot_username: Optional[str] = None
+    whatsapp_phone_number: Optional[str] = None
+    whatsapp_phone_number_id: Optional[str] = None
+    whatsapp_access_token: Optional[str] = None
+    whatsapp_verify_token: Optional[str] = None
 
 
 # ─── Omnichannel Status & Control ──────────────────────────────────────────
 
-@router.get("/api/bridges/status")
+@router.get("/api/bridges/status", dependencies=[Depends(require_local_caller)])
 def get_bridges_status():
     """Returns real-time status of all messaging and phone companion bridges."""
     mgr = get_bridge_manager()
     return mgr.get_status()
 
 
-@router.post("/api/bridges/{channel}/start")
+@router.post("/api/bridges/{channel}/config", dependencies=[Depends(require_local_caller)])
+def configure_bridge(channel: str, req: BridgeConfigRequest):
+    """Updates bridge credentials/configuration directly from Connect & Bridges."""
+    mgr = get_bridge_manager()
+    updates = req.model_dump(exclude_none=True)
+    if not updates:
+        raise HTTPException(status_code=422, detail="Provide at least one configuration field")
+    res = mgr.update_channel_config(channel.lower(), updates)
+    if not res.get("success"):
+        raise HTTPException(status_code=400, detail=res.get("error", "Failed to save configuration"))
+    return res
+
+
+@router.post("/api/bridges/{channel}/start", dependencies=[Depends(require_local_caller)])
 def start_bridge(channel: str):
     """Starts a specific bridge (e.g. telegram, whatsapp)."""
     mgr = get_bridge_manager()
@@ -61,16 +85,16 @@ def start_bridge(channel: str):
     return res
 
 
-@router.post("/api/bridges/{channel}/stop")
+@router.post("/api/bridges/{channel}/stop", dependencies=[Depends(require_local_caller)])
 def stop_bridge(channel: str):
     """Stops a specific bridge."""
     mgr = get_bridge_manager()
     return mgr.stop_channel(channel.lower())
 
 
-@router.post("/api/bridges/{channel}/pair")
+@router.post("/api/bridges/{channel}/pair", dependencies=[Depends(require_local_caller)])
 def generate_channel_pairing(channel: str, request: Request):
-    """Generates pairing code, deep link, or QR payload for any channel."""
+    """Generates pairing code, deep link, or setup payload for any channel."""
     mgr = get_bridge_manager()
     host_url = str(request.base_url).rstrip("/")
     res = mgr.generate_pairing_info(channel.lower(), host_url=host_url)
@@ -79,11 +103,22 @@ def generate_channel_pairing(channel: str, request: Request):
     return res
 
 
-@router.post("/api/bridges/broadcast")
+@router.post("/api/bridges/broadcast", dependencies=[Depends(require_local_caller)])
 def broadcast_announcement(req: BroadcastRequest):
     """Dispatches a message simultaneously across connected Telegram, WhatsApp, and companion channels."""
+    content = (req.text or req.message or "").strip()
+    if not content:
+        raise HTTPException(status_code=422, detail="Broadcast message text cannot be empty")
     mgr = get_bridge_manager()
-    return mgr.broadcast_message(req.text, channels=req.channels)
+    return mgr.broadcast_message(content, channels=req.channels)
+
+
+@router.post("/api/bridges/devices/cleanup", dependencies=[Depends(require_local_caller)])
+def cleanup_stale_bridge_devices():
+    """Removes expired pairing tokens and already-revoked rows."""
+    mgr = get_bridge_manager()
+    removed = mgr.registry.remove_revoked_and_expired()
+    return {"removed": removed}
 
 
 # ─── WhatsApp Webhook ──────────────────────────────────────────────────────
@@ -134,19 +169,22 @@ def execute_ios_shortcut(req: ShortcutInput):
     return res.to_dict()
 
 
-@router.get("/api/ios/shortcut/config")
-def get_ios_shortcut_config(request: Request):
+@router.get("/api/ios/shortcut/config", dependencies=[Depends(require_local_caller)])
+def get_ios_shortcut_config(request: Request, base_url: Optional[str] = None):
     """
     Returns the ready-to-use Apple Shortcuts definition and 1-click import payload.
     """
+    from connect.bridges.omnichannel_manager import _resolve_lan_host_url
     mgr = get_bridge_manager()
-    host_url = str(request.base_url).rstrip("/")
+    raw_url = (base_url or str(request.base_url)).rstrip("/")
+    api_port = int(getattr(mgr.settings, "api_port", 8420) or 8420)
+    host_url = _resolve_lan_host_url(raw_url, api_port)
     return mgr.apple_ios.generate_apple_shortcut_definition(host_url=host_url)
 
 
 # ─── Device Fabric & Shared Clipboard ──────────────────────────────────────
 
-@router.get("/api/fabric/topology")
+@router.get("/api/fabric/topology", dependencies=[Depends(require_local_caller)])
 def get_fabric_topology():
     """Returns the unified multi-device mesh topology (Desktop, Android, iPhone, Telegram, WhatsApp)."""
     mgr = get_bridge_manager()

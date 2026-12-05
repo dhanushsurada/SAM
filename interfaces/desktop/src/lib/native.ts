@@ -235,6 +235,28 @@ export function openOllamaDownload(): Promise<string> {
   return invokeNative<string>("open_ollama_download");
 }
 
+export async function openExternalUrl(url: string): Promise<void> {
+  if (!url.startsWith("https://") && !url.startsWith("http://")) {
+    throw new Error("Only http:// and https:// URLs can be opened externally.");
+  }
+  if (isNative()) {
+    const { invoke } = await import("@tauri-apps/api/core");
+    await invoke<void>("open_external_url", { url });
+    return;
+  }
+  if (typeof window !== "undefined") {
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+}
+
+export type MacosPrivacyPane = "screen" | "accessibility" | "microphone" | "automation";
+
+export async function openMacosPrivacyPane(pane: MacosPrivacyPane): Promise<void> {
+  if (!isNative()) return;
+  const { invoke } = await import("@tauri-apps/api/core");
+  await invoke<void>("open_macos_privacy_pane", { pane });
+}
+
 export function repairRuntimeConfiguration(): Promise<void> {
   return invokeNative<void>("runtime_repair_configuration");
 }

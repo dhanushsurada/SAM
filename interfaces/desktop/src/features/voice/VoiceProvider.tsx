@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from "react";
 import { TERMINAL_PHASES } from "@/api/types";
 import { blobToBase64 } from "@/lib/file";
+import { isNative, runtimeApiBaseUrl } from "@/lib/native";
 import { speechService } from "@/services/speech";
 import { useTaskSession } from "@/stores/taskSession";
 import { createAudioPlayer, getVoiceAudioConfig, setVoiceAudioConfig } from "./player";
@@ -545,7 +546,8 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     if (!wakeWordEnabled || state.kind !== "idle") return;
     const interval = setInterval(async () => {
       try {
-        const res = await fetch("http://127.0.0.1:8420/api/voice/wake-status");
+        const base = isNative() ? (await runtimeApiBaseUrl()).replace(/\/$/, "") : "";
+        const res = await fetch(`${base}/api/voice/wake-status`);
         if (!res.ok) return;
         const data = await res.json();
         if (data.detected && data.timestamp > lastWakeTimestamp.current) {

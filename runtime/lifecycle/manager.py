@@ -175,6 +175,9 @@ class SAMRuntime:
         try:
             log_path.parent.mkdir(parents=True, exist_ok=True)
             proc_env = dict(os.environ)
+            # Keep bundled .app source trees free of newly generated .pyc files,
+            # which otherwise invalidate macOS sealed bundle code signatures.
+            proc_env["PYTHONDONTWRITEBYTECODE"] = "1"
             py_paths = []
             _cur = Path(__file__).resolve().parent
             _bundled_pkgs = None
@@ -282,6 +285,14 @@ class SAMRuntime:
                         connection.request("GET", path)
                         response = connection.getresponse()
                         if response.status < 500:
+                            # Confirm our freshly spawned process didn't immediately crash on
+                            # port collision (Errno 48) while polling an existing listener.
+                            time.sleep(0.15)
+                            if proc.poll() is not None:
+                                return False, (
+                                    f"{spec.name} exited during startup (code {proc.returncode}). "
+                                    f"Output:\n{self._read_tail_if_exited(proc, log_path=log_path)}"
+                                )
                             return True, f"{spec.name} is ready (pid {proc.pid})."
                     finally:
                         connection.close()

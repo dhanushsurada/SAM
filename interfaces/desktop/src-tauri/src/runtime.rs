@@ -253,6 +253,9 @@ fn api_base_url() -> Result<String, String> {
 fn run_sam_cli(args: &[&str]) -> Result<Value, String> {
     let config = runtime_config()?;
     let mut cmd = Command::new(&config.python);
+    // Avoid writing .pyc files inside signed macOS .app resource trees.
+    cmd.arg("-B");
+    cmd.env("PYTHONDONTWRITEBYTECODE", "1");
     cmd.arg(&config.sam_cli);
     cmd.args(args);
     cmd.arg("--json");
@@ -357,6 +360,35 @@ fn open_url(url: &str) -> Result<(), String> {
     #[cfg(all(unix, not(target_os = "macos")))]
     let result = Command::new("xdg-open").arg(url).spawn();
     result.map(|_| ()).map_err(|e| format!("Could not open {url}: {e}"))
+}
+
+#[tauri::command]
+pub fn open_external_url(url: String) -> Result<(), String> {
+    let trimmed = url.trim();
+    if !trimmed.starts_with("https://") && !trimmed.starts_with("http://") {
+        return Err("Only http:// or https:// URLs can be opened externally".to_string());
+    }
+    open_url(trimmed)
+}
+
+#[tauri::command]
+pub fn open_macos_privacy_pane(pane: String) -> Result<(), String> {
+    #[cfg(target_os = "macos")]
+    {
+        let target = match pane.trim() {
+            "screen" => "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture",
+            "accessibility" => "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility",
+            "microphone" => "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone",
+            "automation" => "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation",
+            other => return Err(format!("Unsupported privacy pane: {other}")),
+        };
+        open_url(target)
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = pane;
+        Err("macOS Privacy Settings panes are only available on macOS".to_string())
+    }
 }
 
 /// Windows: download Ollama's official installer, require a valid
