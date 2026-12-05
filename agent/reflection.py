@@ -23,6 +23,8 @@ import json
 import logging
 import sqlite3
 import requests
+
+from core.ollama_client import post_ollama_without_thinking
 from datetime import datetime
 from pathlib import Path
 from typing import List, Dict, Optional
@@ -117,9 +119,10 @@ class ReflectionEngine:
             prompt = REFLECTION_PROMPT.format(
                 task=task[:500], steps_text=steps_text[:1500], outcome=(outcome or "")[:300]
             )
-            r = requests.post(
+            r = post_ollama_without_thinking(
+                requests.post,
                 f"{self.settings.ollama_host}/api/generate",
-                json={
+                {
                     "model": model,
                     "prompt": prompt,
                     "stream": False,

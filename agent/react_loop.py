@@ -12,6 +12,7 @@ from typing import Optional, Dict, Any
 from agent import planner
 from agent.reflection import ReflectionEngine
 from agent.verifier import Verifier
+from runtime.macos_permissions import is_permission_failure
 
 logger = logging.getLogger("SAM.Agent")
 
@@ -521,23 +522,32 @@ class ReactLoop:
 
             current_input = f"Observation from last step: {observation}"
             if not verified["success"]:
+                if is_permission_failure(observation):
+                    logger.warning("Aborting task immediately due to OS permission denial")
+                    self._safe_reflect(task, observations, observation)
+                    return TaskOutcome(observation, STATUS_FAILED)
                 current_input += (
                     "\n\nThat did not verify as successful even after a retry. Do not "
                     "just repeat the same action — re-check what's actually on screen "
                     "and choose a different approach, or say there's nothing more you "
                     "can do if no reasonable alternative exists.")
             else:
-                # Fast finish for self-contained direct actions (e.g. YouTube playback, screenshot, app launch/close)
+                # Fast finish for self-contained direct actions (e.g. YouTube playback, screenshot, app launch/close, direct browser_tabs)
+                payload = response.action_payload or {}
                 is_direct_action = (
-                    (response.action_payload and (
-                        response.action_payload.get("use_system_browser")
-                        or response.action_payload.get("destination") == "desktop"
-                        or response.action_payload.get("type") in ("close_app", "screenshot")
-                    ))
+                    bool(
+                        payload.get("use_system_browser")
+                        or payload.get("direct")
+                        or payload.get("destination") == "desktop"
+                        or payload.get("type") in ("close_app", "screenshot")
+                    )
                     or (response.action == "launch_app")
                 )
                 if is_direct_action:
-                    completion_text = response.text or observation
+                    if payload.get("type") in ("browser_tabs", "screenshot"):
+                        completion_text = observation or response.text
+                    else:
+                        completion_text = response.text or observation
                     self._safe_reflect(task, observations, completion_text)
                     return TaskOutcome(completion_text, STATUS_SUCCESS)
 
@@ -667,6 +677,11 @@ class ReactLoop:
                 except Exception as e:
                     logger.debug(f"on_step callback failed: {e}")
             logger.info(f"Planned step {planned_step['step']}/{len(plan)}: {observation[:100]}")
+
+            if not success and is_permission_failure(observation):
+                logger.warning("Aborting planned task immediately due to OS permission denial")
+                self._safe_reflect(task, observations, observation)
+                return TaskOutcome(observation, STATUS_FAILED)
 
             if not success and recovery_replans < 2:
                 # Reassess only after a verified failure. A successful step
@@ -907,12 +922,28 @@ class ReactLoop:
             controller.close_app(app)
             return f"Closed {app}."
 
+        elif action_type == "browser_tabs":
+            browser = payload.get("app") or payload.get("browser") or "auto"
+            return controller.get_browser_tabs(browser)
+
         return f"Unknown control action: {action_type}"
 
     def _execute_browser(self, payload: Dict) -> str:
         url = payload.get("url", "")
+        urls = [u for u in (payload.get("urls") or []) if isinstance(u, str) and u.strip()]
         task = payload.get("task", "")
         use_system_browser = payload.get("use_system_browser", False)
+        if use_system_browser and len(urls) > 1:
+            import webbrowser
+            opened = []
+            for item_url in urls:
+                try:
+                    webbrowser.open(item_url)
+                    opened.append(item_url)
+                except Exception as e:
+                    logger.warning(f"Could not open URL {item_url}: {e}")
+            if opened:
+                return "Opened in default browser:\n" + "\n".join(f"- {u}" for u in opened)
         # Direct system browser launch for media and direct user navigation (avoids slow test sandboxes)
         if use_system_browser or "youtube.com" in url or "spotify.com" in url:
             import webbrowser

@@ -282,6 +282,13 @@ def environment_report():
     })
 
 
+@app.get("/api/permissions", dependencies=[Depends(require_local_caller)])
+def permissions_report():
+    """Read-only live macOS permission and bundle-signature status for SAM Core."""
+    from runtime.macos_permissions import check_macos_permissions
+    return check_macos_permissions()
+
+
 @app.post("/api/environment/repair", dependencies=[Depends(require_local_caller)])
 def repair_environment(request: EnvironmentRepairRequest):
     """Install explicitly selected manifest groups into the active runtime."""

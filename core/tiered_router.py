@@ -38,30 +38,30 @@ class RouteDecision:
 
 # Instant greeting responses (sub-millisecond conversational replies)
 GREETING_RESPONSES = {
-    "hi": "Hey! I'm SAM, your personal AI assistant. What would you like to do?",
-    "hello": "Hello! I'm SAM. How can I help you today?",
-    "hey": "Hey there! Ready to help. What's on your mind?",
-    "hey sam": "Hey! I'm listening. What do you need?",
-    "heysam": "Hey! I'm here. How can I help?",
-    "hi sam": "Hi! Ready when you are.",
-    "hello sam": "Hello! What can I do for you?",
-    "good morning": "Good morning! Ready for today's tasks.",
-    "good afternoon": "Good afternoon! How can I assist you?",
-    "good evening": "Good evening! What can I help you with?",
-    "what's up": "All systems nominal! What's up with you?",
-    "whats up": "All systems nominal! What's up with you?",
-    "sup": "Ready when you are. What's the plan?",
-    "how are you": "Running smooth and fast! What can I do for you?",
-    "how are you doing": "Doing great, fully local and ready. What do you need?",
-    "who are you": "I'm SAM, your personal sovereign AI assistant. I run fully on your machine to manage tasks, execute commands, control your apps, and assist you.",
-    "what is your name": "My name is SAM — your Sovereign AI Manager.",
-    "who made you": "I was created by Dhanush as a personal AI assistant.",
-    "what can you do": "I can launch and close apps, play music and videos on YouTube, search the web, calculate math, take screenshots, manage files, and coordinate tasks with your phone.",
-    "thanks": "You got it! Let me know if you need anything else.",
-    "thank you": "Glad to help! Anything else on your mind?",
-    "bye": "Goodbye! Just say 'Hey SAM' whenever you need me.",
-    "goodbye": "See you later! Have a great day.",
-    "help": "You can ask me to open or close apps (e.g. 'open Chrome', 'close Safari'), play songs ('play aya sher on youtube'), take screenshots ('take a screenshot on desktop'), solve math, or answer questions."
+    "hi": "Hey! What would you like to work on?",
+    "hello": "Hello! How can I help?",
+    "hey": "Hey there — what can I help with?",
+    "hey sam": "Hey! What do you need?",
+    "heysam": "Hey! What do you need?",
+    "hi sam": "Hi! Ready whenever you are.",
+    "hello sam": "Hello! What can I help you with?",
+    "good morning": "Good morning! What are we tackling first?",
+    "good afternoon": "Good afternoon! How can I help?",
+    "good evening": "Good evening! What can I help with?",
+    "what's up": "Doing well — what are you working on?",
+    "whats up": "Doing well — what are you working on?",
+    "sup": "Ready whenever you are. What's the plan?",
+    "how are you": "Doing great! How can I help?",
+    "how are you doing": "Doing well, thanks for asking. What can I help you with?",
+    "who are you": "I'm SAM, your local AI assistant. I run directly on your Mac to answer questions, control apps, check browser tabs, search local files, and run commands.",
+    "what is your name": "I'm SAM — your local AI assistant.",
+    "who made you": "I was built by Dhanush as a private, local-first personal AI assistant.",
+    "what can you do": "I can open and close apps, list open browser tabs, play media on YouTube, search the web, calculate math, take screenshots, read documents, and coordinate tasks with your phone.",
+    "thanks": "Anytime! Let me know if you need anything else.",
+    "thank you": "Glad to help. Anything else on your mind?",
+    "bye": "Talk soon. Just say 'Hey SAM' whenever you need me.",
+    "goodbye": "See you later!",
+    "help": "Try asking me to open or close an app ('open Chrome'), inspect browser tabs ('what tabs are open in Chrome'), play something on YouTube, take a screenshot, read a document, or answer a question."
 }
 
 
@@ -190,6 +190,39 @@ class TieredExecutionRouter:
     def __init__(self, settings=None):
         self.settings = settings
 
+    @staticmethod
+    def _extract_connected_platforms(lower_body: str) -> List[str]:
+        checks = (
+            ("linkedin", bool(re.search(r"\blinkedin\b", lower_body))),
+            ("github", bool(re.search(r"\bgithub\b", lower_body))),
+            ("twitter", bool(re.search(r"\btwitter\b", lower_body) or re.search(r"\b(?:my\s+)?x\b", lower_body))),
+            ("instagram", bool(re.search(r"\b(?:instagram|insta)\b", lower_body))),
+        )
+        return [plat for plat, matched in checks if matched]
+
+    @staticmethod
+    def _resolve_connected_urls(identity_data: Dict[str, Any], matched_plats: List[str]) -> Tuple[List[str], str]:
+        defaults = {
+            "linkedin": "https://www.linkedin.com/in/dhanushsurada",
+            "github": "https://github.com/dhanushsurada",
+            "twitter": "https://x.com/dhanushsurada",
+            "instagram": "https://www.instagram.com/dhanushsurada",
+        }
+        platforms = (identity_data or {}).get("connected_platforms", {}) if isinstance(identity_data, dict) else {}
+        if matched_plats:
+            urls = []
+            for p in matched_plats:
+                pdata = platforms.get(p) if isinstance(platforms, dict) else None
+                u = pdata.get("url") if isinstance(pdata, dict) else None
+                urls.append(u or defaults.get(p, ""))
+            urls = [u for u in urls if u]
+            names = ", ".join("X" if p == "twitter" else p.capitalize() for p in matched_plats)
+            return urls, names
+        urls = [p["url"] for p in platforms.values() if isinstance(p, dict) and p.get("url") and p.get("connected", True)]
+        if not urls:
+            urls = list(defaults.values())
+        return urls, "GitHub, LinkedIn, X, and Instagram"
+
     def route(self, user_input: str) -> RouteDecision:
         cleaned = (user_input or "").strip()
         if not cleaned:
@@ -287,24 +320,51 @@ class TieredExecutionRouter:
                 suggested_text=reply_text
             )
 
+        # 1a. Direct Browser Tab Inspection (AppleScript, zero Screen Recording required)
+        if (
+            re.search(r"\b(?:what|which|list|show|check|get|see|read)\b.*\btabs?\b", lower_body)
+            and not any(w in lower_body for w in ("close", "new tab", "open a tab", "open new", "switch tab", "reopen"))
+        ):
+            browser_target = "auto"
+            for alias, canonical in (
+                ("chrome", "Google Chrome"),
+                ("safari", "Safari"),
+                ("arc", "Arc"),
+                ("brave", "Brave Browser"),
+                ("edge", "Microsoft Edge"),
+                ("firefox", "Firefox"),
+            ):
+                if re.search(rf"\b{re.escape(alias)}\b", lower_body):
+                    browser_target = canonical
+                    break
+            return RouteDecision(
+                tier=ExecutionTier.DIRECT,
+                action="control",
+                action_payload={"type": "browser_tabs", "app": browser_target, "direct": True},
+                target_device="desktop",
+                confidence=1.0,
+                reason=f"Deterministic browser tab inspection ({browser_target})",
+                suggested_text=""
+            )
+
         # 1b. Connected Platform & Profile Audits (<1ms deterministic reflex, zero URL prompting)
-        # Handles: "audit my linkedin", "audit github", "review my linkedin profile", "audit my twitter",
-        # "i need a complete detailed audit lie whats the growth ratio how the page is perfoming...", etc.
+        # Handles explicit social platform audits without hijacking technical prompts
+        # such as "Audit my TraceOp Profiler" (where "profile" is a substring of "profiler").
+        matched_plats = self._extract_connected_platforms(lower_body)
         audit_verbs = ["audit", "review", "inspect", "analyze", "growth ratio", "how the page is perfoming", "how the page is performing"]
         if any(v in lower_body for v in audit_verbs):
+            non_social_subject = bool(re.search(
+                r"\b(?:profiler|traceop|traceops|code|codebase|repo|repository|backend|frontend|api|database|memory|cpu|security|performance|system|binary|architecture|app|logs?|file|project)\b",
+                lower_body,
+            ))
+
             target_plat = None
-            if "linkedin" in lower_body:
-                target_plat = "linkedin"
-            elif "github" in lower_body:
-                target_plat = "github"
-            elif "twitter" in lower_body or re.search(r"\b(?:my\s+)?x\b", lower_body):
-                target_plat = "twitter"
-            elif "instagram" in lower_body:
-                target_plat = "instagram"
-            elif any(w in lower_body for w in ["all profiles", "social profiles", "ecosystem", "connected platforms"]):
+            if len(matched_plats) >= 2 or any(w in lower_body for w in ["all profiles", "social profiles", "ecosystem", "connected platforms"]):
                 target_plat = "ecosystem"
-            elif any(w in lower_body for w in ["page", "growth ratio", "growth of the page", "profile"]):
-                # Default page to primary connected professional profile (LinkedIn)
+            elif len(matched_plats) == 1:
+                target_plat = matched_plats[0]
+            elif not non_social_subject and re.search(r"\b(?:page|growth ratio|growth of the page|profile)\b", lower_body):
+                # Default social page/profile audit to LinkedIn only when not targeting a technical asset
                 target_plat = "linkedin"
 
             if target_plat:
@@ -314,21 +374,21 @@ class TieredExecutionRouter:
                 audit_engine = PlatformAuditEngine()
 
                 if target_plat == "ecosystem":
-                    platforms = identity.load().get("connected_platforms", {})
-                    urls = [p["url"] for p in platforms.values() if isinstance(p, dict) and p.get("url") and p.get("connected", True)]
+                    urls, names = self._resolve_connected_urls(identity.load(), matched_plats)
                     target_url = urls[0] if urls else "https://github.com/dhanushsurada"
                     return RouteDecision(
                         tier=ExecutionTier.DIRECT,
                         action="browser",
                         action_payload={
                             "url": target_url,
-                            "task": "Audit connected ecosystem profiles across GitHub, LinkedIn, X, and Instagram",
+                            "urls": urls,
+                            "task": f"Audit connected ecosystem profiles across {names}",
                             "use_system_browser": True,
                         },
                         target_device=target_device or "desktop",
                         confidence=1.0,
                         reason="Deterministic connected ecosystem audit (zero URL prompting)",
-                        suggested_text="Auditing your connected ecosystem across GitHub, LinkedIn, X, and Instagram."
+                        suggested_text=f"Opening your connected profiles ({names})."
                     )
 
                 audit_result = audit_engine.audit(target_plat)
@@ -351,6 +411,26 @@ class TieredExecutionRouter:
                     confidence=1.0,
                     reason=f"Deterministic connected {pname} growth audit and 7-day plan (zero URL prompting)",
                     suggested_text=report
+                )
+
+        # 1c. Opening one or more connected social/dev platforms directly in the browser
+        if matched_plats and re.match(r"^(?:open|visit|go to|show)\b", lower_body) and not re.search(r"\bapp(?:lication)?\b", lower_body):
+            from memory.identity import Identity
+            urls, names = self._resolve_connected_urls(Identity().load(), matched_plats)
+            if urls:
+                return RouteDecision(
+                    tier=ExecutionTier.DIRECT,
+                    action="browser",
+                    action_payload={
+                        "url": urls[0],
+                        "urls": urls,
+                        "task": f"Open {names}",
+                        "use_system_browser": True,
+                    },
+                    target_device=target_device or "desktop",
+                    confidence=1.0,
+                    reason=f"Deterministic connected profile launch ({names})",
+                    suggested_text=f"Opening your {names} profile{'s' if len(urls) > 1 else ''}."
                 )
 
         # 2. YouTube Music / Video Direct Playback

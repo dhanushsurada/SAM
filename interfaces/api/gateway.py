@@ -512,28 +512,34 @@ class TaskGateway:
                 final_status = _OUTCOME_TO_GATEWAY_STATUS.get(
                     outcome_status, "failed")
 
+            final_text = (final_response.text or "").strip()
+            if not final_text:
+                final_text = "Done." if final_status == "completed" else "The task could not be completed."
+
             if cancel_event.is_set():
-                self.task_store.update_status(task_id, "cancelled", result_text=final_response.text)
+                self.task_store.update_status(task_id, "cancelled", result_text=final_text)
                 self.event_bus.publish(task_id, "cancelled", "Cancelled during execution")
                 return
 
-            self.task_store.update_status(task_id, final_status, result_text=final_response.text)
-            self.event_bus.publish(task_id, final_status, final_response.text)
+            self.task_store.update_status(task_id, final_status, result_text=final_text)
+            self.event_bus.publish(task_id, final_status, final_text)
 
             def _bg_post():
                 try:
                     if not self.settings.incognito:
-                        session.save(user_input=instruction, response=final_response,
+                        saved_response = replace(final_response, text=final_text)
+                        session.save(user_input=instruction, response=saved_response,
                                      memory_store=self.memory.get_store(self.settings))
-                    self.founder_mode.capture_if_relevant(instruction, final_response)
+                    self.founder_mode.capture_if_relevant(instruction, replace(final_response, text=final_text))
                 except Exception as ex:
                     logger.debug(f"Background post-turn capture error: {ex}")
             threading.Thread(target=_bg_post, daemon=True, name=f"bg-post-{task_id[:8]}").start()
 
         except Exception as e:
             logger.error(f"Task {task_id} failed: {e}", exc_info=True)
-            self.task_store.update_status(task_id, "failed", error=str(e))
-            self.event_bus.publish(task_id, "failed", f"I hit an error: {e}")
+            err_text = f"I hit an error: {e}"
+            self.task_store.update_status(task_id, "failed", error=str(e), result_text=err_text)
+            self.event_bus.publish(task_id, "failed", err_text)
 
     def _perceive(self, record: dict, cancel_event) -> str:
         """Turns a non-text task's attachments into a single enriched

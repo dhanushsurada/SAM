@@ -12,6 +12,8 @@ from typing import Dict, List, Optional
 
 import requests
 
+from core.ollama_client import post_ollama_without_thinking
+
 logger = logging.getLogger("SAM.Agent.JEVPlanner")
 
 
@@ -122,10 +124,11 @@ def plan_with_jev(task: str, settings, founder_context: str = "") -> Optional[Li
         '"depends_on":[],"success_criteria":"..."}]}'
     )
     try:
-        response = requests.post(
+        response = post_ollama_without_thinking(
+            requests.post,
             f"{settings.ollama_host}/api/generate",
-            json={"model": decision["model"], "prompt": prompt, "stream": False,
-                  "format": "json", "options": {"temperature": 0.3, "num_predict": 500}},
+            {"model": decision["model"], "prompt": prompt, "stream": False,
+             "format": "json", "options": {"temperature": 0.3, "num_predict": 500}},
             timeout=30,
         )
         if response.status_code != 200:
@@ -206,10 +209,11 @@ def recover_after_failure(task: str, settings, observations: List[Dict],
             'Respond with JSON only: {"steps":[{"step":1,"description":"...",'
             '"depends_on":[],"success_criteria":"..."}]}'
         )
-        generated = requests.post(
+        generated = post_ollama_without_thinking(
+            requests.post,
             f"{settings.ollama_host}/api/generate",
-            json={"model": decision["model"], "prompt": prompt, "stream": False,
-                  "format": "json", "options": {"temperature": 0.3, "num_predict": 500}},
+            {"model": decision["model"], "prompt": prompt, "stream": False,
+             "format": "json", "options": {"temperature": 0.3, "num_predict": 500}},
             timeout=30,
         )
         if generated.status_code != 200:

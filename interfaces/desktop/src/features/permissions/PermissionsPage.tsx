@@ -1,61 +1,67 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { FiAlertTriangle, FiExternalLink, FiRefreshCw } from "react-icons/fi";
 import { PageHeader } from "@/components/PageHeader";
 import { ModeBadge } from "@/components/ModeBadge";
 import { Button } from "@/components/Button";
 import {
+  getCorePermissions,
+  type CorePermissionsReport,
+  type MacOsPermissionState,
+} from "@/api/client";
+import {
   isNative,
   notificationPermissionState,
+  openMacosPrivacyPane,
   requestNotificationPermission,
+  type MacosPrivacyPane,
   type PermissionStatus,
 } from "@/lib/native";
 
-/**
- * Two genuinely different kinds of "permission" live on this one page —
- * kept visibly separate rather than in one flat list, because conflating
- * them is exactly the kind of thing that reads as the desktop app
- * overclaiming what it can see and control:
- *
- *  - Desktop app: this Tauri shell's own OS permissions. Notifications is
- *    the only one relevant to the shell itself, and it's real — checked
- *    and requested through the same plugin bindings native.ts wraps.
- *  - SAM Core: Accessibility, Screen Recording and Microphone belong to
- *    the separate Python process (Hands, vision, Ears). This shell can't
- *    check or request any of them — there's no backend endpoint yet that
- *    reports Core's permission state over the API. Listed here so
- *    there's one place that explains what each is for and who grants it,
- *    not because this page can do anything about them.
- */
-
-interface CorePermission {
+interface CorePermissionRow {
+  key: "screen_recording" | "accessibility" | "automation" | "microphone";
   name: string;
   owner: string;
   why: string;
+  pane: MacosPrivacyPane;
 }
 
-const CORE_PERMISSIONS: CorePermission[] = [
+const CORE_PERMISSIONS: CorePermissionRow[] = [
   {
+    key: "screen_recording",
+    name: "Screen & System Audio Recording",
+    owner: "SAM Core — Vision & Screenshots",
+    why: "Lets SAM read screen content or save screenshots when requested.",
+    pane: "screen",
+  },
+  {
+    key: "accessibility",
     name: "Accessibility",
-    owner: "SAM Core — Hands (PyAutoGUI)",
-    why: "Lets SAM click, type and control other apps on your behalf.",
+    owner: "SAM Core — UI Control",
+    why: "Lets SAM click, type, and interact with windows on your behalf.",
+    pane: "accessibility",
   },
   {
-    name: "Screen Recording",
-    owner: "SAM Core — Hands (vision)",
-    why: "Lets SAM read what's on screen to verify actions and understand context.",
+    key: "automation",
+    name: "Automation (Apple Events)",
+    owner: "SAM Core — Chrome, Safari & App Scripting",
+    why: "Lets SAM read open browser tabs and switch apps without taking screenshots.",
+    pane: "automation",
   },
   {
+    key: "microphone",
     name: "Microphone",
-    owner: "SAM Core — Ears (wake word, Whisper)",
-    why: "Lets SAM hear its wake word and transcribe speech.",
+    owner: "SAM Core — Voice & Wake Word",
+    why: "Lets SAM hear its wake word and transcribe spoken commands.",
+    pane: "microphone",
   },
 ];
 
 function statusText(status: PermissionStatus): { label: string; className: string } {
   switch (status) {
     case "granted":
-      return { label: "Granted", className: "text-success" };
+      return { label: "Granted", className: "text-success font-medium" };
     case "denied":
-      return { label: "Denied", className: "text-danger" };
+      return { label: "Denied", className: "text-danger font-medium" };
     case "unavailable":
       return { label: "Unavailable", className: "text-mute" };
     case "prompt":
@@ -63,13 +69,49 @@ function statusText(status: PermissionStatus): { label: string; className: strin
   }
 }
 
+function coreStateBadge(state: MacOsPermissionState | "unreachable" | "not_probed"): {
+  label: string;
+  className: string;
+} {
+  switch (state) {
+    case "granted":
+      return { label: "Granted", className: "text-success font-medium" };
+    case "denied":
+      return { label: "Denied", className: "text-danger font-medium" };
+    case "unreachable":
+      return { label: "API offline", className: "text-mute" };
+    case "not_probed":
+      return { label: "Managed by macOS", className: "text-mute" };
+    default:
+      return { label: "Unknown", className: "text-mute" };
+  }
+}
+
 export function PermissionsPage() {
   const [notifStatus, setNotifStatus] = useState<PermissionStatus | null>(null);
   const [requesting, setRequesting] = useState(false);
+  const [coreReport, setCoreReport] = useState<CorePermissionsReport | null>(null);
+  const [coreError, setCoreError] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [paneError, setPaneError] = useState<string | null>(null);
+
+  const refreshCorePermissions = useCallback(async () => {
+    setChecking(true);
+    setCoreError(null);
+    try {
+      const report = await getCorePermissions();
+      setCoreReport(report);
+    } catch (err) {
+      setCoreError(err instanceof Error ? err.message : "Could not reach SAM Core API");
+    } finally {
+      setChecking(false);
+    }
+  }, []);
 
   useEffect(() => {
-    notificationPermissionState().then(setNotifStatus);
-  }, []);
+    void notificationPermissionState().then(setNotifStatus);
+    void refreshCorePermissions();
+  }, [refreshCorePermissions]);
 
   const handleRequest = async () => {
     setRequesting(true);
@@ -80,11 +122,29 @@ export function PermissionsPage() {
     }
   };
 
+  const handleOpenPane = async (pane: MacosPrivacyPane) => {
+    setPaneError(null);
+    try {
+      await openMacosPrivacyPane(pane);
+    } catch (err) {
+      setPaneError(err instanceof Error ? err.message : "Could not open System Settings pane");
+    }
+  };
+
+  const resolveCoreRowState = (key: CorePermissionRow["key"]) => {
+    if (coreError || !coreReport) return coreStateBadge("unreachable");
+    if (key === "screen_recording") return coreStateBadge(coreReport.screen_recording);
+    if (key === "accessibility") return coreStateBadge(coreReport.accessibility);
+    return coreStateBadge("not_probed");
+  };
+
+  const sig = coreReport?.bundle_signature;
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Permissions"
-        description="What SAM and the desktop shell can access on this machine, and why."
+        description="Live permission and bundle-integrity status for SAM on this Mac."
       />
 
       <section className="space-y-3">
@@ -115,37 +175,86 @@ export function PermissionsPage() {
           </div>
           {!isNative() && (
             <p className="mt-2 text-xs text-mute">
-              Running in a plain browser tab right now — this reflects the browser's own
-              notification permission, not the native app's. Open SAM as the desktop app to see
-              and manage the real one.
+              Running in a plain browser tab right now — open SAM.app to manage native permissions.
             </p>
           )}
         </div>
       </section>
 
       <section className="space-y-3">
-        <div className="flex items-center gap-2">
-          <h2 className="text-sm font-semibold text-ink">SAM Core</h2>
-          <ModeBadge mode="live" />
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <h2 className="text-sm font-semibold text-ink">SAM Core (macOS)</h2>
+            <ModeBadge mode="live" />
+          </div>
+          <Button
+            size="sm"
+            variant="secondary"
+            loading={checking}
+            onClick={() => void refreshCorePermissions()}
+          >
+            <FiRefreshCw size={12} /> Re-check
+          </Button>
         </div>
-        <p className="text-xs text-mute">
-          Granted separately, in System Settings, to the SAM Core process — not requestable or
-          checkable from this desktop shell. Listed here so it's in one place; status isn't live
-          yet because Core doesn't report it over the API.
-        </p>
-        <div className="divide-y divide-line rounded-lg border border-line bg-surface">
-          {CORE_PERMISSIONS.map((perm) => (
-            <div key={perm.name} className="flex items-center justify-between gap-4 p-4">
-              <div>
-                <span className="text-sm font-medium text-ink">{perm.name}</span>
-                <p className="mt-0.5 text-xs text-mute">
-                  {perm.owner} — {perm.why}
-                </p>
-              </div>
-              <span className="text-sm text-mute">Not reported</span>
+
+        {coreReport?.stale_signature_suspected && (
+          <div className="flex items-start gap-3 rounded-lg border border-warn/40 bg-warn/10 p-3.5 text-xs text-ink">
+            <FiAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" />
+            <div className="space-y-1">
+              <p className="font-semibold">
+                macOS may still be rejecting a previously granted toggle
+              </p>
+              <p className="text-mute leading-relaxed">
+                {sig && !sig.valid
+                  ? `Bundle signature check failed (${sig.detail}).`
+                  : "Because SAM uses a local ad-hoc signature, updating or rebuilding SAM.app changes its code hash while the old toggle stays checked in System Settings."}
+                {" "}Open <strong>Screen & System Audio Recording</strong>, toggle <strong>SAM</strong> off and back on, then fully quit (<kbd className="rounded border border-line px-1">Cmd+Q</kbd>) and reopen SAM.
+              </p>
             </div>
-          ))}
+          </div>
+        )}
+
+        {paneError && (
+          <p className="rounded-md border border-danger/30 bg-danger/10 px-3 py-2 text-xs text-danger">
+            {paneError}
+          </p>
+        )}
+
+        <div className="divide-y divide-line rounded-lg border border-line bg-surface">
+          {CORE_PERMISSIONS.map((perm) => {
+            const state = resolveCoreRowState(perm.key);
+            return (
+              <div key={perm.key} className="flex flex-wrap items-center justify-between gap-4 p-4">
+                <div className="min-w-[220px] flex-1">
+                  <span className="text-sm font-medium text-ink">{perm.name}</span>
+                  <p className="mt-0.5 text-xs text-mute">
+                    {perm.owner} — {perm.why}
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className={`text-xs ${state.className}`}>{state.label}</span>
+                  {isNative() && (
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => void handleOpenPane(perm.pane)}
+                    >
+                      <FiExternalLink size={12} /> Settings
+                    </Button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
+
+        {sig && (
+          <p className="text-[11px] text-mute font-mono-data">
+            Bundle seal ({sig.app_path}): {sig.valid ? "valid" : "invalid"}
+            {sig.adhoc ? " · ad-hoc signed" : ""}
+            {!sig.valid && sig.detail ? ` · ${sig.detail}` : ""}
+          </p>
+        )}
       </section>
     </div>
   );

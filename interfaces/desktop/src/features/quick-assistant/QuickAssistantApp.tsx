@@ -3,6 +3,7 @@ import { FiSend } from "react-icons/fi";
 import { TaskSessionProvider, useTaskSession } from "@/stores/taskSession";
 import { StatusPill } from "@/components/StatusPill";
 import { Button } from "@/components/Button";
+import { MarkdownContent } from "@/components/MarkdownContent";
 import { phaseToSamState, phaseLabel } from "@/features/iqoo/phase";
 import { hideQuickAssistant } from "@/lib/native";
 import { VoiceProvider } from "@/features/voice/VoiceProvider";
@@ -96,9 +97,15 @@ function QuickAssistantInner() {
             {isVoiceTask(selectedTask) && (
               <p className="mt-2 text-xs text-mute">You said: “{labelOf(selectedTask)}”</p>
             )}
-            <p className="mt-2 whitespace-pre-wrap text-ink text-xs">
-              {selectedTask.result_text ?? latestEvent?.message ?? "Working on it…"}
-            </p>
+            <MarkdownContent
+              className="mt-2 text-ink text-xs"
+              content={
+                (selectedTask.result_text && selectedTask.result_text.trim()) ||
+                (selectedTask.error && selectedTask.error.trim()) ||
+                (latestEvent?.message && latestEvent.message.trim()) ||
+                "Working on it…"
+              }
+            />
           </>
         )}
         {!submitError && !selectedTask && (

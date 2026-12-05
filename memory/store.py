@@ -222,6 +222,7 @@ class MemoryStore:
         def _do_extract():
             try:
                 import requests
+                from core.ollama_client import post_ollama_without_thinking
                 prompt = f"""Extract important facts or preferences about the user from this conversation.
 Return a JSON array of strings. If nothing important, return [].
 
@@ -229,10 +230,11 @@ User: {user_input}
 SAM: {response}
 
 Return ONLY a JSON array."""
-                r = requests.post(
+                r = post_ollama_without_thinking(
+                    requests.post,
                     f"{self.settings.ollama_host}/api/generate",
-                    json={"model": self.settings.primary_model, "prompt": prompt, "stream": False, "format": "json"},
-                    timeout=15
+                    {"model": self.settings.primary_model, "prompt": prompt, "stream": False, "format": "json"},
+                    timeout=15,
                 )
                 facts = json.loads(r.json().get("response", "[]"))
                 if isinstance(facts, list):

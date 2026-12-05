@@ -768,3 +768,26 @@ export function restoreVoiceAudible(): Promise<{
   }, CORE_BASE);
 }
 
+export type MacOsPermissionState = "granted" | "denied" | "unknown";
+
+export interface BundleSignatureInfo {
+  app_path: string;
+  valid: boolean;
+  adhoc: boolean | null;
+  detail: string;
+}
+
+export interface CorePermissionsReport {
+  platform: string;
+  supported: boolean;
+  screen_recording: MacOsPermissionState;
+  accessibility: MacOsPermissionState;
+  bundle_signature: BundleSignatureInfo | null;
+  running_from_app: boolean;
+  stale_signature_suspected: boolean;
+}
+
+export function getCorePermissions(): Promise<CorePermissionsReport> {
+  return request<CorePermissionsReport>("/permissions", undefined, CORE_BASE);
+}
+

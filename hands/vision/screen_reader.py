@@ -14,6 +14,11 @@ import tempfile
 import requests
 from pathlib import Path
 
+from runtime.macos_permissions import (
+    is_permission_failure,
+    is_screen_recording_denied,
+)
+
 logger = logging.getLogger("SAM.Vision")
 
 # Absolute path to the macOS system binary — not subject to PATH manipulation,
@@ -45,8 +50,12 @@ class ScreenReader:
         if result.returncode == 0 and not (os.path.exists(path) and os.path.getsize(path) == 0):
             saved = True
 
-        # Tier 2: macOS WindowServer GUI session execution via osascript
-        if not saved:
+        diagnostic = (result.stderr or result.stdout or "").strip() or "no output"
+        permission_denied = not saved and is_screen_recording_denied(diagnostic)
+
+        # Skip Tier 2 (osascript) & Tier 3 (pyautogui) on permission denial so macOS
+        # does not prompt repeatedly or bounce into secondary Automation dialogs.
+        if not saved and not permission_denied:
             try:
                 osa_cmd = f'do shell script "{SCREENCAPTURE_BIN} -x " & quoted form of "{path}"'
                 osa_res = subprocess.run(["osascript", "-e", osa_cmd], capture_output=True, text=True)
@@ -55,8 +64,7 @@ class ScreenReader:
             except Exception as e:
                 logger.debug(f"AppleScript screencapture fallback failed: {e}")
 
-        # Tier 3: PyAutoGUI / PIL fallback
-        if not saved:
+        if not saved and not permission_denied:
             try:
                 import pyautogui
                 img = pyautogui.screenshot(path)
@@ -68,7 +76,10 @@ class ScreenReader:
                 pass
 
         if not saved:
-            diagnostic = (result.stderr or result.stdout or "").strip() or "no output"
+            try:
+                os.unlink(path)
+            except OSError:
+                pass
             raise RuntimeError(
                 f"screencapture failed (exit {result.returncode}): {diagnostic}. "
                 f"This is usually caused by macOS not having granted Screen "
@@ -119,9 +130,17 @@ class ScreenReader:
                 return f"Vision error: {response.status_code}"
 
         except Exception as e:
+            err_msg = str(e)
+            if is_permission_failure(err_msg) or is_screen_recording_denied(err_msg):
+                logger.warning(f"Vision aborted due to Screen Recording permission error: {e}")
+                return (
+                    f"Could not read screen: Screen Recording permission was denied by macOS ({err_msg}). "
+                    "Open System Settings -> Privacy & Security -> Screen & System Audio Recording, "
+                    "toggle SAM off and back on, then quit and reopen SAM."
+                )
             logger.warning(f"Vision error, using workspace context fallback: {e}")
             window_ctx = self._get_window_context_fallback()
-            return f"Screen state observed: {window_ctx}. Ready to proceed."
+            return f"Screen state observed: {window_ctx}."
 
     def _get_window_context_fallback(self) -> str:
         try:

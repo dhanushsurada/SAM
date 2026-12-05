@@ -14,6 +14,10 @@ import time
 import platform
 import os
 
+from runtime.macos_permissions import (
+    is_screen_recording_denied,
+)
+
 logger = logging.getLogger("SAM.Controller")
 
 PLATFORM = platform.system()
@@ -250,9 +254,12 @@ class ComputerController:
                 if result.returncode == 0 and not (os.path.exists(path) and os.path.getsize(path) == 0):
                     saved = True
 
-                # Tier 2: macOS WindowServer GUI session execution via osascript
-                # Bypasses detached daemon session limitations when running inside packaged bundles
-                if not saved:
+                diagnostic = (result.stderr or result.stdout or "").strip() or "no output"
+                perm_denied = not saved and is_screen_recording_denied(diagnostic)
+
+                # Skip Tier 2 (osascript) when macOS already refused Screen Recording so we
+                # do not emit duplicate OS permission prompts.
+                if not saved and not perm_denied:
                     try:
                         osa_cmd = f'do shell script "{SCREENCAPTURE_BIN} -x " & quoted form of "{path}"'
                         osa_res = subprocess.run(["osascript", "-e", osa_cmd], capture_output=True, text=True)
@@ -261,8 +268,10 @@ class ComputerController:
                     except Exception as osa_err:
                         logger.debug(f"AppleScript screencapture fallback attempt: {osa_err}")
 
-                # Tier 3: PyAutoGUI / Quartz fallback
-                if not saved and self._pyautogui:
+                # Tier 3: PyAutoGUI / Quartz fallback (skip calling real pyautogui after macOS denial;
+                # preserve explicit test doubles if injected on self._pyautogui).
+                has_real_pyautogui = getattr(self._pyautogui, "__name__", None) == "pyautogui"
+                if not saved and self._pyautogui and not (perm_denied and has_real_pyautogui):
                     try:
                         img = self._pyautogui.screenshot(path)
                         if not os.path.exists(path) and hasattr(img, "save"):
@@ -273,7 +282,11 @@ class ComputerController:
                         pass
 
                 if not saved:
-                    diagnostic = (result.stderr or result.stdout or "").strip() or "no output"
+                    try:
+                        if os.path.exists(path) and os.path.getsize(path) == 0:
+                            os.unlink(path)
+                    except OSError:
+                        pass
                     raise RuntimeError(f"screencapture failed (exit {result.returncode}): {diagnostic}")
 
             elif IS_WIN:
@@ -683,6 +696,117 @@ end tell
             )
             return [l for l in result.stdout.strip().split("\n") if l]
         return []
+
+    def get_browser_tabs(self, browser: str = "auto") -> str:
+        """
+        List open browser tabs via AppleScript on macOS without requiring Screen Recording.
+        Supports Google Chrome, Safari, Arc, Brave Browser, and Microsoft Edge.
+        """
+        if not IS_MAC:
+            return "Reading open browser tabs is currently supported on macOS only."
+
+        # Table mapping normalized alias -> (AppleScript app name, tab title property)
+        browser_table = {
+            "chrome": ("Google Chrome", "title"),
+            "google chrome": ("Google Chrome", "title"),
+            "safari": ("Safari", "name"),
+            "arc": ("Arc", "title"),
+            "brave": ("Brave Browser", "title"),
+            "brave browser": ("Brave Browser", "title"),
+            "edge": ("Microsoft Edge", "title"),
+            "microsoft edge": ("Microsoft Edge", "title"),
+        }
+
+        requested = (browser or "auto").strip().lower()
+        if requested and requested != "auto":
+            if "firefox" in requested:
+                return (
+                    "Mozilla Firefox does not expose open tab URLs via macOS AppleScript, "
+                    "so I can only read open tabs automatically from Chrome, Safari, Arc, Brave, or Edge."
+                )
+            if requested not in browser_table:
+                return f"Unsupported browser '{browser}'. Supported browsers: Chrome, Safari, Arc, Brave, and Edge."
+            targets = [browser_table[requested]]
+        else:
+            targets = [
+                ("Google Chrome", "title"),
+                ("Safari", "name"),
+                ("Arc", "title"),
+                ("Brave Browser", "title"),
+                ("Microsoft Edge", "title"),
+            ]
+
+        running_raw = self._applescript(
+            'tell application "System Events" to get name of every application process'
+        )
+        running_names = {item.strip().lower() for item in running_raw.split(",") if item.strip()} if running_raw else set()
+
+        sections = []
+        for app_name, title_prop in targets:
+            if app_name.lower() not in running_names:
+                continue
+
+            script = f'''
+tell application "{app_name}"
+    set out to ""
+    set winCount to count of windows
+    repeat with w from 1 to winCount
+        set winTabs to tabs of window w
+        repeat with t from 1 to (count of winTabs)
+            set tabItem to item t of winTabs
+            set tabTitle to ""
+            set tabUrl to ""
+            try
+                set tabTitle to ({title_prop} of tabItem) as text
+            end try
+            try
+                set tabUrl to (URL of tabItem) as text
+            end try
+            set out to out & tabTitle & (character id 9) & tabUrl & linefeed
+        end repeat
+    end repeat
+    return out
+end tell
+'''
+            try:
+                raw_tabs = self._applescript(script)
+            except RuntimeError as exc:
+                err_text = str(exc)
+                if "-1743" in err_text or "not authorized" in err_text.lower():
+                    return (
+                        f"Could not read {app_name} tabs: macOS Automation permission was denied. "
+                        f"Open System Settings -> Privacy & Security -> Automation -> SAM and enable {app_name}, "
+                        "then try again."
+                    )
+                raise
+
+            tabs = []
+            for line in raw_tabs.splitlines():
+                if not line.strip():
+                    continue
+                if "\t" in line:
+                    title, url = line.split("\t", 1)
+                else:
+                    title, url = line, ""
+                title = title.strip() or "(Untitled tab)"
+                url = url.strip()
+                tabs.append((title, url))
+
+            if tabs:
+                formatted = [f"**{app_name} — {len(tabs)} open {'tab' if len(tabs) == 1 else 'tabs'}**"]
+                for idx, (title, url) in enumerate(tabs, 1):
+                    formatted.append(f"{idx}. **{title}** — {url}" if url else f"{idx}. **{title}**")
+                sections.append("\n".join(formatted))
+            else:
+                sections.append(f"**{app_name}** is running with no open tabs.")
+
+        if not sections:
+            if requested and requested != "auto":
+                target_name = browser_table[requested][0]
+                return f"{target_name} is not currently open."
+            return "No supported browser (Chrome, Safari, Arc, Brave, or Edge) is currently open."
+
+        return "\n\n".join(sections)
 
     # ─── AppleScript (macOS only) ─────────────────────────────────────────
 

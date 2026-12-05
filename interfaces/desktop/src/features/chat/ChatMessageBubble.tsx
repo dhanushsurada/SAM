@@ -15,6 +15,7 @@ import {
 } from "react-icons/fi";
 import { speechService } from "@/services/speech";
 import { submitTaskFeedback } from "@/api/client";
+import { MarkdownContent } from "@/components/MarkdownContent";
 import type { ChatMessage } from "./types";
 
 const ASSISTANT_TONE = {
@@ -168,18 +169,42 @@ export function ChatMessageBubble({
         </div>
       ) : (
         <div
-          className={`relative max-w-[85%] whitespace-pre-wrap rounded-xl px-3.5 py-2.5 text-sm shadow-sm transition-all ${
-            isUser ? "bg-ember text-ember-ink font-medium" : `border ${ASSISTANT_TONE[message.tone ?? "default"]}`
+          className={`relative max-w-[85%] rounded-2xl px-4 py-3 text-sm transition-all ${
+            isUser
+              ? "whitespace-pre-wrap bg-ember text-ember-ink font-medium shadow-sm"
+              : `border ${ASSISTANT_TONE[message.tone ?? "default"]} shadow-panel/30`
           }`}
         >
-          {message.via === "voice" && <FiMic size={12} className="mr-1.5 inline align-[-1px]" aria-label="Spoken" />}
-          {message.content}
+          {!isUser && (
+            <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-mute">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-ember" aria-hidden />
+              <span>SAM</span>
+              {message.via === "voice" && (
+                <span className="inline-flex items-center gap-1 rounded bg-void/60 px-1.5 py-0.5 text-[10px]">
+                  <FiMic size={10} aria-label="Spoken" /> Voice
+                </span>
+              )}
+            </div>
+          )}
 
-          {/* Action icons row */}
+          {isUser ? (
+            <>
+              {message.via === "voice" && <FiMic size={12} className="mr-1.5 inline align-[-1px]" aria-label="Spoken" />}
+              {message.content}
+            </>
+          ) : (
+            <MarkdownContent content={message.content} />
+          )}
+
+          {/* Action icons row — subtle until hovered/focused or active */}
           <div
-            className={`mt-1.5 flex flex-wrap items-center gap-2 pt-1 border-t ${
-              isUser ? "border-ember-ink/20 text-ember-ink/80" : "border-line/60 text-mute"
-            } text-xs opacity-75 group-hover:opacity-100 transition-opacity`}
+            className={`mt-2 flex flex-wrap items-center gap-2.5 text-[11px] transition-opacity ${
+              isUser ? "text-ember-ink/80" : "text-mute"
+            } ${
+              copied || speaking || feedbackState !== "idle"
+                ? "opacity-100"
+                : "opacity-0 group-hover:opacity-100 focus-within:opacity-100"
+            }`}
           >
             {/* Copy button (all messages) */}
             <button

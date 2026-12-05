@@ -16,6 +16,8 @@ import logging
 import requests
 from typing import List, Dict, Optional
 
+from core.ollama_client import post_ollama_without_thinking
+
 logger = logging.getLogger("SAM.Agent.Planner")
 
 PLANNER_PROMPT = """You are planning how to accomplish a task using a computer.
@@ -43,9 +45,10 @@ def decompose_legacy(task: str, settings, founder_context: str = "") -> Optional
         fc = f"Known user preferences/decisions relevant here:\n{founder_context}\n\n" if founder_context else ""
         prompt = PLANNER_PROMPT.format(founder_context=fc, task=task[:800])
 
-        r = requests.post(
+        r = post_ollama_without_thinking(
+            requests.post,
             f"{settings.ollama_host}/api/generate",
-            json={
+            {
                 "model": model,
                 "prompt": prompt,
                 "stream": False,

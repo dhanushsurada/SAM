@@ -22,6 +22,8 @@ import logging
 from dataclasses import dataclass, field
 from typing import List, Dict, Any, Optional
 
+from runtime.macos_permissions import PERMISSION_FAILURE_MARKERS, is_permission_failure
+
 logger = logging.getLogger("SAM.Agent.Verifier")
 
 _FAILURE_SIGNALS = [
@@ -40,6 +42,7 @@ _FAILURE_SIGNALS = [
     "is in the foreground instead",
     # Terminal pipeline failure marker
     "sam_terminal_failed",
+    *PERMISSION_FAILURE_MARKERS,
 ]
 
 
@@ -110,11 +113,13 @@ class Verifier:
         """
         Returns 'accept', 'retry', or 'abort'.
         No auto-repair: a retry always re-runs the exact same action and
-        payload. If it fails twice, the loop aborts that step rather than
-        having the LLM guess a different command and try again unsupervised.
+        payload. If it fails twice, or fails due to a macOS permission gate,
+        the loop aborts that step immediately instead of retrying blindly.
         """
         if result.success:
             return "accept"
+        if any(is_permission_failure(err) for err in result.errors):
+            return "abort"
         if not already_retried:
             return "retry"
         return "abort"

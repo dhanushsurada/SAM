@@ -1,13 +1,26 @@
 import { useState } from "react";
-import { FiRefreshCw, FiXCircle, FiThumbsUp, FiThumbsDown, FiCheck, FiEdit2, FiSend } from "react-icons/fi";
+import {
+  FiRefreshCw,
+  FiXCircle,
+  FiThumbsUp,
+  FiThumbsDown,
+  FiCheck,
+  FiEdit2,
+  FiSend,
+  FiChevronDown,
+  FiChevronRight,
+  FiExternalLink,
+} from "react-icons/fi";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
+import { MarkdownContent } from "@/components/MarkdownContent";
 import { StatusPill } from "@/components/StatusPill";
 import type { TaskRecord, ExecutionEvent } from "@/api/types";
 import { TERMINAL_PHASES } from "@/api/types";
 import { phaseToSamState, phaseLabel } from "./phase";
 import { useTaskLabel } from "@/features/voice/VoiceControls";
 import { submitTaskFeedback, createTask } from "@/api/client";
+import { isNative, openMacosPrivacyPane } from "@/lib/native";
 
 export interface ActiveTaskProps {
   task: TaskRecord;
@@ -43,12 +56,27 @@ export function ActiveTask({
   const [isEditingPrompt, setIsEditingPrompt] = useState(false);
   const [editPromptValue, setEditPromptValue] = useState(task.instruction);
   const [submittingEdit, setSubmittingEdit] = useState(false);
+  const [showSteps, setShowSteps] = useState(false);
 
   const labelOf = useTaskLabel();
   const lastEvent = events.length > 0 ? events[events.length - 1] : undefined;
   const currentPhase = lastEvent?.phase ?? task.status;
   const currentMessage = lastEvent?.message;
   const isTerminal = TERMINAL_PHASES.has(task.status as never) || TERMINAL_PHASES.has(currentPhase as never);
+  const completedOutput =
+    (task.result_text && task.result_text.trim()) ||
+    (currentMessage && currentMessage.trim()) ||
+    "Done.";
+  const failedOutput =
+    (task.error && task.error.trim()) ||
+    (task.result_text && task.result_text.trim()) ||
+    (currentMessage && currentMessage.trim()) ||
+    "The task could not be completed.";
+  const permissionText = (currentPhase === "failed" ? failedOutput : completedOutput).toLowerCase();
+  const mentionsScreenPermission =
+    permissionText.includes("screen recording") || permissionText.includes("could not create image from display");
+  const mentionsAutomationPermission =
+    permissionText.includes("automation permission") || permissionText.includes("apple events");
 
   const handleFeedback = async (rating: "positive" | "negative") => {
     if (sendingFeedback || feedbackSent) return;
@@ -106,9 +134,12 @@ export function ActiveTask({
               <FiEdit2 size={12} />
             </button>
           </div>
-          <p className="mt-0.5 font-mono-data text-[11px] text-mute">{task.task_id}</p>
         </div>
-        <StatusPill state={phaseToSamState(currentPhase)} label={currentMessage ?? phaseLabel(currentPhase)} live />
+        <StatusPill
+          state={phaseToSamState(currentPhase)}
+          label={phaseLabel(currentPhase)}
+          live
+        />
       </div>
 
       {/* Inline Prompt Editor (when activated) */}
@@ -165,27 +196,61 @@ export function ActiveTask({
         </p>
       )}
 
-      <ol className="max-h-56 space-y-1.5 overflow-y-auto border-l border-line pl-3">
-        {events.length === 0 && <li className="text-xs text-mute">Waiting for the first event…</li>}
-        {events.map((event, i) => (
-          <li key={i} className="text-xs">
-            <span className="font-mono-data text-unverified">{formatTime(event.timestamp)}</span>{" "}
-            <span className="text-mute">{phaseLabel(event.phase)}</span> —{" "}
-            <span className="text-ink">{event.message}</span>
-          </li>
-        ))}
-      </ol>
-
       {currentPhase === "completed" && (
-        <div className="rounded-md border border-success/25 bg-success/5 p-3 text-sm text-ink whitespace-pre-wrap">
-          {currentMessage ?? task.result_text}
+        <div className="rounded-xl border border-line bg-void/40 p-4 text-sm text-ink">
+          <MarkdownContent content={completedOutput} />
         </div>
       )}
       {currentPhase === "failed" && (
-        <div className="rounded-md border border-danger/25 bg-danger/5 p-3 text-sm text-danger whitespace-pre-wrap">
-          {currentMessage ?? task.error}
+        <div className="space-y-2.5 rounded-xl border border-danger/25 bg-danger/5 p-4 text-sm text-danger">
+          <MarkdownContent content={failedOutput} />
+          {isNative() && (mentionsScreenPermission || mentionsAutomationPermission) && (
+            <div>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() =>
+                  void openMacosPrivacyPane(mentionsAutomationPermission ? "automation" : "screen")
+                }
+              >
+                <FiExternalLink size={12} /> Open{" "}
+                {mentionsAutomationPermission ? "Automation" : "Screen Recording"} Settings
+              </Button>
+            </div>
+          )}
         </div>
       )}
+
+      <div>
+        <button
+          type="button"
+          onClick={() => setShowSteps((v) => !v)}
+          className="inline-flex items-center gap-1.5 text-xs text-mute hover:text-ink transition-colors cursor-pointer"
+        >
+          {showSteps || !isTerminal ? <FiChevronDown size={13} /> : <FiChevronRight size={13} />}
+          <span>
+            {isTerminal
+              ? `Execution steps (${events.length})`
+              : "Live progress"}
+          </span>
+        </button>
+
+        {(showSteps || !isTerminal) && (
+          <div className="mt-2 space-y-2">
+            <ol className="max-h-56 space-y-1.5 overflow-y-auto border-l border-line pl-3">
+              {events.length === 0 && <li className="text-xs text-mute">Waiting for the first event…</li>}
+              {events.map((event, i) => (
+                <li key={i} className="text-xs">
+                  <span className="font-mono-data text-unverified">{formatTime(event.timestamp)}</span>{" "}
+                  <span className="text-mute">{phaseLabel(event.phase)}</span> —{" "}
+                  <span className="text-ink">{event.message}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="font-mono-data text-[10px] text-mute/70">Task ID: {task.task_id}</p>
+          </div>
+        )}
+      </div>
 
       <div className="flex items-center justify-between gap-2 border-t border-line/40 pt-2">
         {isTerminal ? (

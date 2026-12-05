@@ -30,6 +30,8 @@ import json
 import logging
 import requests
 
+from core.ollama_client import post_ollama_without_thinking
+
 logger = logging.getLogger("SAM.FounderMode.Classifier")
 
 # Sentinel types (in addition to "decision" | "rejection" | "preference" |
@@ -80,9 +82,10 @@ def classify(user_input: str, response_text: str, settings) -> dict:
         prompt = CLASSIFIER_PROMPT.replace("{user_input}", user_input[:500]) \
                                   .replace("{response_text}", (response_text or "")[:300])
 
-        r = requests.post(
+        r = post_ollama_without_thinking(
+            requests.post,
             f"{settings.ollama_host}/api/generate",
-            json={
+            {
                 "model": model,
                 "prompt": prompt,
                 "stream": False,

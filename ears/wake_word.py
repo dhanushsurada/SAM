@@ -42,6 +42,15 @@ class WakeWordListener:
         self._use_keyboard = False
         self._stream = None
 
+    @staticmethod
+    def _effective_threshold(settings) -> float:
+        raw = getattr(settings, "wake_word_threshold", 0.5)
+        try:
+            value = float(0.5 if raw is None else raw)
+        except (TypeError, ValueError):
+            value = 0.5
+        return max(0.15, min(0.95, value))
+
     def pause(self):
         """Temporarily pause wake word listening (e.g. during STT recording or TTS playback)."""
         self._paused = True
@@ -161,8 +170,7 @@ class WakeWordListener:
                     audio_chunk = np.frombuffer(raw_data, dtype=np.int16)
                     prediction = self._model.predict(audio_chunk)
 
-                    threshold = getattr(self.settings, "wake_word_threshold", 0.5)
-                    effective_threshold = min(threshold, 0.22)
+                    effective_threshold = self._effective_threshold(self.settings)
 
                     detected = False
                     for model_name, score in prediction.items():

@@ -166,10 +166,11 @@ def verify_runtime(interpreter: Path, source: Path, site_packages: Path) -> None
     env = dict(os.environ)
     env["PYTHONPATH"] = os.pathsep.join([str(source), str(site_packages)])
     env["PYTHONNOUSERSITE"] = "1"
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
     code = "import importlib,sys\n" + "".join(
         f"importlib.import_module({name!r})\n" for name in VERIFY_IMPORTS
     ) + "import config.settings, interfaces.api.server\nprint('runtime-import-ok', sys.version.split()[0])\n"
-    result = subprocess.run([str(interpreter), "-c", code], cwd=source, env=env,
+    result = subprocess.run([str(interpreter), "-B", "-c", code], cwd=source, env=env,
                             capture_output=True, text=True)
     sys.stdout.write(result.stdout)
     if result.returncode != 0:

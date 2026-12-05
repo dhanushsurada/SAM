@@ -13,8 +13,13 @@ const MAX_RESTORED_TASKS = 50;
  * event's message (gateway.py). Copy it onto the record so a task that has
  * finished can be read back without re-subscribing to its stream. */
 function withOutcome(task: TaskRecord, latest: ExecutionEvent): TaskRecord {
-  if (latest.phase === "completed") return { ...task, status: latest.phase, result_text: latest.message };
-  if (latest.phase === "failed") return { ...task, status: latest.phase, error: latest.message };
+  const msg = latest.message?.trim();
+  if (latest.phase === "completed") {
+    return { ...task, status: latest.phase, result_text: msg || task.result_text || "Done." };
+  }
+  if (latest.phase === "failed") {
+    return { ...task, status: latest.phase, error: msg || task.error || "The task could not be completed." };
+  }
   return { ...task, status: latest.phase };
 }
 
