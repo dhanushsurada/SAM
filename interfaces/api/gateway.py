@@ -116,12 +116,18 @@ class BrainBusyError(Exception):
 
 
 class TaskGateway:
-    def __init__(self, settings=None, task_timeout_seconds: int = DEFAULT_TASK_TIMEOUT_SECONDS):
+    def __init__(
+        self,
+        settings=None,
+        task_timeout_seconds: int = DEFAULT_TASK_TIMEOUT_SECONDS,
+        max_concurrent_tasks: int = 4,
+    ):
         if settings is None:
             from config.settings import Settings
             settings = Settings()
         self.settings = settings
         self.task_timeout_seconds = task_timeout_seconds
+        self.max_concurrent_tasks = max(1, int(max_concurrent_tasks))
 
         # Same construction pattern as main.py / telegram_bridge.py.
         from memory.identity import Identity
@@ -156,8 +162,10 @@ class TaskGateway:
         self.task_store.recover_orphaned_tasks()
 
         self._queue: "queue.Queue[str]" = queue.Queue()
+        self._active_task_ids: set[str] = set()
         self._active_task_id: Optional[str] = None
         self._active_lock = threading.Lock()
+        self._slots = threading.Semaphore(self.max_concurrent_tasks)
         self._stop = threading.Event()
         self._started_at = time.time()
         self._worker = threading.Thread(target=self._worker_loop, daemon=True,
@@ -167,14 +175,28 @@ class TaskGateway:
     # ─── Public API (called by interfaces/api/server.py) ────────────────
 
     def submit_task(self, instruction: str, input_type: str = "text", attachments=None,
-                     retried_from: Optional[str] = None) -> str:
-        task_id = self.task_store.create_task(instruction, input_type, attachments, retried_from)
+                     retried_from: Optional[str] = None,
+                     project_id: Optional[str] = None,
+                     project_name: Optional[str] = None,
+                     project_context: Optional[str] = None) -> str:
+        task_id = self.task_store.create_task(
+            instruction,
+            input_type,
+            attachments,
+            retried_from=retried_from,
+            project_id=project_id,
+            project_name=project_name,
+            project_context=project_context,
+        )
         self.event_bus.publish(task_id, "received", "Task received by SAM")
         self._queue.put(task_id)
         return task_id
 
     def get_task(self, task_id: str) -> Optional[dict]:
         return self.task_store.get_task(task_id)
+
+    def list_tasks(self, limit: int = 50) -> list[dict]:
+        return self.task_store.list_tasks(limit=limit)
 
     def cancel_task(self, task_id: str) -> bool:
         return self.task_store.request_cancel(task_id)
@@ -189,22 +211,28 @@ class TaskGateway:
         Phase 3A: only allowed once the original task has reached a
         terminal status. Retrying a still-active task would create two
         competing attempts at the same instruction racing through the
-        same single worker/Hands, which is exactly the "task pretending
-        to be active twice" scenario the reliability checkpoint calls
-        out — raises TaskAlreadyActiveError instead of silently allowing
-        it, same as before this was a real (if narrow) latent bug."""
+        same worker/Hands, so raises TaskAlreadyActiveError instead of silently allowing
+        it."""
         record = self.task_store.get_task(task_id)
         if not record:
             return None
         if record["status"] not in TERMINAL_STATUSES:
             raise TaskAlreadyActiveError(
                 f"Task {task_id} is still '{record['status']}' — cancel it first or wait for it to finish")
-        return self.submit_task(record["instruction"], record["input_type"], record["attachments"],
-                                 retried_from=task_id)
+        return self.submit_task(
+            record["instruction"],
+            record["input_type"],
+            record["attachments"],
+            retried_from=task_id,
+            project_id=record.get("project_id"),
+            project_name=record.get("project_name"),
+            project_context=record.get("project_context"),
+        )
 
     def health(self) -> dict:
         with self._active_lock:
             active = self._active_task_id
+            active_list = list(self._active_task_ids)
         worker_alive = self._worker.is_alive()
         brain_reachable = self.brain._check_ollama()
         vision_available = self.vision_adapter.model_available() if brain_reachable else None
@@ -219,7 +247,9 @@ class TaskGateway:
             "vision_model_available": vision_available,
             "whisper_available": whisper_available,
             "active_task": active,
+            "active_tasks": active_list,
             "queue_depth": self._queue.qsize(),
+            "max_workers": self.max_concurrent_tasks,
             "uptime_seconds": round(time.time() - self._started_at, 1),
             "version": GATEWAY_VERSION,
         }
@@ -227,11 +257,14 @@ class TaskGateway:
     # ─── Brain (local model) selection ──────────────────────────────────
 
     def _is_busy(self) -> bool:
-        """True while a task is running or waiting. Callers hold
+        """True while one or more tasks are running or waiting. Callers hold
         self._active_lock, which is what makes "not busy" stay true until
-        they release it (the worker takes the same lock before it starts
-        a task)."""
-        return self._active_task_id is not None or self._queue.qsize() > 0
+        they release it (the dispatcher takes the same lock before spawning)."""
+        return (
+            self._active_task_id is not None
+            or len(self._active_task_ids) > 0
+            or self._queue.qsize() > 0
+        )
 
     def get_brain_status(self) -> dict:
         """Brain/model state for GET /api/models: provider status, the
@@ -298,22 +331,40 @@ class TaskGateway:
 
     def _worker_loop(self):
         while not self._stop.is_set():
+            if not self._slots.acquire(timeout=0.5):
+                continue
             try:
                 task_id = self._queue.get(timeout=0.5)
             except queue.Empty:
+                self._slots.release()
                 continue
+            if self._stop.is_set():
+                self._slots.release()
+                break
             with self._active_lock:
+                self._active_task_ids.add(task_id)
                 self._active_task_id = task_id
-            try:
-                self._run_task_with_timeout(task_id)
-            except Exception as e:
-                logger.error(f"Unhandled error processing task {task_id}: {e}", exc_info=True)
-                self.task_store.update_status(task_id, "failed", error=str(e))
-                self.event_bus.publish(task_id, "failed", f"Unhandled error: {e}")
-            finally:
-                with self._active_lock:
-                    self._active_task_id = None
-                self.task_store.cleanup_cancel_event(task_id)
+            threading.Thread(
+                target=self._execute_task_slot,
+                args=(task_id,),
+                daemon=True,
+                name=f"iqoo-slot-{task_id[:8]}",
+            ).start()
+
+    def _execute_task_slot(self, task_id: str):
+        try:
+            self._run_task_with_timeout(task_id)
+        except Exception as e:
+            logger.error(f"Unhandled error processing task {task_id}: {e}", exc_info=True)
+            self.task_store.update_status(task_id, "failed", error=str(e))
+            self.event_bus.publish(task_id, "failed", f"Unhandled error: {e}")
+        finally:
+            with self._active_lock:
+                self._active_task_ids.discard(task_id)
+                if self._active_task_id == task_id or self._active_task_id not in self._active_task_ids:
+                    self._active_task_id = next(iter(self._active_task_ids), None)
+            self.task_store.cleanup_cancel_event(task_id)
+            self._slots.release()
 
     def _run_task_with_timeout(self, task_id: str):
         """Runs _process_task on a dedicated thread with a hard
@@ -440,10 +491,35 @@ class TaskGateway:
         from core.tiered_router import ExecutionTier
         from licensing.tier import get_tier, PRO, FREE_TIER_MEMORY_RETENTION_DAYS
 
+        # Enrich instruction with workspace/project context when scoped to a project
+        effective_instruction = instruction
+        proj_id = record.get("project_id")
+        proj_name = record.get("project_name")
+        proj_ctx = record.get("project_context")
+        proj_folder = None
+        if proj_id and (not proj_ctx or not proj_name):
+            try:
+                mem_store = self.memory.get_store(self.settings)
+                if mem_store and hasattr(mem_store, "list_projects"):
+                    match = next((p for p in mem_store.list_projects() if p.get("id") == proj_id), None)
+                    if match:
+                        proj_name = proj_name or match.get("name")
+                        proj_folder = match.get("folder_path")
+                        proj_ctx = proj_ctx or match.get("context")
+            except Exception:
+                pass
+        if proj_name or proj_folder or proj_ctx:
+            prefix_parts = [f"[Active Project: {proj_name or proj_id}]"]
+            if proj_folder:
+                prefix_parts.append(f"Workspace Folder: {proj_folder}")
+            if proj_ctx:
+                prefix_parts.append(f"Project Context: {proj_ctx}")
+            effective_instruction = "\n".join(prefix_parts) + f"\n\nTask: {instruction}"
+
         try:
             retention_days = None if get_tier(self.settings) == PRO else FREE_TIER_MEMORY_RETENTION_DAYS
             session = Session(
-                user_input=instruction,
+                user_input=effective_instruction,
                 identity=self.identity.load(),
                 memories=self.memory.retrieve(instruction, self.settings, retention_days=retention_days),
                 founder_context=self.founder_mode.get_context(),
@@ -498,7 +574,7 @@ class TaskGateway:
                     self.event_bus.publish(task_id, phase, message)
 
                 outcome = self.react_loop.run_planned_task(
-                    task=instruction,
+                    task=effective_instruction,
                     brain=self.brain,
                     session=session,
                     founder_context=session.founder_context,

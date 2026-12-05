@@ -39,6 +39,11 @@ export function RecentTasks({
           >
             <div className="flex items-center gap-2 truncate min-w-0">
               <StatusPill state={phaseToSamState(task.status)} />
+              {task.project_name && (
+                <span className="shrink-0 rounded border border-line/60 bg-void/50 px-1.5 py-0.5 text-[10px] text-mute">
+                  {task.project_name}
+                </span>
+              )}
               <span className="truncate text-ink font-medium">{labelOf(task)}</span>
             </div>
             <span className="shrink-0 font-mono text-[10px] text-mute/60">

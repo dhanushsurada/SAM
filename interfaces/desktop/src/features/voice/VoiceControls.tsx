@@ -1,10 +1,23 @@
 import { useEffect, useRef, useState } from "react";
 import { FiMic, FiSquare, FiVolume2, FiVolumeX, FiX, FiSliders, FiCheck, FiPlay } from "react-icons/fi";
 import { useTaskSession } from "@/stores/taskSession";
+import { getVoiceCatalog, updateSettings, type VoicePreset } from "@/api/client";
 import { useVoice } from "./VoiceProvider";
 import { isBusy } from "./voiceMachine";
 import { taskLabel } from "./taskLabel";
 import type { LabelledTask } from "./taskLabel";
+
+const FALLBACK_VOICES: VoicePreset[] = [
+  { id: "af_bella", name: "Bella", accent: "US", gender: "Female", description: "Warm & clear" },
+  { id: "af_heart", name: "Heart", accent: "US", gender: "Female", description: "Natural & expressive" },
+  { id: "af_sarah", name: "Sarah", accent: "US", gender: "Female", description: "Calm & balanced" },
+  { id: "af_sky", name: "Sky", accent: "US", gender: "Female", description: "Bright & crisp" },
+  { id: "am_adam", name: "Adam", accent: "US", gender: "Male", description: "Deep & steady" },
+  { id: "am_michael", name: "Michael", accent: "US", gender: "Male", description: "Clean studio" },
+  { id: "am_fenrir", name: "Fenrir", accent: "US", gender: "Male", description: "Rich narrative" },
+  { id: "bf_emma", name: "Emma", accent: "UK", gender: "Female", description: "Polished British" },
+  { id: "bm_george", name: "George", accent: "UK", gender: "Male", description: "Warm British" },
+];
 
 /** How a task's instruction is shown: a voice task shows what SAM heard. */
 export function useTaskLabel(): (task: LabelledTask) => string {
@@ -88,18 +101,44 @@ export function VoiceAudioPriorityControl({ size = 16 }: { size?: number }) {
   const { audioConfig, setAudioConfig, speak, wakeWordEnabled, setWakeWordEnabled } = useVoice();
   const [open, setOpen] = useState(false);
   const [testing, setTesting] = useState(false);
+  const [voices, setVoices] = useState<VoicePreset[]>(FALLBACK_VOICES);
+  const [selectedVoice, setSelectedVoice] = useState<string>("af_bella");
+  const [savingVoice, setSavingVoice] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
+    let mounted = true;
+    getVoiceCatalog()
+      .then((res) => {
+        if (!mounted) return;
+        if (Array.isArray(res.voices) && res.voices.length > 0) setVoices(res.voices);
+        if (res.selected_voice) setSelectedVoice(res.selected_voice);
+      })
+      .catch(() => {});
     const handleClickOutside = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    return () => {
+      mounted = false;
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, [open]);
+
+  const handleSelectVoice = async (voiceId: string) => {
+    setSelectedVoice(voiceId);
+    setSavingVoice(true);
+    try {
+      await updateSettings({ kokoro_voice: voiceId });
+    } catch {
+      // ignore if backend unavailable in standalone web preview
+    } finally {
+      setSavingVoice(false);
+    }
+  };
 
   const handleTestAudio = async () => {
     setTesting(true);
@@ -263,6 +302,26 @@ export function VoiceAudioPriorityControl({ size = 16 }: { size?: number }) {
                   }`}
                 />
               </button>
+            </div>
+
+            {/* SAM Voice Selector */}
+            <div className="space-y-1.5 pt-1.5 border-t border-line/30">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="text-ink font-medium">SAM Voice</span>
+                {savingVoice && <span className="text-[10px] text-mute">Saving…</span>}
+              </div>
+              <select
+                aria-label="Choose SAM voice"
+                value={selectedVoice}
+                onChange={(e) => void handleSelectVoice(e.target.value)}
+                className="w-full rounded-md border border-line bg-void px-2 py-1.5 text-xs text-ink focus:border-ember focus:outline-none"
+              >
+                {voices.map((v) => (
+                  <option key={v.id} value={v.id}>
+                    {v.name} ({v.accent} · {v.gender}) — {v.description}
+                  </option>
+                ))}
+              </select>
             </div>
 
             {/* Test Audibility Button */}

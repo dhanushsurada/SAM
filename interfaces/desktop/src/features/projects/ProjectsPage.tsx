@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { FiFolder, FiPlus, FiTrash2, FiMessageSquare } from "react-icons/fi";
+import { FiFolder, FiPlus, FiTrash2, FiMessageSquare, FiPlay } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/Button";
@@ -69,6 +69,11 @@ export function ProjectsPage() {
   const handleOpenInChat = (project: ProjectItem) => {
     localStorage.setItem("sam.desktop.active_project", JSON.stringify(project));
     navigate("/chat");
+  };
+
+  const handleRunTaskForProject = (project: ProjectItem) => {
+    localStorage.setItem("sam.desktop.active_project", JSON.stringify(project));
+    navigate("/tasks");
   };
 
   return (
@@ -192,6 +197,14 @@ export function ProjectsPage() {
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => handleRunTaskForProject(proj)}
+                    title="Run parallel tasks scoped to this project"
+                  >
+                    <FiPlay size={12} /> Run Task
+                  </Button>
                   <Button
                     variant="ghost"
                     size="sm"

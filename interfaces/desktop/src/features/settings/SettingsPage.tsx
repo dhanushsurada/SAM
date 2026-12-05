@@ -7,7 +7,7 @@ import { useRuntime, useRuntimePolling } from "@/stores/runtime";
 import { Button } from "@/components/Button";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { isNative, launchAtLoginEnabled, setLaunchAtLogin, openOllamaDownload, repairRuntimeConfiguration } from "@/lib/native";
-import { getSettings, updateSettings } from "@/api/client";
+import { getSettings, updateSettings, getVoiceCatalog, type VoicePreset } from "@/api/client";
 import { useProfile } from "@/features/profile/ProfileContext";
 import { useVoice } from "@/features/voice/VoiceProvider";
 import { ThemePicker } from "@/features/theme/ThemePicker";
@@ -127,6 +127,19 @@ export function SettingsPage() {
   const { profile, isSignedIn, openProfileModal, openSignInModal, signOut } = useProfile();
   const { audioConfig, setAudioConfig, speak, wakeWordEnabled, setWakeWordEnabled } = useVoice();
   const [testingVoice, setTestingVoice] = useState(false);
+  const [voicePresets, setVoicePresets] = useState<VoicePreset[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    getVoiceCatalog()
+      .then((res) => {
+        if (active && Array.isArray(res.voices)) setVoicePresets(res.voices);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let current = true;
@@ -374,6 +387,51 @@ export function SettingsPage() {
               </div>
             </div>
           )}
+
+          <div className="flex items-center justify-between gap-3 border-t border-line/40 pt-3">
+            <div>
+              <p className="text-xs font-semibold text-ink">SAM Voice Character</p>
+              <p className="text-[11px] text-mute">
+                Pick a neural Kokoro voice personality and click Test Voice above to audition it live.
+              </p>
+            </div>
+            <select
+              aria-label="SAM voice preset"
+              value={String(values.kokoro_voice || "af_bella")}
+              onChange={async (e) => {
+                const voice = e.target.value;
+                setField("kokoro_voice", voice);
+                try {
+                  await updateSettings({ kokoro_voice: voice });
+                  setDirty((prev) => {
+                    const next = new Set(prev);
+                    next.delete("kokoro_voice");
+                    return next;
+                  });
+                } catch {
+                  // user can still click Save settings
+                }
+              }}
+              className="rounded-md border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-ember focus:outline-none"
+            >
+              {(voicePresets.length > 0
+                ? voicePresets
+                : [
+                    { id: "af_bella", name: "Bella", accent: "US", gender: "Female", description: "Warm default" },
+                    { id: "af_heart", name: "Heart", accent: "US", gender: "Female", description: "Expressive" },
+                    { id: "af_sarah", name: "Sarah", accent: "US", gender: "Female", description: "Calm" },
+                    { id: "am_adam", name: "Adam", accent: "US", gender: "Male", description: "Deep" },
+                    { id: "am_michael", name: "Michael", accent: "US", gender: "Male", description: "Studio" },
+                    { id: "bf_emma", name: "Emma", accent: "UK", gender: "Female", description: "British" },
+                    { id: "bm_george", name: "George", accent: "UK", gender: "Male", description: "British" },
+                  ]
+              ).map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.name} ({v.accent} · {v.gender})
+                </option>
+              ))}
+            </select>
+          </div>
 
           <div className="flex items-center justify-between gap-3 border-t border-line/40 pt-3">
             <div>

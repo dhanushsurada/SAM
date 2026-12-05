@@ -2,6 +2,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { useTaskSession } from "@/stores/taskSession";
 import { TaskComposer } from "@/features/iqoo/TaskComposer";
 import { ActiveTask } from "@/features/iqoo/ActiveTask";
+import { ParallelTasksBar } from "@/features/iqoo/ParallelTasksBar";
 import { SessionTaskList } from "@/features/iqoo/SessionTaskList";
 import { LifecycleStrip } from "./LifecycleStrip";
 
@@ -28,6 +29,7 @@ export function TasksPage() {
     submitTask,
     cancelling,
     cancelSelected,
+    cancelTask,
     retrying,
     retrySelected,
   } = useTaskSession();
@@ -37,11 +39,18 @@ export function TasksPage() {
       <PageHeader
         title="Tasks"
         mode="live"
-        description="What SAM is doing and has done this session, from request to outcome. A task runs on this computer and can use any of SAM's Hands."
+        description="Dispatch one or multiple tasks simultaneously across projects and monitor them in parallel."
       />
 
       <TaskComposer onSubmit={submitTask} submitting={submitting} />
       {submitError && <p className="text-xs text-danger">{submitError}</p>}
+
+      <ParallelTasksBar
+        tasks={sessionTasks}
+        selectedTaskId={selectedTaskId}
+        onSelect={selectTask}
+        onCancel={(id) => void cancelTask(id)}
+      />
 
       <div className="grid gap-4 grid-cols-1 md:grid-cols-[280px_1fr] transition-all duration-300">
         <SessionTaskList tasks={sessionTasks} selectedId={selectedTaskId} onSelect={selectTask} />
@@ -51,6 +60,7 @@ export function TasksPage() {
             <>
               <LifecycleStrip events={events} status={selectedTask.status} />
               <ActiveTask
+                key={selectedTask.task_id}
                 task={selectedTask}
                 events={events}
                 streamError={streamError}

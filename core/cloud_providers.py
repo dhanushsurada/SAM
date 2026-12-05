@@ -25,6 +25,7 @@ SUPPORTED_PROVIDERS = {
         "name": "Groq",
         "description": "Ultra-fast LPU inference (~500 tokens/sec, near-instant responses)",
         "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+        "key_url": "https://console.groq.com/keys",
         "format": "openai",
         "default_model": "llama-3.3-70b-versatile",
         "models": [
@@ -37,6 +38,7 @@ SUPPORTED_PROVIDERS = {
         "name": "Google Gemini",
         "description": "Google's fast multimodal frontier models with high free-tier rate limits",
         "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "key_url": "https://aistudio.google.com/apikey",
         "format": "openai",
         "default_model": "gemini-2.0-flash",
         "models": [
@@ -49,6 +51,7 @@ SUPPORTED_PROVIDERS = {
         "name": "OpenAI",
         "description": "Industry benchmark models (GPT-4o, GPT-4o-mini)",
         "endpoint": "https://api.openai.com/v1/chat/completions",
+        "key_url": "https://platform.openai.com/api-keys",
         "format": "openai",
         "default_model": "gpt-4o-mini",
         "models": [
@@ -60,6 +63,7 @@ SUPPORTED_PROVIDERS = {
         "name": "Anthropic Claude",
         "description": "Claude 3.5 series with advanced reasoning and tool use",
         "endpoint": "https://api.anthropic.com/v1/messages",
+        "key_url": "https://console.anthropic.com/settings/keys",
         "format": "anthropic",
         "default_model": "claude-3-5-haiku-20241022",
         "models": [
@@ -71,6 +75,7 @@ SUPPORTED_PROVIDERS = {
         "name": "OpenRouter",
         "description": "Unified gateway to over 100+ open and proprietary AI models",
         "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+        "key_url": "https://openrouter.ai/keys",
         "format": "openai",
         "default_model": "meta-llama/llama-3.3-70b-instruct",
         "models": [
@@ -173,6 +178,7 @@ def get_providers_status() -> List[Dict[str, Any]]:
             "id": pid,
             "name": meta["name"],
             "description": meta["description"],
+            "key_url": meta.get("key_url"),
             "configured": has_key,
             "masked_key": masked_key,
             "default_model": meta["default_model"],

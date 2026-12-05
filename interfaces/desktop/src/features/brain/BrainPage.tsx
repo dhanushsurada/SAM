@@ -12,8 +12,17 @@ import {
   type CloudProvider,
   type ModelNotification,
 } from "@/api/client";
+import { openExternalUrl } from "@/lib/native";
 import { useBrain } from "./useBrain";
 import { activeSourceLabel, describeOverrides, modelMeta, switchBlockedReason } from "./format";
+
+const PROVIDER_KEY_URLS: Record<string, string> = {
+  groq: "https://console.groq.com/keys",
+  gemini: "https://aistudio.google.com/app/apikey",
+  openai: "https://platform.openai.com/api-keys",
+  anthropic: "https://console.anthropic.com/settings/keys",
+  openrouter: "https://openrouter.ai/keys",
+};
 
 function Chip({ children, tone }: { children: string; tone: "ember" | "plain" | "emerald" }) {
   let style = "border-line text-mute";
@@ -258,15 +267,14 @@ export function BrainPage() {
                   <p className="text-xs text-mute">{n.description}</p>
                 </div>
                 {n.action_url ? (
-                  <a
-                    href={n.action_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="shrink-0 flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded border border-line bg-surface hover:text-ink text-mute transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => void openExternalUrl(n.action_url!)}
+                    className="shrink-0 flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded border border-line bg-surface hover:text-ink hover:border-ember/40 text-mute transition-colors cursor-pointer"
                   >
                     <span>Get Key</span>
                     <FiExternalLink size={11} />
-                  </a>
+                  </button>
                 ) : n.configured ? (
                   <Button
                     variant="secondary"
@@ -346,17 +354,30 @@ export function BrainPage() {
                         <p className="text-xs text-mute mt-0.5">{p.description}</p>
                       </div>
 
-                      {isConfigured && (
-                        <button
-                          type="button"
-                          onClick={() => void handleDeleteKey(p.id)}
-                          className="text-mute hover:text-danger p-1 text-xs flex items-center gap-1 transition-colors"
-                          title="Remove saved API key"
-                        >
-                          <FiTrash2 size={13} />
-                          <span>Remove</span>
-                        </button>
-                      )}
+                      <div className="flex items-center gap-2 shrink-0">
+                        {(p.key_url || PROVIDER_KEY_URLS[p.id]) && (
+                          <button
+                            type="button"
+                            onClick={() => void openExternalUrl(p.key_url || PROVIDER_KEY_URLS[p.id])}
+                            className="flex items-center gap-1 rounded border border-line bg-surface-raised px-2.5 py-1 text-xs font-medium text-ink hover:border-ember/50 transition-colors cursor-pointer"
+                            title={`Open ${p.name} API keys dashboard`}
+                          >
+                            <span>Get Key</span>
+                            <FiExternalLink size={11} />
+                          </button>
+                        )}
+                        {isConfigured && (
+                          <button
+                            type="button"
+                            onClick={() => void handleDeleteKey(p.id)}
+                            className="text-mute hover:text-danger p-1 text-xs flex items-center gap-1 transition-colors cursor-pointer"
+                            title="Remove saved API key"
+                          >
+                            <FiTrash2 size={13} />
+                            <span>Remove</span>
+                          </button>
+                        )}
+                      </div>
                     </div>
 
                     {/* Key input row */}

@@ -46,7 +46,6 @@ FAST_APP_PATTERNS = [
     (re.compile(r"\b(?:open|launch|start|switch to)\s+(?:vs\s*code|vscode|code)\b", re.IGNORECASE), "Visual Studio Code", "open_app"),
     (re.compile(r"\b(?:open|launch|start|switch to)\s+(?:terminal|iterm)\b", re.IGNORECASE), "Terminal", "open_app"),
     (re.compile(r"\b(?:open|launch|start|switch to)\s+notes\b", re.IGNORECASE), "Notes", "open_app"),
-    (re.compile(r"\b(?:open|launch|start|switch to)\s+(?:calendar|cal)\b", re.IGNORECASE), "Calendar", "open_app"),
     (re.compile(r"\b(?:open|launch|start|switch to)\s+calculator\b", re.IGNORECASE), "Calculator", "open_app"),
     (re.compile(r"\b(?:open|launch|start|switch to)\s+slack\b", re.IGNORECASE), "Slack", "open_app"),
     (re.compile(r"\b(?:open|launch|start|switch to)\s+whatsapp\b", re.IGNORECASE), "WhatsApp", "open_app"),
@@ -229,12 +228,11 @@ class JevReflexEngine:
                     decision.executed = True
 
             elif decision.action == "search_notes":
-                # Leap-Ahead: Speculative Context Injection
+                # Leap-Ahead: Speculative Context Injection (local markdown notes only;
+                # never launch Mail or Calendar AppleScript speculatively mid-sentence).
                 context = ""
                 if self.notes_vault and hasattr(self.notes_vault, "get_active_plate"):
                     context = self.notes_vault.get_active_plate()
-                elif self.briefing_agent and hasattr(self.briefing_agent, "get_quick_summary"):
-                    context = self.briefing_agent.get_quick_summary()
                 
                 if context:
                     self._speculative_context = context

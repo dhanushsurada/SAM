@@ -18,6 +18,9 @@ export interface TaskCreateRequest {
   instruction: string;
   input_type: InputType;
   attachments: Attachment[];
+  project_id?: string | null;
+  project_name?: string | null;
+  project_context?: string | null;
 }
 
 /**
@@ -53,6 +56,8 @@ export interface TaskRecord {
   cancel_requested: boolean;
   created_at: string;
   updated_at: string;
+  project_id?: string | null;
+  project_name?: string | null;
 }
 
 export interface ExecutionEvent {
@@ -79,7 +84,9 @@ export interface HealthStatus {
   vision_model_available: boolean | null;
   whisper_available: boolean;
   active_task: string | null;
+  active_tasks?: string[];
   queue_depth: number;
+  max_workers?: number;
   uptime_seconds: number;
   version: string;
 }

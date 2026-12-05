@@ -217,10 +217,30 @@ export interface CloudProvider {
   id: string;
   name: string;
   description: string;
+  key_url?: string | null;
   configured: boolean;
   masked_key: string;
   default_model: string;
   models: CloudModel[];
+}
+
+export interface VoicePreset {
+  id: string;
+  name: string;
+  accent: string;
+  gender: string;
+  description: string;
+}
+
+export interface VoiceCatalogResponse {
+  voices: VoicePreset[];
+  selected_voice: string;
+  tts_engine: string;
+  speech_rate: number;
+}
+
+export function getVoiceCatalog(): Promise<VoiceCatalogResponse> {
+  return request<VoiceCatalogResponse>("/voice/voices", undefined, CORE_BASE);
 }
 
 export interface ModelNotification {

@@ -93,6 +93,20 @@ export function ConnectPage() {
   const [waAccessToken, setWaAccessToken] = useState("");
   const [waVerifyToken, setWaVerifyToken] = useState("");
   const [showGuide, setShowGuide] = useState(false);
+  const [skippedGuides, setSkippedGuides] = useState<Record<ChannelTab, boolean>>({
+    android: false,
+    telegram: false,
+    whatsapp: false,
+    ios: false,
+  });
+
+  const skipInstructions = (tab: ChannelTab) => {
+    setSkippedGuides((prev) => ({ ...prev, [tab]: true }));
+  };
+
+  const reopenInstructions = (tab: ChannelTab) => {
+    setSkippedGuides((prev) => ({ ...prev, [tab]: false }));
+  };
 
   const tasksRef = useRef(tasks);
   tasksRef.current = tasks;
@@ -454,6 +468,36 @@ export function ConnectPage() {
             </div>
           </div>
 
+          {!skippedGuides.android ? (
+            <div className="rounded-lg border border-ember/25 bg-ember/5 p-3.5 space-y-2.5 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-ink">Android Setup Instructions</span>
+                <button
+                  type="button"
+                  onClick={() => skipInstructions("android")}
+                  className="rounded-md border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-mute hover:text-ink transition-colors cursor-pointer"
+                >
+                  Skip instructions →
+                </button>
+              </div>
+              <ol className="list-decimal list-inside space-y-1.5 text-[11px] text-mute leading-relaxed">
+                <li>Install and open the <strong>SAM Companion</strong> app on your Android device.</li>
+                <li>Connect your phone and Mac to the same Wi-Fi (or switch to the <strong>USB Cable</strong> tab above and run the <code>adb reverse</code> command).</li>
+                <li>Click <strong>Generate Pairing Key</strong> below and enter the Server URL and one-time Token in the Android app.</li>
+              </ol>
+            </div>
+          ) : (
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => reopenInstructions("android")}
+                className="text-[11px] text-ember-text hover:underline cursor-pointer"
+              >
+                Show setup instructions
+              </button>
+            </div>
+          )}
+
           {androidMode === "wifi" ? (
             <div className="space-y-3 text-xs">
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-void/40 p-3">
@@ -553,7 +597,10 @@ export function ConnectPage() {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => setShowTgConfig((v) => !v)}
+                onClick={() => {
+                  setShowTgConfig((v) => !v);
+                  reopenInstructions("telegram");
+                }}
               >
                 <FiSettings size={13} /> {tgChannel?.configured ? "Edit Bot" : "Setup Bot"}
               </Button>
@@ -571,6 +618,47 @@ export function ConnectPage() {
               </Button>
             </div>
           </div>
+
+          {/* Step-by-Step Telegram Bot Instructions (always shown by default on setup, with Skip) */}
+          {!skippedGuides.telegram ? (
+            <div className="rounded-lg border border-sky-500/25 bg-sky-500/5 p-3.5 space-y-2.5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-ink">Step-by-Step Telegram Bot Setup</span>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => void handleOpenExternal("https://t.me/BotFather")}
+                  >
+                    Open @BotFather <FiExternalLink size={11} />
+                  </Button>
+                  <button
+                    type="button"
+                    onClick={() => skipInstructions("telegram")}
+                    className="rounded-md border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-mute hover:text-ink transition-colors cursor-pointer"
+                  >
+                    Skip instructions →
+                  </button>
+                </div>
+              </div>
+              <ol className="list-decimal list-inside space-y-1.5 text-[11px] text-mute leading-relaxed">
+                <li>Open Telegram, start a chat with <strong>@BotFather</strong>, and send the command <code>/newbot</code>.</li>
+                <li>Pick a display name (e.g. <em>My SAM</em>) and a unique username ending in <code>bot</code> (e.g. <code>my_sam_remote_bot</code>).</li>
+                <li>@BotFather will reply with an HTTP API token (looks like <code>123456789:AAF...</code>). Paste both the <strong>Bot Token</strong> and <strong>Bot Username</strong> below and click <strong>Save Bot Config</strong>.</li>
+                <li>Click <strong>Activate Bot</strong> above, then click <strong>Pair Chat</strong> and send the generated <code>/start ...</code> command to your bot in Telegram to trust your account.</li>
+              </ol>
+            </div>
+          ) : (
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => reopenInstructions("telegram")}
+                className="text-[11px] text-ember-text hover:underline cursor-pointer"
+              >
+                Show setup instructions
+              </button>
+            </div>
+          )}
 
           {/* Inline Telegram Setup Form */}
           {(showTgConfig || !tgChannel?.configured) && (
@@ -695,7 +783,14 @@ export function ConnectPage() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <Button variant="ghost" size="sm" onClick={() => setShowWaConfig((v) => !v)}>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setShowWaConfig((v) => !v);
+                  reopenInstructions("whatsapp");
+                }}
+              >
                 <FiSettings size={13} /> {waChannel?.configured ? "Edit Config" : "Setup Webhook"}
               </Button>
               <Button
@@ -711,6 +806,47 @@ export function ConnectPage() {
               </Button>
             </div>
           </div>
+
+          {/* Step-by-Step WhatsApp Cloud Setup Instructions (always shown by default on setup, with Skip) */}
+          {!skippedGuides.whatsapp ? (
+            <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3.5 space-y-2.5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-semibold text-ink">Step-by-Step WhatsApp Cloud API Setup</span>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => void handleOpenExternal("https://developers.facebook.com/apps/")}
+                  >
+                    Meta Developers <FiExternalLink size={11} />
+                  </Button>
+                  <button
+                    type="button"
+                    onClick={() => skipInstructions("whatsapp")}
+                    className="rounded-md border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-mute hover:text-ink transition-colors cursor-pointer"
+                  >
+                    Skip instructions →
+                  </button>
+                </div>
+              </div>
+              <ol className="list-decimal list-inside space-y-1.5 text-[11px] text-mute leading-relaxed">
+                <li>Create a <strong>Business</strong> app in Meta for Developers and add the <strong>WhatsApp</strong> product.</li>
+                <li>In <strong>WhatsApp → API Setup</strong>, copy your <strong>Phone Number ID</strong>, sender number, and generate a <strong>System User Access Token</strong>.</li>
+                <li>In <strong>WhatsApp → Configuration → Webhook</strong>, set Callback URL to your SAM webhook endpoint (use a public HTTPS tunnel such as Cloudflare Tunnel or ngrok pointing to port <code>{bridgeStatus?.api_port || 8420}</code> for Meta Cloud delivery), enter your <strong>Verify Token</strong>, and subscribe to the <code>messages</code> webhook field.</li>
+                <li>Enter the credentials below, save, click <strong>Activate Bridge</strong>, then click <strong>Pair Number</strong> to authorize your personal WhatsApp number.</li>
+              </ol>
+            </div>
+          ) : (
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => reopenInstructions("whatsapp")}
+                className="text-[11px] text-ember-text hover:underline cursor-pointer"
+              >
+                Show setup instructions
+              </button>
+            </div>
+          )}
 
           {/* Webhook URL Box */}
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-void/40 px-3 py-2 text-xs">
@@ -834,6 +970,36 @@ export function ConnectPage() {
               Generate Shortcut Config
             </Button>
           </div>
+
+          {!skippedGuides.ios ? (
+            <div className="rounded-lg border border-pink-500/25 bg-pink-500/5 p-3.5 space-y-2.5 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-ink">Step-by-Step iPhone &amp; Siri Shortcut Setup</span>
+                <button
+                  type="button"
+                  onClick={() => skipInstructions("ios")}
+                  className="rounded-md border border-line bg-surface px-2.5 py-1 text-[11px] font-medium text-mute hover:text-ink transition-colors cursor-pointer"
+                >
+                  Skip instructions →
+                </button>
+              </div>
+              <ol className="list-decimal list-inside space-y-1.5 text-[11px] text-mute leading-relaxed">
+                <li>Make sure your iPhone and Mac are on the same local Wi-Fi network.</li>
+                <li>Click <strong>Generate Shortcut Config</strong> above to generate the full step-by-step Shortcut JSON payload.</li>
+                <li>In Apple&apos;s <strong>Shortcuts</strong> app on your iPhone, add <em>Ask for Input</em> → <em>Get Contents of URL (POST JSON)</em> targeting the URL below → <em>Get Dictionary Value (spoken_text)</em> → <em>Speak Text</em>.</li>
+              </ol>
+            </div>
+          ) : (
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => reopenInstructions("ios")}
+                className="text-[11px] text-ember-text hover:underline cursor-pointer"
+              >
+                Show setup instructions
+              </button>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-void/40 px-3 py-2 text-xs">
             <div className="min-w-0">

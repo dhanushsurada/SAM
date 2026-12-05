@@ -18,6 +18,17 @@ test("code blocks are not read aloud and links are not spelled out", () => {
   );
 });
 
+test("website slashes, stars, pipes, underscores, and standalone hyphens are cleaned", () => {
+  assert.equal(
+    cleanForSpeech("Check github.com/JustVugg/colibri-repo * important * | col_one --flag -> done"),
+    "Check github.com important col one flag done",
+  );
+  assert.equal(
+    cleanForSpeech("File at /Users/dhanush/src/app_main.py has 2 items"),
+    "File at Users dhanush src app main.py has 2 items",
+  );
+});
+
 test("a line break is a full stop, unless the line already ended with punctuation", () => {
   assert.equal(cleanForSpeech("Opened Safari\nWent to GitHub"), "Opened Safari. Went to GitHub");
   assert.equal(cleanForSpeech("Opened Safari.\nWent to GitHub!\nDone?\nYes"), "Opened Safari. Went to GitHub! Done? Yes");

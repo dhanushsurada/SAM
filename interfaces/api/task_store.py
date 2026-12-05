@@ -77,17 +77,26 @@ class TaskStore:
                     error TEXT,
                     cancel_requested INTEGER NOT NULL DEFAULT 0,
                     created_at TEXT NOT NULL,
-                    updated_at TEXT NOT NULL
+                    updated_at TEXT NOT NULL,
+                    project_id TEXT,
+                    project_name TEXT,
+                    project_context TEXT
                 )
             """)
             # Phase 3A: additive column for pre-existing Phase 1/2
             # databases that predate it. SQLite has no "ADD COLUMN IF
             # NOT EXISTS", so the standard lightweight-migration pattern
             # is to attempt it and swallow the "duplicate column" error.
-            try:
-                conn.execute("ALTER TABLE tasks ADD COLUMN retried_from TEXT")
-            except sqlite3.OperationalError:
-                pass  # column already exists
+            for col_def in (
+                "retried_from TEXT",
+                "project_id TEXT",
+                "project_name TEXT",
+                "project_context TEXT",
+            ):
+                try:
+                    conn.execute(f"ALTER TABLE tasks ADD COLUMN {col_def}")
+                except sqlite3.OperationalError:
+                    pass  # column already exists
             conn.commit()
         logger.info(f"iQOO task store DB at {TASKS_DB_PATH}")
 
@@ -95,18 +104,23 @@ class TaskStore:
 
     def create_task(self, instruction: str, input_type: str = "text",
                      attachments: Optional[List[Dict]] = None,
-                     retried_from: Optional[str] = None) -> str:
+                     retried_from: Optional[str] = None,
+                     project_id: Optional[str] = None,
+                     project_name: Optional[str] = None,
+                     project_context: Optional[str] = None) -> str:
         task_id = str(uuid.uuid4())
         now = datetime.now().isoformat()
         with sqlite3.connect(TASKS_DB_PATH) as conn:
             conn.execute(
                 "INSERT INTO tasks (task_id, instruction, input_type, attachments, "
-                "status, created_at, updated_at, retried_from) VALUES (?,?,?,?,?,?,?,?)",
+                "status, created_at, updated_at, retried_from, project_id, project_name, project_context) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                 (task_id, instruction, input_type, json.dumps(attachments or []),
-                 "queued", now, now, retried_from)
+                 "queued", now, now, retried_from, project_id, project_name, project_context)
             )
             conn.commit()
         logger.info(f"Task created: {task_id} ({input_type})" +
+                    (f" [project={project_name or project_id}]" if (project_id or project_name) else "") +
                     (f" [retry of {retried_from}]" if retried_from else ""))
         return task_id
 
@@ -114,7 +128,8 @@ class TaskStore:
         with sqlite3.connect(TASKS_DB_PATH) as conn:
             row = conn.execute(
                 "SELECT task_id, instruction, input_type, attachments, status, "
-                "result_text, error, cancel_requested, created_at, updated_at, retried_from "
+                "result_text, error, cancel_requested, created_at, updated_at, retried_from, "
+                "project_id, project_name, project_context "
                 "FROM tasks WHERE task_id = ?",
                 (task_id,)
             ).fetchone()
@@ -122,7 +137,7 @@ class TaskStore:
             return None
         cols = ["task_id", "instruction", "input_type", "attachments", "status",
                 "result_text", "error", "cancel_requested", "created_at", "updated_at",
-                "retried_from"]
+                "retried_from", "project_id", "project_name", "project_context"]
         record = dict(zip(cols, row))
         record["attachments"] = json.loads(record["attachments"])
         record["cancel_requested"] = bool(record["cancel_requested"])
@@ -131,11 +146,11 @@ class TaskStore:
     def list_tasks(self, limit: int = 50) -> List[Dict]:
         with sqlite3.connect(TASKS_DB_PATH) as conn:
             rows = conn.execute(
-                "SELECT task_id, instruction, status, created_at, updated_at "
+                "SELECT task_id, instruction, status, created_at, updated_at, project_id, project_name "
                 "FROM tasks ORDER BY created_at DESC LIMIT ?",
                 (limit,)
             ).fetchall()
-        cols = ["task_id", "instruction", "status", "created_at", "updated_at"]
+        cols = ["task_id", "instruction", "status", "created_at", "updated_at", "project_id", "project_name"]
         return [dict(zip(cols, r)) for r in rows]
 
     # ─── Update ─────────────────────────────────────────────────────────

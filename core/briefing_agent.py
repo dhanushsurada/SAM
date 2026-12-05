@@ -77,17 +77,40 @@ class MorningBriefingAgent:
         self.notes_vault = notes_vault
         self.controller = controller
 
-    def get_calendar_events(self, date: Optional[datetime.date] = None) -> List[CalendarEvent]:
-        """Fetch today's events from system calendar."""
+    @staticmethod
+    def _is_mac_app_running(app_name: str) -> bool:
+        """Check whether a macOS GUI app is already running without launching it."""
+        if not IS_MAC:
+            return False
+        try:
+            res = subprocess.run(
+                [
+                    "osascript",
+                    "-e",
+                    f'tell application "System Events" to return (name of processes) contains "{app_name}"',
+                ],
+                capture_output=True,
+                text=True,
+                timeout=2,
+            )
+            return res.returncode == 0 and res.stdout.strip().lower() == "true"
+        except Exception:
+            return False
+
+    def get_calendar_events(
+        self,
+        date: Optional[datetime.date] = None,
+        allow_app_launch: bool = False,
+    ) -> List[CalendarEvent]:
+        """Fetch today's events without spontaneously launching closed GUI apps."""
         target_date = date or datetime.date.today()
         events: List[CalendarEvent] = []
 
         if IS_MAC:
-            events = self._get_mac_calendar_events(target_date)
+            events = self._get_mac_calendar_events(target_date, allow_app_launch=allow_app_launch)
 
-        # If no native events found or non-Mac, provide standard day schedule
+        # If no native events found or non-Mac, check local schedule file if present
         if not events:
-            # Check local schedule file if present
             local_cal = os.path.expanduser("~/.sam_data/calendar.json")
             if os.path.exists(local_cal):
                 try:
@@ -107,9 +130,16 @@ class MorningBriefingAgent:
 
         return events
 
-    def _get_mac_calendar_events(self, target_date: datetime.date) -> List[CalendarEvent]:
+    def _get_mac_calendar_events(
+        self,
+        target_date: datetime.date,
+        allow_app_launch: bool = False,
+    ) -> List[CalendarEvent]:
         events = []
-        # Query Calendar via AppleScript
+        if not allow_app_launch and not self._is_mac_app_running("Calendar"):
+            logger.debug("Calendar.app is not running — skipping AppleScript query to avoid auto-launching it")
+            return events
+        # Query Calendar via AppleScript (only when already open or explicitly allowed)
         script = '''
         tell application "Calendar"
             set todayStart to current date
@@ -155,10 +185,13 @@ class MorningBriefingAgent:
             logger.debug(f"macOS Calendar AppleScript error: {e}")
         return events
 
-    def get_unread_emails(self, limit: int = 5) -> List[EmailItem]:
-        """Fetch priority unread emails from local mail client."""
+    def get_unread_emails(self, limit: int = 5, allow_app_launch: bool = False) -> List[EmailItem]:
+        """Fetch priority unread emails from local mail client without launching Mail.app unexpectedly."""
         emails: List[EmailItem] = []
         if IS_MAC:
+            if not allow_app_launch and not self._is_mac_app_running("Mail"):
+                logger.debug("Mail.app is not running — skipping AppleScript query to avoid auto-launching it")
+                return emails
             script = '''
             tell application "Mail"
                 set unreadMsgs to (messages of inbox whose read status is false)

@@ -13,6 +13,7 @@ import { useBrain } from "@/features/brain/useBrain";
 import { useProfile } from "@/features/profile/ProfileContext";
 import { TaskComposer } from "@/features/iqoo/TaskComposer";
 import { ActiveTask } from "@/features/iqoo/ActiveTask";
+import { ParallelTasksBar } from "@/features/iqoo/ParallelTasksBar";
 import { SystemPulse } from "./SystemPulse";
 import { BrainCard } from "./BrainCard";
 import { RecentTasks } from "./RecentTasks";
@@ -51,6 +52,7 @@ export function CommandCenterPage() {
     submitTask,
     cancelling,
     cancelSelected,
+    cancelTask,
     retrying,
     retrySelected,
     sessionTasks,
@@ -135,9 +137,17 @@ export function CommandCenterPage() {
         </div>
       </div>
 
-      {/* 4. Active Task Live Execution Card */}
+      {/* 4. Simultaneous Running Tasks Strip + Selected Active Task Card */}
+      <ParallelTasksBar
+        tasks={sessionTasks}
+        selectedTaskId={selectedTask?.task_id ?? null}
+        onSelect={selectTask}
+        onCancel={(id) => void cancelTask(id)}
+      />
+
       {selectedTask && (
         <ActiveTask
+          key={selectedTask.task_id}
           task={selectedTask}
           events={events}
           streamError={streamError}

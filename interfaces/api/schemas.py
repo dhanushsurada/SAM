@@ -48,6 +48,9 @@ class TaskCreateRequest(BaseModel):
     instruction: str = Field(..., min_length=1, max_length=4000)
     input_type: InputType = "text"
     attachments: List[Attachment] = Field(default_factory=list)
+    project_id: Optional[str] = None
+    project_name: Optional[str] = None
+    project_context: Optional[str] = None
 
     @model_validator(mode="after")
     def _check_attachments_match_input_type(self):
@@ -74,6 +77,8 @@ class TaskRecord(BaseModel):
     cancel_requested: bool
     created_at: str
     updated_at: str
+    project_id: Optional[str] = None
+    project_name: Optional[str] = None
 
 
 class ExecutionEvent(BaseModel):
@@ -91,7 +96,9 @@ class HealthStatus(BaseModel):
     vision_model_available: Optional[bool] = None
     whisper_available: bool
     active_task: Optional[str] = None
+    active_tasks: List[str] = Field(default_factory=list)
     queue_depth: int
+    max_workers: int = 4
     uptime_seconds: float
     version: str = "iqoo-phase3a"
 

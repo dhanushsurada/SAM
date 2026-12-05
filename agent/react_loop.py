@@ -7,7 +7,13 @@ Routes Brain decisions to the correct Hand.
 import time
 import logging
 import json
+import threading
 from typing import Optional, Dict, Any
+
+# Serialize physical screen/mouse/keyboard/Playwright interactions across
+# parallel tasks so simultaneous project/reasoning tasks never fight over
+# the cursor, foreground window focus, or browser thread.
+_DESKTOP_IO_LOCK = threading.RLock()
 
 from agent import planner
 from agent.reflection import ReflectionEngine
@@ -141,13 +147,16 @@ class ReactLoop:
                     ctrl_payload["type"] = "close_app"
                 elif action_str in ("screenshot", "click", "type", "hotkey", "press"):
                     ctrl_payload["type"] = action_str
-                return self._execute_control(ctrl_payload)
+                with _DESKTOP_IO_LOCK:
+                    return self._execute_control(ctrl_payload)
             elif action_str in ("browser", "open_browser", "web"):
-                return self._execute_browser(payload)
+                with _DESKTOP_IO_LOCK:
+                    return self._execute_browser(payload)
             elif action_str in ("terminal", "command", "bash", "shell"):
                 return self._execute_terminal(payload)
             elif action_str in ("vision", "see", "screen", "read_screen"):
-                return self._execute_vision(payload)
+                with _DESKTOP_IO_LOCK:
+                    return self._execute_vision(payload)
             elif action_str == "read_document":
                 return self._execute_read_document(payload)
             elif action_str == "search_knowledge":

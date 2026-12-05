@@ -38,6 +38,11 @@ export function SessionTaskList({
           }`}
         >
           <StatusPill state={phaseToSamState(task.status)} />
+          {task.project_name && (
+            <span className="shrink-0 rounded border border-line/60 bg-void/50 px-1 py-0.5 text-[9px] text-mute max-w-[70px] truncate">
+              {task.project_name}
+            </span>
+          )}
           <span className="min-w-0 flex-1 truncate text-ink">{labelOf(task)}</span>
           <FiChevronRight size={12} className="shrink-0 text-mute" />
         </button>

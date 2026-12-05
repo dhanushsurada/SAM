@@ -26,6 +26,21 @@ IS_WIN = PLATFORM == "Windows"
 
 KOKORO_SAMPLE_RATE = 24000
 
+AVAILABLE_KOKORO_VOICES = [
+    {"id": "af_bella", "name": "Bella", "accent": "American", "gender": "Female", "description": "Warm, clear conversational default"},
+    {"id": "af_heart", "name": "Heart", "accent": "American", "gender": "Female", "description": "Natural, expressive assistant voice"},
+    {"id": "af_sarah", "name": "Sarah", "accent": "American", "gender": "Female", "description": "Calm, balanced & professional"},
+    {"id": "af_nicole", "name": "Nicole", "accent": "American", "gender": "Female", "description": "Soft, poised & gentle"},
+    {"id": "af_sky", "name": "Sky", "accent": "American", "gender": "Female", "description": "Bright, crisp & upbeat"},
+    {"id": "af_nova", "name": "Nova", "accent": "American", "gender": "Female", "description": "Confident & articulate"},
+    {"id": "am_adam", "name": "Adam", "accent": "American", "gender": "Male", "description": "Deep, grounded & steady"},
+    {"id": "am_michael", "name": "Michael", "accent": "American", "gender": "Male", "description": "Clean, friendly studio male"},
+    {"id": "am_fenrir", "name": "Fenrir", "accent": "American", "gender": "Male", "description": "Rich, resonant narrative voice"},
+    {"id": "am_onyx", "name": "Onyx", "accent": "American", "gender": "Male", "description": "Crisp, modern & direct"},
+    {"id": "bf_emma", "name": "Emma", "accent": "British", "gender": "Female", "description": "Polished British RP female"},
+    {"id": "bm_george", "name": "George", "accent": "British", "gender": "Male", "description": "Warm British studio male"},
+]
+
 # How long synthesize_wav() leaves an engine alone after it failed. Long
 # enough that a missing or offline engine costs one slow attempt, not one per
 # reply; short enough that a first-use model download that failed (no
@@ -66,6 +81,7 @@ class TextToSpeech:
     def __init__(self, settings):
         self.settings = settings
         self._kokoro_pipeline = None
+        self._kokoro_pipelines = {}
         self._kokoro_loaded = False
         self._pyttsx3_engine = None
         # synthesize_wav() can be called from several API worker threads;
@@ -186,7 +202,13 @@ class TextToSpeech:
             raise ValueError("Nothing to speak")
 
         # In-memory WAV cache for zero-latency instant replay of common utterances
-        cache_key = f"{cleaned}:{getattr(self.settings, 'speech_rate', 1.0)}"
+        engine_name = getattr(self.settings, "tts_engine", "kokoro")
+        active_voice = (
+            getattr(self.settings, "piper_model", "en_US-lessac-medium")
+            if engine_name == "piper"
+            else getattr(self.settings, "kokoro_voice", "af_bella")
+        )
+        cache_key = f"{engine_name}:{active_voice}:{getattr(self.settings, 'speech_rate', 1.0)}:{cleaned}"
         if cache_key in self._synth_cache:
             return self._synth_cache[cache_key]
 
@@ -325,17 +347,28 @@ class TextToSpeech:
 
     def _kokoro_render(self, text: str):
         """Run Kokoro and return the whole utterance as one float32 array."""
+        voice = (getattr(self.settings, "kokoro_voice", "af_bella") or "af_bella").strip()
+        lang_code = "b" if voice.startswith("b") else "a"
+
+        # Preserve direct self._kokoro_pipeline overrides (used by tests / American default).
         if not self._kokoro_loaded:
-            self._load_kokoro()
-        if self._kokoro_pipeline is None:
+            self._load_kokoro(lang_code=lang_code)
+
+        pipeline = self._kokoro_pipelines.get(lang_code)
+        if pipeline is None:
+            if lang_code != "a" and self._kokoro_loaded and self._kokoro_pipeline is not None and hasattr(self._kokoro_pipeline, "model"):
+                self._load_kokoro(lang_code=lang_code)
+                pipeline = self._kokoro_pipelines.get(lang_code)
+            if pipeline is None:
+                pipeline = self._kokoro_pipeline
+        if pipeline is None:
             raise _EngineMissing("Kokoro not available")
 
         import numpy as np
-        voice = getattr(self.settings, "kokoro_voice", "af_bella")
         speed = getattr(self.settings, "speech_rate", 1.0)
 
         audio_chunks = []
-        for result in self._kokoro_pipeline(text, voice=voice, speed=speed):
+        for result in pipeline(text, voice=voice, speed=speed):
             # Kokoro yields Result objects with .audio (torch.Tensor) or (graphemes, phonemes, audio) tuples
             if hasattr(result, "audio"):
                 chunk = result.audio
@@ -370,12 +403,19 @@ class TextToSpeech:
     def _synth_kokoro(self, text: str) -> bytes:
         return self._pcm16_wav(self._kokoro_render(text), KOKORO_SAMPLE_RATE)
 
-    def _load_kokoro(self):
+    def _load_kokoro(self, lang_code: str = "a"):
         try:
             from kokoro import KPipeline
-            self._kokoro_pipeline = KPipeline(lang_code="a")
+            shared_model = getattr(self._kokoro_pipeline, "model", None)
+            if shared_model is not None:
+                pipeline = KPipeline(lang_code=lang_code, model=shared_model)
+            else:
+                pipeline = KPipeline(lang_code=lang_code)
+            self._kokoro_pipelines[lang_code] = pipeline
+            if self._kokoro_pipeline is None or lang_code == "a":
+                self._kokoro_pipeline = pipeline
             self._kokoro_loaded = True
-            logger.info("Kokoro TTS loaded")
+            logger.info(f"Kokoro TTS loaded (lang={lang_code})")
         except ImportError:
             logger.warning("Kokoro not installed")
             self._kokoro_loaded = True
@@ -524,13 +564,34 @@ class TextToSpeech:
 
     def _clean_for_speech(self, text: str) -> str:
         import re
+        # Fenced code blocks -> short placeholder
+        text = re.sub(r'```[\s\S]*?```', ' (code omitted) ', text)
+        # Markdown links [label](url) -> label
+        text = re.sub(r'\[([^\]]+?)\]\([^)]+?\)', r'\1', text)
+        # Raw URLs (with or without protocol) -> readable form instead of spelling slashes/symbols
+        text = re.sub(r'\bhttps?://[^\s)\]>"\']+', 'a link', text)
+        text = re.sub(r'\bwww\.[^\s)\]>"\']+', 'a link', text)
+        # Domain/path like github.com/org/repo-name -> github.com
+        text = re.sub(r'\b([a-zA-Z0-9-]+\.[a-zA-Z]{2,}(?:\.[a-zA-Z]{2,})?)/[^\s,;)]*', r'\1', text)
+        # Markdown emphasis, inline code, headings, strikethrough, blockquotes, lists
         text = re.sub(r'\*\*(.+?)\*\*', r'\1', text)
         text = re.sub(r'\*(.+?)\*', r'\1', text)
-        text = re.sub(r'`(.+?)`', r'\1', text)
-        text = re.sub(r'#{1,6}\s', '', text)
-        text = re.sub(r'\[(.+?)\]\(.+?\)', r'\1', text)
-        text = re.sub(r'^[\-\*]\s', '', text, flags=re.MULTILINE)
-        text = re.sub(r'^\d+\.\s', '', text, flags=re.MULTILINE)
+        text = re.sub(r'~~(.+?)~~', r'\1', text)
+        text = re.sub(r'`([^`]+?)`', r'\1', text)
+        text = re.sub(r'^#{1,6}\s*', '', text, flags=re.MULTILINE)
+        text = re.sub(r'^>\s*', '', text, flags=re.MULTILINE)
+        text = re.sub(r'^[-*_=\s]{3,}$', '', text, flags=re.MULTILINE)
+        text = re.sub(r'^[\-\*+•]\s+', '', text, flags=re.MULTILINE)
+        text = re.sub(r'^\d+\.\s+', '', text, flags=re.MULTILINE)
+        # Arrows, table pipes, file-path slashes, repeated hyphens, leftover symbol characters
+        text = re.sub(r'<->|->|=>|<-|→|←', ' ', text)
+        text = re.sub(r'[|*~^`\\]+', ' ', text)
+        text = re.sub(r'(?<!\S)-+(?!\S)|--+| - | -|- ', ' ', text)
+        # Convert file/route slashes and underscores into natural pauses/spaces
+        text = re.sub(r'/+', ' ', text)
+        text = text.replace('_', ' ')
+        # Strip unmatched brackets/braces while keeping parentheses for natural speech flow
+        text = re.sub(r'[\[\]{}<>]', ' ', text)
         text = re.sub(r'\n+', '. ', text)
         text = re.sub(r'\s+', ' ', text)
         return text.strip()

@@ -361,8 +361,17 @@ def create_task(req: TaskCreateRequest):
         instruction=req.instruction,
         input_type=req.input_type,
         attachments=[a.model_dump() for a in req.attachments],
+        project_id=req.project_id,
+        project_name=req.project_name,
+        project_context=req.project_context,
     )
     return gateway.get_task(task_id)
+
+
+@app.get("/api/iqoo/tasks", dependencies=[Depends(require_task_auth)])
+def list_recent_tasks(limit: int = 50):
+    gateway = get_gateway()
+    return {"tasks": gateway.list_tasks(limit=min(max(1, limit), 200))}
 
 
 @app.get("/api/iqoo/tasks/{task_id}", response_model=TaskRecord, dependencies=[Depends(require_task_auth)])
@@ -1154,6 +1163,47 @@ def sync_ecosystem_context(req: EcosystemSyncRequest):
         "ok": True,
         "synced_platforms": len(req.platforms),
         "synced_facts": synced_facts,
+    }
+
+
+@app.get("/api/briefing", dependencies=[Depends(require_local_caller)])
+def get_morning_briefing():
+    """Return local morning briefing without auto-launching Mail or Calendar."""
+    from core.briefing_agent import MorningBriefingAgent
+    from memory.notes_vault import NotesVaultRetriever
+
+    agent = MorningBriefingAgent(notes_vault=NotesVaultRetriever())
+    briefing = agent.generate_briefing()
+    return {
+        "greeting": briefing.greeting,
+        "date": briefing.date_str,
+        "events": [
+            {"title": e.title, "start": e.start_time, "is_virtual": e.is_virtual}
+            for e in briefing.events
+        ],
+        "urgent_emails": [
+            {"subject": m.subject, "sender": m.sender, "is_urgent": m.is_urgent}
+            for m in briefing.urgent_emails
+        ],
+        "notes_tasks": briefing.notes_tasks,
+        "recommendations": briefing.optimization.recommended_focus_blocks,
+        "next_meeting_prep": briefing.optimization.next_meeting_prep,
+        "spoken_summary": briefing.spoken_summary,
+        "markdown": briefing.executive_markdown,
+    }
+
+
+@app.get("/api/voice/voices", dependencies=[Depends(require_local_caller)])
+def list_voice_options():
+    """Return curated neural and system voice options along with active voice settings."""
+    from mouth.tts import AVAILABLE_KOKORO_VOICES
+
+    settings = _settings_instance()
+    return {
+        "voices": AVAILABLE_KOKORO_VOICES,
+        "selected_voice": getattr(settings, "kokoro_voice", "af_bella"),
+        "tts_engine": getattr(settings, "tts_engine", "kokoro"),
+        "speech_rate": getattr(settings, "speech_rate", 1.0),
     }
 
 
