@@ -34,12 +34,16 @@ recommended as a fast-follow (see PROGRESS.md "Next Action").
 """
 
 import base64
+import contextlib
+import io
 import logging
 import os
 import tempfile
+import threading
+import wave
 
 from multimodal.errors import PerceptionError
-from multimodal.media_validation import AUDIO_MIME_SUFFIX
+from multimodal.media_validation import AUDIO_MIME_SUFFIX, MAX_AUDIO_BYTES
 
 logger = logging.getLogger("SAM.iQOO.Audio")
 
@@ -48,6 +52,7 @@ class AudioAdapter:
     def __init__(self, settings):
         self.settings = settings
         self._stt = None  # lazy ears.stt.SpeechToText instance, for model reuse only
+        self._transcribe_lock = threading.Lock()
 
     def _get_stt(self):
         # An instance without a model was built while faster-whisper was
@@ -107,15 +112,71 @@ class AudioAdapter:
             if os.path.exists(tmp_path):
                 os.unlink(tmp_path)
 
+    def transcribe_pcm16(self, pcm_bytes: bytes, sample_rate: int = 16000, beam_size: int = 1) -> str:
+        """Fast in-memory transcription of raw signed 16-bit mono PCM bytes.
+
+        Designed for real-time live transcription and wake-word spotting: avoids
+        temp-file / container decoding overhead and returns "" quietly on silence.
+        """
+        if not pcm_bytes or len(pcm_bytes) < 3200:  # < 0.1s at 16kHz
+            return ""
+        if len(pcm_bytes) > MAX_AUDIO_BYTES:
+            raise PerceptionError("Audio stream chunk exceeds maximum size")
+        usable = len(pcm_bytes) - (len(pcm_bytes) % 2)
+        if usable <= 0:
+            return ""
+        if sample_rate <= 0:
+            sample_rate = 16000
+
+        stt = self._get_stt()
+        if stt._model is not None:
+            import numpy as np
+            samples = np.frombuffer(pcm_bytes[:usable], dtype=np.int16).astype(np.float32) / 32768.0
+            if sample_rate != 16000 and samples.size > 1:
+                target_len = max(1, int(round(samples.size * 16000.0 / float(sample_rate))))
+                x_old = np.linspace(0.0, 1.0, num=samples.size, endpoint=False)
+                x_new = np.linspace(0.0, 1.0, num=target_len, endpoint=False)
+                samples = np.interp(x_new, x_old, samples).astype(np.float32)
+
+            lock = getattr(self, "_transcribe_lock", None) or contextlib.nullcontext()
+            with lock:
+                segments, _ = stt._model.transcribe(
+                    samples,
+                    language="en",
+                    beam_size=beam_size,
+                    vad_filter=True,
+                    vad_parameters={"min_silence_duration_ms": 250, "speech_pad_ms": 150},
+                )
+                return " ".join(seg.text for seg in segments).strip()
+
+        # Fallback to in-memory WAV for speech_recognition
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(sample_rate)
+            wf.writeframes(pcm_bytes[:usable])
+        buf.seek(0)
+        try:
+            import speech_recognition as sr
+            recognizer = sr.Recognizer()
+            with sr.AudioFile(buf) as source:
+                audio = recognizer.record(source)
+            return (recognizer.recognize_google(audio) or "").strip()
+        except Exception:
+            return ""
+
     def _transcribe_with_whisper(self, stt, tmp_path: str) -> str:
         try:
             # Same call shape as ears/stt.py::listen() — faster-whisper
             # decodes most container formats (webm/mp4/ogg/wav) itself via
             # PyAV, so no manual audio conversion is needed here.
-            segments, info = stt._model.transcribe(
-                tmp_path, language="en", beam_size=5, vad_filter=True
-            )
-            transcript = " ".join(seg.text for seg in segments).strip()
+            lock = getattr(self, "_transcribe_lock", None) or contextlib.nullcontext()
+            with lock:
+                segments, info = stt._model.transcribe(
+                    tmp_path, language="en", beam_size=5, vad_filter=True
+                )
+                transcript = " ".join(seg.text for seg in segments).strip()
         except Exception as e:
             raise PerceptionError(f"Whisper transcription failed: {e}") from e
 

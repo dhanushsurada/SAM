@@ -1240,6 +1240,48 @@ def restore_voice_audible():
 
 
 _LATEST_WAKE_EVENT = {"detected": False, "timestamp": 0.0}
+_LAST_DESKTOP_VOICE_TS = 0.0
+
+
+class VoiceTranscribeRequest(BaseModel):
+    pcm16_base64: str
+    sample_rate: int = 16000
+    mode: str = "live"  # "live" | "wake"
+
+
+@app.post("/api/voice/transcribe", dependencies=[Depends(require_local_caller)])
+def transcribe_voice_stream(req: VoiceTranscribeRequest):
+    """Fast local in-memory PCM16 transcription for live STT & wake-word spotting."""
+    global _LAST_DESKTOP_VOICE_TS
+    import base64
+    from ears.wake_word import match_wake_word
+    from multimodal.errors import PerceptionError
+
+    _LAST_DESKTOP_VOICE_TS = time.time()
+    try:
+        pcm_bytes = base64.b64decode(req.pcm16_base64, validate=True)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Invalid base64 PCM payload: {e}") from e
+
+    gateway = get_gateway()
+    try:
+        text = gateway.audio_adapter.transcribe_pcm16(
+            pcm_bytes, sample_rate=int(req.sample_rate or 16000), beam_size=1
+        )
+    except PerceptionError as e:
+        raise HTTPException(status_code=422, detail=str(e)) from e
+
+    settings = _settings_instance()
+    custom_wake = getattr(settings, "wake_word", "hey sam")
+    match = match_wake_word(text, custom_wake) if req.mode == "wake" else {
+        "detected": False, "wake_word": "", "command_text": ""
+    }
+    return {
+        "text": text,
+        "wake_detected": bool(match["detected"]),
+        "wake_word": str(match["wake_word"]),
+        "command_text": str(match["command_text"]),
+    }
 
 
 @app.post("/api/voice/wake-event", dependencies=[Depends(require_local_caller)])
@@ -1254,12 +1296,19 @@ def record_wake_event(req: dict = Body(...)):
 
 
 @app.get("/api/voice/wake-status", dependencies=[Depends(require_local_caller)])
-def get_wake_status():
-    """Query recent wake word activation status."""
-    global _LATEST_WAKE_EVENT
+def get_wake_status(role: str = "desktop"):
+    """Query recent wake word activation status and desktop voice ownership."""
+    global _LATEST_WAKE_EVENT, _LAST_DESKTOP_VOICE_TS
     now = time.time()
+    if role != "daemon":
+        _LAST_DESKTOP_VOICE_TS = now
     active = _LATEST_WAKE_EVENT["detected"] and (now - _LATEST_WAKE_EVENT["timestamp"] < 3.5)
-    return {"detected": active, "timestamp": _LATEST_WAKE_EVENT["timestamp"]}
+    desktop_active = (now - _LAST_DESKTOP_VOICE_TS) < 12.0
+    return {
+        "detected": active,
+        "timestamp": _LATEST_WAKE_EVENT["timestamp"],
+        "desktop_active": desktop_active,
+    }
 
 
 # ─── Client frontend (mounted last so it never shadows /api routes) ────────

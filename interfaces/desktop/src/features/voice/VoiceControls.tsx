@@ -32,7 +32,7 @@ export function useTaskLabel(): (task: LabelledTask) => string {
  * away Stop.
  */
 export function VoiceMicButton({ blockStart = false, size = 16 }: { blockStart?: boolean; size?: number }) {
-  const { state, unavailableReason, micLabel, press } = useVoice();
+  const { state, unavailableReason, micLabel, press, wakeWordEnabled, wakeListeningStatus } = useVoice();
   const suppressRapidPress = useRef(false);
   const rapidPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
@@ -51,6 +51,7 @@ export function VoiceMicButton({ blockStart = false, size = 16 }: { blockStart?:
   const disabled = canStart && (unavailableReason !== null || blockStart);
   const stopLike = state.kind === "sending" || state.kind === "working" || state.kind === "speaking";
   const listening = state.kind === "listening";
+  const wakeActive = canStart && !disabled && wakeWordEnabled && wakeListeningStatus === "active";
 
   const look = listening
     ? "bg-danger text-ink animate-pulse"
@@ -62,6 +63,13 @@ export function VoiceMicButton({ blockStart = false, size = 16 }: { blockStart?:
           ? "text-danger hover:bg-void"
           : "text-mute hover:bg-void hover:text-ink";
 
+  const tooltip =
+    disabled && unavailableReason
+      ? unavailableReason
+      : wakeActive
+        ? `${micLabel} (or say "Hey SAM")`
+        : micLabel;
+
   return (
     <button
       type="button"
@@ -69,11 +77,17 @@ export function VoiceMicButton({ blockStart = false, size = 16 }: { blockStart?:
       disabled={disabled}
       aria-label={micLabel}
       aria-pressed={listening}
-      title={disabled && unavailableReason ? unavailableReason : micLabel}
+      title={tooltip}
       data-voice-state={state.kind}
-      className={`flex items-center rounded-md p-2 transition-colors duration-[var(--sam-motion-state)] disabled:cursor-not-allowed disabled:opacity-40 ${look}`}
+      className={`relative flex items-center rounded-md p-2 transition-colors duration-[var(--sam-motion-state)] disabled:cursor-not-allowed disabled:opacity-40 ${look}`}
     >
       {stopLike ? <FiSquare size={size - 2} /> : <FiMic size={size} />}
+      {wakeActive && (
+        <span
+          aria-hidden="true"
+          className="absolute top-1 right-1 h-1.5 w-1.5 rounded-full bg-ember shadow-[0_0_6px_rgb(var(--sam-ember)/0.9)]"
+        />
+      )}
     </button>
   );
 }
@@ -98,7 +112,7 @@ export function VoiceSpeakToggle({ size = 16 }: { size?: number }) {
 
 /** Controls silent mode priority override, volume boost, and wake word settings. */
 export function VoiceAudioPriorityControl({ size = 16 }: { size?: number }) {
-  const { audioConfig, setAudioConfig, speak, wakeWordEnabled, setWakeWordEnabled } = useVoice();
+  const { audioConfig, setAudioConfig, speak, wakeWordEnabled, setWakeWordEnabled, wakeListeningStatus, wakeError } = useVoice();
   const [open, setOpen] = useState(false);
   const [testing, setTesting] = useState(false);
   const [voices, setVoices] = useState<VoicePreset[]>(FALLBACK_VOICES);
@@ -282,10 +296,18 @@ export function VoiceAudioPriorityControl({ size = 16 }: { size?: number }) {
             {/* Wake Word Activation */}
             <div className="flex items-start justify-between gap-2 pt-1 border-t border-line/30">
               <div>
-                <p className="text-xs font-medium text-ink">Wake Word ("Hey SAM")</p>
+                <p className="text-xs font-medium text-ink flex items-center gap-1.5">
+                  <span>Wake Word ("Hey SAM")</span>
+                  {wakeWordEnabled && wakeListeningStatus === "active" && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" title="Listening for Hey SAM" />
+                  )}
+                </p>
                 <p className="text-[10px] text-mute leading-snug mt-0.5">
                   Listen hands-free for "Hey SAM" and pop up live listening HUD with simultaneous STT.
                 </p>
+                {wakeWordEnabled && wakeListeningStatus === "blocked" && wakeError && (
+                  <p className="text-[10px] text-danger leading-snug mt-1">{wakeError}</p>
+                )}
               </div>
               <button
                 type="button"

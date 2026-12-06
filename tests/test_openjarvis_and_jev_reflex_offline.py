@@ -195,8 +195,18 @@ def test_openai_compatible_endpoints():
     resp = chat_completions(req)
     assert resp["object"] == "chat.completion"
     assert len(resp["choices"]) == 1
-    assert "SAM" in resp["choices"][0]["message"]["content"]
+    assert "Hey" in resp["choices"][0]["message"]["content"]
     assert resp["usage"]["total_tokens"] > 0
+
+    req_id = {
+        "model": "sam-brain",
+        "messages": [
+            {"role": "user", "content": "who are you"}
+        ],
+        "stream": False
+    }
+    resp_id = chat_completions(req_id)
+    assert "SAM" in resp_id["choices"][0]["message"]["content"]
 
 
 # ─── 6. Tiered Router Briefing & Plate Checks ─────────────────────────────

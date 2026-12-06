@@ -135,7 +135,7 @@ export function describeMicError(err: unknown): string {
 
 export async function startRecording(
   deps: RecorderDeps,
-  options: { signal?: AbortSignal } = {},
+  options: { signal?: AbortSignal; onStreamReady?: (stream: StreamLike) => void } = {},
 ): Promise<Recording> {
   const { getUserMedia, MediaRecorder: Recorder } = deps;
   if (!getUserMedia || !Recorder) throw new RecordingError("This app's web view can't record audio.");
@@ -163,6 +163,12 @@ export async function startRecording(
   if (options.signal?.aborted) {
     release(); // the user cancelled while the permission prompt was open
     throw new RecordingCancelled();
+  }
+
+  try {
+    options.onStreamReady?.(stream);
+  } catch {
+    // Live-stream tap errors must not block voice recording.
   }
 
   const preferred = pickMimeType((mime) => Recorder.isTypeSupported(mime));

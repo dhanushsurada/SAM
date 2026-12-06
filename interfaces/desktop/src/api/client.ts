@@ -243,6 +243,32 @@ export function getVoiceCatalog(): Promise<VoiceCatalogResponse> {
   return request<VoiceCatalogResponse>("/voice/voices", undefined, CORE_BASE);
 }
 
+export interface VoiceTranscribeResponse {
+  text: string;
+  wake_detected: boolean;
+  wake_word: string;
+  command_text: string;
+}
+
+export function transcribeVoiceStream(payload: {
+  pcm16_base64: string;
+  sample_rate?: number;
+  mode?: "live" | "wake";
+}): Promise<VoiceTranscribeResponse> {
+  return request<VoiceTranscribeResponse>(
+    "/voice/transcribe",
+    {
+      method: "POST",
+      body: JSON.stringify({
+        pcm16_base64: payload.pcm16_base64,
+        sample_rate: payload.sample_rate ?? 16000,
+        mode: payload.mode ?? "live",
+      }),
+    },
+    CORE_BASE,
+  );
+}
+
 export interface ModelNotification {
   id: string;
   title: string;

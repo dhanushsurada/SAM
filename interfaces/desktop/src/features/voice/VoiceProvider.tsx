@@ -1,14 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 import { TERMINAL_PHASES } from "@/api/types";
+import { transcribeVoiceStream } from "@/api/client";
 import { blobToBase64 } from "@/lib/file";
 import { isNative, runtimeApiBaseUrl } from "@/lib/native";
 import { speechService } from "@/services/speech";
 import { useTaskSession } from "@/stores/taskSession";
 import { createAudioPlayer, getVoiceAudioConfig, setVoiceAudioConfig } from "./player";
 import type { AudioContextLike, VoiceAudioConfig } from "./player";
-import { startRecording } from "./recorder";
-import type { RecorderCtor, RecorderDeps } from "./recorder";
+import { describeMicError, startRecording } from "./recorder";
+import type { RecorderCtor, RecorderDeps, StreamLike } from "./recorder";
 import { speakReply } from "./speak";
 import { createVoiceController } from "./voiceController";
 import { isBusy, isCapturing } from "./voiceMachine";
@@ -25,7 +26,14 @@ import type { VoiceEnvironment } from "./voiceText";
 import { createWebviewVoice } from "./webviewVoice";
 import type { UtteranceLike } from "./webviewVoice";
 import { replyToSpeak } from "./speechText";
-import { detectWakeWord, formatTranscript } from "./liveTranscription";
+import { formatTranscript, mergeSeedAndLiveTranscript } from "./liveTranscription";
+import {
+  concatInt16Chunks,
+  createPcmStreamMonitor,
+  int16ToBase64,
+  playWakeChime,
+  TARGET_SAMPLE_RATE,
+} from "./liveAudioStream";
 
 /**
  * Touch-to-talk for the desktop app: the React side. The behaviour lives in
@@ -145,12 +153,24 @@ export interface VoiceValue {
   /** Live simultaneous transcript being spoken in real-time */
   liveTranscript: string;
   setLiveTranscript: (text: string) => void;
+  /** Whether the user is manually editing the live transcript (pauses overwrite & auto-send) */
+  setTranscriptEditing: (editing: boolean) => void;
+  /** Normalized microphone RMS energy in [0, 1] for live waveform animation */
+  micLevel: number;
+  /** True while local Whisper is actively transcribing the live stream */
+  transcribingLive: boolean;
   /** Whether wake word detection is active */
   wakeWordEnabled: boolean;
   setWakeWordEnabled: (on: boolean) => void;
+  /** Passive wake listener health: active, off, or blocked */
+  wakeListeningStatus: "active" | "off" | "blocked";
+  wakeError: string | null;
   /** Transient flag when wake word is detected to trigger visual animations */
   wakeWordDetected: boolean;
   clearWakeWordDetected: () => void;
+  /** Remaining ms before hands-free wake-word command auto-submits, or null */
+  autoSendCountdownMs: number | null;
+  cancelAutoSend: () => void;
   /** Submits the user-rectified text as an execution task to SAM */
   submitRectifiedText: (text: string) => Promise<void>;
   /** A quiet, one-off message that is not an error; null when there is none. */
@@ -160,23 +180,81 @@ export interface VoiceValue {
 
 const VoiceContext = createContext<VoiceValue | null>(null);
 
-export function VoiceProvider({ children }: { children: ReactNode }) {
+export function VoiceProvider({
+  children,
+  enableWakeWordListener = true,
+}: {
+  children: ReactNode;
+  enableWakeWordListener?: boolean;
+}) {
   const { sessionTasks, events, health, submitTask, cancelTask } = useTaskSession();
   const [speakReplies, setSpeakRepliesState] = useState<boolean>(readSpeakReplies);
   const [audioConfig, setAudioConfigState] = useState<VoiceAudioConfig>(getVoiceAudioConfig);
-  const [liveTranscript, setLiveTranscript] = useState<string>("");
+  const [liveTranscript, setLiveTranscriptState] = useState<string>("");
   const [wakeWordEnabled, setWakeWordEnabledState] = useState<boolean>(readWakeWordEnabled);
   const [wakeWordDetected, setWakeWordDetected] = useState<boolean>(false);
+  const [wakeListeningStatus, setWakeListeningStatus] = useState<"active" | "off" | "blocked">("off");
+  const [wakeError, setWakeError] = useState<string | null>(null);
+  const [micLevel, setMicLevel] = useState<number>(0);
+  const [transcribingLive, setTranscribingLive] = useState<boolean>(false);
+  const [autoSendCountdownMs, setAutoSendCountdownMs] = useState<number | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [slow, setSlow] = useState(false);
   const shownNotices = useRef(new Set<string>());
 
+  const activeStreamRef = useRef<StreamLike | null>(null);
+  const wakeCommandSeedRef = useRef<string>("");
+  const wakeActivatedRef = useRef<boolean>(false);
+  const userEditingRef = useRef<boolean>(false);
+  const autoSendCancelledRef = useRef<boolean>(false);
+  const latestTranscriptRef = useRef<string>("");
+  const wakeBannerTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const setLiveTranscript = useCallback((text: string) => {
+    latestTranscriptRef.current = text;
+    setLiveTranscriptState(text);
+  }, []);
+
+  const cancelAutoSend = useCallback(() => {
+    autoSendCancelledRef.current = true;
+    setAutoSendCountdownMs(null);
+  }, []);
+
+  const setTranscriptEditing = useCallback(
+    (editing: boolean) => {
+      userEditingRef.current = editing;
+      if (editing) {
+        cancelAutoSend();
+      }
+    },
+    [cancelAutoSend],
+  );
+
+  const triggerWakeBanner = useCallback(() => {
+    if (wakeBannerTimerRef.current !== null) {
+      clearTimeout(wakeBannerTimerRef.current);
+    }
+    setWakeWordDetected(true);
+    wakeBannerTimerRef.current = setTimeout(() => {
+      setWakeWordDetected(false);
+      wakeBannerTimerRef.current = null;
+    }, 3500);
+  }, []);
+
   const setWakeWordEnabled = useCallback((on: boolean) => {
     setWakeWordEnabledState(on);
     writeWakeWordEnabled(on);
+    if (!on) {
+      setWakeListeningStatus("off");
+      setWakeError(null);
+    }
   }, []);
 
   const clearWakeWordDetected = useCallback(() => {
+    if (wakeBannerTimerRef.current !== null) {
+      clearTimeout(wakeBannerTimerRef.current);
+      wakeBannerTimerRef.current = null;
+    }
     setWakeWordDetected(false);
   }, []);
 
@@ -197,7 +275,13 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   const controller = useMemo(
     () =>
       createVoiceController({
-        startRecording: (signal) => startRecording(browserRecorderDeps(), { signal }),
+        startRecording: (signal) =>
+          startRecording(browserRecorderDeps(), {
+            signal,
+            onStreamReady: (stream) => {
+              activeStreamRef.current = stream;
+            },
+          }),
         encode: blobToBase64,
         submit: async (request) => {
           const task = await latest.current.submitTask(request);
@@ -391,182 +475,16 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     }
   }, [sessionTasks, speakReplies, speakText, state]);
 
-  // Live simultaneous real-time transcription while listening
-  useEffect(() => {
-    if (state.kind !== "listening") return;
-    if (typeof window === "undefined") return;
-
-    interface SpeechRecognitionLike {
-      continuous: boolean;
-      interimResults: boolean;
-      lang: string;
-      onresult: ((event: unknown) => void) | null;
-      onerror: ((event: unknown) => void) | null;
-      onend: (() => void) | null;
-      start(): void;
-      stop(): void;
-    }
-
-    const scope = window as unknown as {
-      SpeechRecognition?: new () => SpeechRecognitionLike;
-      webkitSpeechRecognition?: new () => SpeechRecognitionLike;
-    };
-    const SpeechRecognition = scope.SpeechRecognition || scope.webkitSpeechRecognition;
-    if (!SpeechRecognition) return;
-
-    let recognition: SpeechRecognitionLike | null = null;
-    try {
-      recognition = new SpeechRecognition();
-      recognition.continuous = true;
-      recognition.interimResults = true;
-      recognition.lang = "en-US";
-
-      recognition.onresult = (e: unknown) => {
-        const event = e as {
-          results: Array<Array<{ transcript: string }> & { isFinal: boolean }>;
-        };
-        let final = "";
-        let interim = "";
-        for (let i = 0; i < event.results.length; i++) {
-          const item = event.results[i];
-          if (item.isFinal) {
-            final += item[0].transcript + " ";
-          } else {
-            interim += item[0].transcript;
-          }
-        }
-        const formatted = formatTranscript(final + interim);
-        if (formatted) {
-          setLiveTranscript(formatted);
-        }
-      };
-
-      recognition.onerror = () => {};
-      recognition.start();
-    } catch {
-      // ignore
-    }
-
-    return () => {
-      if (recognition) {
-        try {
-          recognition.stop();
-        } catch {
-          // ignore
-        }
-      }
-    };
-  }, [state.kind]);
-
-  // Passive wake-word listener when idle and wakeWordEnabled
-  useEffect(() => {
-    if (state.kind !== "idle" || !wakeWordEnabled) return;
-    if (typeof window === "undefined") return;
-
-    interface SpeechRecognitionLike {
-      continuous: boolean;
-      interimResults: boolean;
-      lang: string;
-      onresult: ((event: unknown) => void) | null;
-      onerror: ((event: unknown) => void) | null;
-      onend: (() => void) | null;
-      start(): void;
-      stop(): void;
-    }
-
-    const scope = window as unknown as {
-      SpeechRecognition?: new () => SpeechRecognitionLike;
-      webkitSpeechRecognition?: new () => SpeechRecognitionLike;
-    };
-    const SpeechRecognition = scope.SpeechRecognition || scope.webkitSpeechRecognition;
-    if (!SpeechRecognition) return;
-
-    let recognition: SpeechRecognitionLike | null = null;
-    let active = true;
-
-    try {
-      recognition = new SpeechRecognition();
-      recognition.continuous = true;
-      recognition.interimResults = true;
-      recognition.lang = "en-US";
-
-      recognition.onresult = (e: unknown) => {
-        const event = e as {
-          resultIndex: number;
-          results: Array<Array<{ transcript: string }>>;
-        };
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const text = event.results[i][0].transcript;
-          const match = detectWakeWord(text);
-          if (match.detected) {
-            setWakeWordDetected(true);
-            setTimeout(() => setWakeWordDetected(false), 3500);
-            if (match.commandText) {
-              setLiveTranscript(formatTranscript(match.commandText));
-            } else {
-              setLiveTranscript("");
-            }
-            controller.press();
-            break;
-          }
-        }
-      };
-
-      recognition.onend = () => {
-        if (active && state.kind === "idle" && wakeWordEnabled) {
-          try {
-            recognition?.start();
-          } catch {
-            // ignore
-          }
-        }
-      };
-
-      recognition.onerror = () => {};
-      recognition.start();
-    } catch {
-      // ignore
-    }
-
-    return () => {
-      active = false;
-      if (recognition) {
-        try {
-          recognition.stop();
-        } catch {
-          // ignore
-        }
-      }
-    };
-  }, [state.kind, wakeWordEnabled, controller]);
-
-  // Backend wake word polling (openWakeWord native listener integration)
-  const lastWakeTimestamp = useRef<number>(0);
-  useEffect(() => {
-    if (!wakeWordEnabled || state.kind !== "idle") return;
-    const interval = setInterval(async () => {
-      try {
-        const base = isNative() ? (await runtimeApiBaseUrl()).replace(/\/$/, "") : "";
-        const res = await fetch(`${base}/api/voice/wake-status`);
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data.detected && data.timestamp > lastWakeTimestamp.current) {
-          lastWakeTimestamp.current = data.timestamp;
-          setWakeWordDetected(true);
-          setTimeout(() => setWakeWordDetected(false), 3500);
-          controller.press();
-        }
-      } catch {
-        // ignore
-      }
-    }, 1000);
-    return () => clearInterval(interval);
-  }, [wakeWordEnabled, state.kind, controller]);
-
   const submitRectifiedText = useCallback(
     async (rectified: string) => {
       const text = rectified.trim();
       if (!text) return;
+      wakeActivatedRef.current = false;
+      wakeCommandSeedRef.current = "";
+      userEditingRef.current = false;
+      autoSendCancelledRef.current = false;
+      setAutoSendCountdownMs(null);
+      clearWakeWordDetected();
       controller.stop();
       setLiveTranscript("");
       await latest.current.submitTask({
@@ -575,8 +493,321 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
         attachments: [],
       });
     },
-    [controller],
+    [controller, setLiveTranscript, clearWakeWordDetected],
   );
+
+  const pressMic = useCallback(() => {
+    if (state.kind === "idle" || state.kind === "error") {
+      wakeActivatedRef.current = false;
+      wakeCommandSeedRef.current = "";
+      userEditingRef.current = false;
+      autoSendCancelledRef.current = false;
+      setAutoSendCountdownMs(null);
+      setLiveTranscript("");
+    }
+    controller.press();
+  }, [state.kind, controller, setLiveTranscript]);
+
+  // Reset session-scoped transient live voice state when leaving capture
+  useEffect(() => {
+    if (state.kind !== "listening" && state.kind !== "starting") {
+      activeStreamRef.current = null;
+      setMicLevel(0);
+      setTranscribingLive(false);
+      setAutoSendCountdownMs(null);
+      if (state.kind !== "sending") {
+        wakeActivatedRef.current = false;
+        wakeCommandSeedRef.current = "";
+      }
+    }
+  }, [state.kind]);
+
+  // Live simultaneous real-time transcription while listening (Web Audio PCM16 + local Whisper)
+  useEffect(() => {
+    if (state.kind !== "listening") return;
+    if (typeof window === "undefined") return;
+
+    const stream = activeStreamRef.current as MediaStream | null;
+    if (!stream) return;
+
+    let cancelled = false;
+    let inFlight = false;
+    let totalSamples = 0;
+    let lastTranscribedSamples = 0;
+    let lastSpeechAt = Date.now();
+    let hasSpoken = Boolean(wakeCommandSeedRef.current);
+    let lastLevelUiAt = 0;
+    const chunks: Int16Array[] = [];
+    const MAX_LIVE_SAMPLES = TARGET_SAMPLE_RATE * 25; // up to 25s rolling utterance
+    const SILENCE_PRE_COUNTDOWN_MS = 1100;
+    const AUTO_SEND_DURATION_MS = 2200;
+
+    userEditingRef.current = false;
+    autoSendCancelledRef.current = false;
+
+    const monitor = createPcmStreamMonitor(stream, {
+      onChunk: (pcm16, rms) => {
+        if (cancelled) return;
+        chunks.push(pcm16);
+        totalSamples += pcm16.length;
+        // Trim oldest samples beyond 25s window to bound memory
+        while (chunks.length > 0 && totalSamples > MAX_LIVE_SAMPLES + TARGET_SAMPLE_RATE * 2) {
+          const dropped = chunks.shift();
+          if (dropped) totalSamples -= dropped.length;
+        }
+
+        const now = Date.now();
+        if (rms > 0.012) {
+          hasSpoken = true;
+          lastSpeechAt = now;
+          setAutoSendCountdownMs(null);
+        }
+        if (now - lastLevelUiAt >= 65) {
+          lastLevelUiAt = now;
+          setMicLevel(Math.min(1, rms * 10));
+        }
+      },
+    });
+
+    const transcribeTimer = setInterval(async () => {
+      if (cancelled || inFlight || !hasSpoken) return;
+      if (totalSamples < 4800 || totalSamples <= lastTranscribedSamples + 3200) return;
+
+      const snapshotSamples = concatInt16Chunks(chunks, MAX_LIVE_SAMPLES);
+      if (snapshotSamples.length === 0) return;
+
+      inFlight = true;
+      lastTranscribedSamples = totalSamples;
+      setTranscribingLive(true);
+      try {
+        const res = await transcribeVoiceStream({
+          pcm16_base64: int16ToBase64(snapshotSamples),
+          sample_rate: TARGET_SAMPLE_RATE,
+          mode: "live",
+        });
+        if (!cancelled && res.text && !userEditingRef.current) {
+          const merged = mergeSeedAndLiveTranscript(wakeCommandSeedRef.current, res.text);
+          if (merged) {
+            setLiveTranscript(merged);
+          }
+        }
+      } catch {
+        // Live preview is best-effort; fallback audio attachment remains recorded
+      } finally {
+        inFlight = false;
+        if (!cancelled) setTranscribingLive(false);
+      }
+    }, 650);
+
+    const countdownTimer = setInterval(() => {
+      if (cancelled) return;
+      if (
+        !wakeActivatedRef.current ||
+        userEditingRef.current ||
+        autoSendCancelledRef.current ||
+        !hasSpoken ||
+        inFlight ||
+        !latestTranscriptRef.current.trim()
+      ) {
+        setAutoSendCountdownMs(null);
+        return;
+      }
+
+      const silentMs = Date.now() - lastSpeechAt;
+      if (silentMs < SILENCE_PRE_COUNTDOWN_MS) {
+        setAutoSendCountdownMs(null);
+        return;
+      }
+
+      const remaining = Math.max(0, SILENCE_PRE_COUNTDOWN_MS + AUTO_SEND_DURATION_MS - silentMs);
+      setAutoSendCountdownMs(remaining);
+      if (remaining === 0) {
+        void submitRectifiedText(latestTranscriptRef.current);
+      }
+    }, 200);
+
+    return () => {
+      cancelled = true;
+      clearInterval(transcribeTimer);
+      clearInterval(countdownTimer);
+      monitor.stop();
+    };
+  }, [state.kind, setLiveTranscript, submitRectifiedText]);
+
+  // Real local passive wake-word listener ("Hey SAM") when idle and enabled
+  useEffect(() => {
+    if (!enableWakeWordListener || !wakeWordEnabled || state.kind !== "idle") {
+      if (!wakeWordEnabled) setWakeListeningStatus("off");
+      return;
+    }
+    if (typeof window === "undefined") return;
+
+    const deps = browserRecorderDeps();
+    if (!deps.getUserMedia) {
+      setWakeListeningStatus("blocked");
+      setWakeError("Microphone API is unavailable in this web view.");
+      return;
+    }
+
+    let cancelled = false;
+    let monitorHandle: { stop: () => void } | null = null;
+    let stream: StreamLike | null = null;
+    let inFlight = false;
+    let speaking = false;
+    let speechChunks = 0;
+    let silenceChunks = 0;
+    let lastCheckAt = 0;
+    const ring: Int16Array[] = [];
+    const MAX_RING_SAMPLES = Math.round(TARGET_SAMPLE_RATE * 2.5);
+    let ringSamples = 0;
+
+    const cleanup = () => {
+      cancelled = true;
+      monitorHandle?.stop();
+      monitorHandle = null;
+      if (stream) {
+        for (const track of stream.getTracks()) {
+          try {
+            track.stop();
+          } catch {
+            // already stopped
+          }
+        }
+        stream = null;
+      }
+    };
+
+    void deps
+      .getUserMedia({ audio: true })
+      .then((micStream) => {
+        if (cancelled) {
+          for (const track of micStream.getTracks()) {
+            try {
+              track.stop();
+            } catch {
+              // ignore
+            }
+          }
+          return;
+        }
+        stream = micStream;
+        setWakeListeningStatus("active");
+        setWakeError(null);
+
+        monitorHandle = createPcmStreamMonitor(micStream as unknown as MediaStream, {
+          onChunk: (pcm16, rms) => {
+            if (cancelled) return;
+            ring.push(pcm16);
+            ringSamples += pcm16.length;
+            while (ring.length > 0 && ringSamples > MAX_RING_SAMPLES) {
+              const dropped = ring.shift();
+              if (dropped) ringSamples -= dropped.length;
+            }
+
+            if (rms > 0.015) {
+              speaking = true;
+              speechChunks += 1;
+              silenceChunks = 0;
+            } else if (speaking) {
+              silenceChunks += 1;
+            }
+
+            const now = Date.now();
+            const speechDurationMs = (speechChunks * pcm16.length * 1000) / TARGET_SAMPLE_RATE;
+            const shouldSpot =
+              speaking &&
+              !inFlight &&
+              ringSamples >= TARGET_SAMPLE_RATE * 0.55 &&
+              now - lastCheckAt >= 900 &&
+              (silenceChunks >= 2 || speechDurationMs >= 1150);
+
+            if (!shouldSpot) return;
+
+            lastCheckAt = now;
+            inFlight = true;
+            const windowPcm = concatInt16Chunks(ring, MAX_RING_SAMPLES);
+            const resetVoiceGate = silenceChunks >= 4;
+
+            void transcribeVoiceStream({
+              pcm16_base64: int16ToBase64(windowPcm),
+              sample_rate: TARGET_SAMPLE_RATE,
+              mode: "wake",
+            })
+              .then((res) => {
+                if (cancelled) return;
+                if (res.wake_detected) {
+                  cleanup();
+                  playWakeChime();
+                  wakeActivatedRef.current = true;
+                  userEditingRef.current = false;
+                  autoSendCancelledRef.current = false;
+                  const seed = res.command_text ? formatTranscript(res.command_text) : "";
+                  wakeCommandSeedRef.current = seed;
+                  setLiveTranscript(seed);
+                  triggerWakeBanner();
+                  controller.press();
+                  return;
+                }
+                if (resetVoiceGate) {
+                  speaking = false;
+                  speechChunks = 0;
+                  silenceChunks = 0;
+                }
+              })
+              .catch(() => {
+                if (resetVoiceGate) {
+                  speaking = false;
+                  speechChunks = 0;
+                  silenceChunks = 0;
+                }
+              })
+              .finally(() => {
+                inFlight = false;
+              });
+          },
+        });
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setWakeListeningStatus("blocked");
+        setWakeError(describeMicError(err));
+      });
+
+    return cleanup;
+  }, [enableWakeWordListener, wakeWordEnabled, state.kind, controller, setLiveTranscript, triggerWakeBanner]);
+
+  // Heartbeat & external wake-event sync (tells Python voice daemon that Desktop owns the mic)
+  const lastWakeTimestamp = useRef<number>(0);
+  useEffect(() => {
+    if (!enableWakeWordListener || !wakeWordEnabled || state.kind !== "idle") return;
+    let active = true;
+    const poll = async () => {
+      if (!active) return;
+      try {
+        const base = isNative() ? (await runtimeApiBaseUrl()).replace(/\/$/, "") : "";
+        const res = await fetch(`${base}/api/voice/wake-status?role=desktop`);
+        if (!res.ok || !active) return;
+        const data = await res.json();
+        if (data.detected && data.timestamp > lastWakeTimestamp.current) {
+          lastWakeTimestamp.current = data.timestamp;
+          playWakeChime();
+          wakeActivatedRef.current = true;
+          wakeCommandSeedRef.current = "";
+          setLiveTranscript("");
+          triggerWakeBanner();
+          controller.press();
+        }
+      } catch {
+        // ignore
+      }
+    };
+    void poll();
+    const interval = setInterval(() => void poll(), 2500);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, [enableWakeWordListener, wakeWordEnabled, state.kind, controller, setLiveTranscript, triggerWakeBanner]);
 
   const value = useMemo<VoiceValue>(
     () => ({
@@ -585,7 +816,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       status: statusText(state, { phase, taskMessage, slow }),
       shortStatus: shortStatus(state),
       micLabel: micLabel(state),
-      press: controller.press,
+      press: pressMic,
       stop: controller.stop,
       dismissError: controller.dismissError,
       speakReplies,
@@ -595,10 +826,17 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       speak: speakText,
       liveTranscript,
       setLiveTranscript,
+      setTranscriptEditing,
+      micLevel,
+      transcribingLive,
       wakeWordEnabled,
       setWakeWordEnabled,
+      wakeListeningStatus,
+      wakeError,
       wakeWordDetected,
       clearWakeWordDetected,
+      autoSendCountdownMs,
+      cancelAutoSend,
       submitRectifiedText,
       notice,
       dismissNotice: () => setNotice(null),
@@ -609,6 +847,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       phase,
       taskMessage,
       slow,
+      pressMic,
       controller,
       speakReplies,
       setSpeakReplies,
@@ -616,10 +855,18 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       setAudioConfig,
       speakText,
       liveTranscript,
+      setLiveTranscript,
+      setTranscriptEditing,
+      micLevel,
+      transcribingLive,
       wakeWordEnabled,
       setWakeWordEnabled,
+      wakeListeningStatus,
+      wakeError,
       wakeWordDetected,
       clearWakeWordDetected,
+      autoSendCountdownMs,
+      cancelAutoSend,
       submitRectifiedText,
       notice,
     ],

@@ -122,7 +122,7 @@ function QuickAssistantInner() {
 export function QuickAssistantApp() {
   return (
     <TaskSessionProvider>
-      <VoiceProvider>
+      <VoiceProvider enableWakeWordListener={false}>
         <QuickAssistantInner />
         <VoiceListeningOverlay />
       </VoiceProvider>

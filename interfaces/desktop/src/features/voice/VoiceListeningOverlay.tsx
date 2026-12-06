@@ -3,12 +3,19 @@ import { FiMic, FiSend, FiX, FiEdit3 } from "react-icons/fi";
 import { useVoice } from "./VoiceProvider";
 import { Button } from "@/components/Button";
 
+const WAVE_WEIGHTS = [0.45, 0.8, 1.0, 0.7, 0.95, 0.65, 0.4];
+
 export function VoiceListeningOverlay() {
   const {
     state,
     liveTranscript,
     setLiveTranscript,
+    setTranscriptEditing,
+    micLevel,
+    transcribingLive,
     wakeWordDetected,
+    autoSendCountdownMs,
+    cancelAutoSend,
     submitRectifiedText,
     press,
     stop,
@@ -18,6 +25,12 @@ export function VoiceListeningOverlay() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const isListening = state.kind === "listening" || state.kind === "starting" || wakeWordDetected;
+
+  useEffect(() => {
+    if (!isListening) {
+      setIsEditing(false);
+    }
+  }, [isListening]);
 
   useEffect(() => {
     if (isListening && inputRef.current && !isEditing) {
@@ -46,18 +59,37 @@ export function VoiceListeningOverlay() {
     }
   };
 
+  const countdownSec = autoSendCountdownMs !== null ? (autoSendCountdownMs / 1000).toFixed(1) : null;
+
   return (
     <aside
       aria-label="Voice input and real-time transcription"
       className="fixed inset-x-0 bottom-6 z-50 flex justify-center px-4 pointer-events-none animate-sam-slide-up"
     >
-      <div className="pointer-events-auto w-full max-w-xl overflow-hidden rounded-2xl border border-ember/50 bg-surface/95 p-4 shadow-2xl backdrop-blur-2xl ring-1 ring-ember/20 text-ink">
+      <div
+        className={`pointer-events-auto relative w-full max-w-xl overflow-hidden rounded-2xl border bg-surface/95 p-4 shadow-2xl backdrop-blur-2xl text-ink transition-all duration-300 ${
+          wakeWordDetected
+            ? "border-ember ring-2 ring-ember/40 shadow-[0_0_36px_rgba(var(--sam-ember),0.25)]"
+            : "border-ember/50 ring-1 ring-ember/20"
+        }`}
+      >
+        {wakeWordDetected && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-ember to-transparent animate-pulse"
+          />
+        )}
+
         {/* Top Header Bar */}
         <div className="flex items-center justify-between border-b border-line/40 pb-2.5 mb-2.5">
           <div className="flex items-center gap-2.5">
             {/* Animated Pulsing Soundwave / Mic Badge */}
             <div className="relative flex h-8 w-8 items-center justify-center rounded-xl bg-ember/15 border border-ember/40 text-ember-text">
-              <span className="absolute -inset-1 rounded-xl bg-ember/30 animate-ping opacity-60" />
+              <span
+                className={`absolute -inset-1 rounded-xl bg-ember/35 ${
+                  wakeWordDetected ? "animate-ping opacity-80" : "animate-ping opacity-45"
+                }`}
+              />
               <FiMic size={15} className="relative z-10 animate-pulse" />
             </div>
 
@@ -65,25 +97,34 @@ export function VoiceListeningOverlay() {
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-ink flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-ember animate-pulse shadow-[0_0_8px_rgb(var(--sam-ember)/0.8)]" />
-                  {wakeWordDetected ? "Wake Word Detected: Hey SAM" : "SAM is Listening..."}
+                  {wakeWordDetected ? "Hey SAM Activated · Listening" : "SAM is Listening..."}
                 </span>
-                <span className="rounded bg-ember/10 border border-ember/20 px-1.5 py-0.5 text-[9px] font-mono text-ember-text uppercase tracking-wider">
+                <span className="rounded bg-ember/10 border border-ember/20 px-1.5 py-0.5 text-[9px] font-mono text-ember-text uppercase tracking-wider flex items-center gap-1">
+                  {transcribingLive && <span className="h-1.5 w-1.5 rounded-full bg-ember animate-ping" />}
                   Live STT
                 </span>
               </div>
               <p className="text-[11px] text-mute">
-                Transcribing simultaneously. Click below anytime to rectify.
+                {countdownSec
+                  ? `Auto-sending in ${countdownSec}s — click below to edit or pause`
+                  : "Transcribing simultaneously. Click below anytime to rectify."}
               </p>
             </div>
           </div>
 
-          {/* Soundwave Bars Visualizer */}
-          <div className="flex items-center gap-1 px-2 h-5">
-            <span className="w-1 bg-ember/70 rounded-full animate-bounce [animation-delay:-0.3s] h-3" />
-            <span className="w-1 bg-ember rounded-full animate-bounce [animation-delay:-0.15s] h-5" />
-            <span className="w-1 bg-ember/90 rounded-full animate-bounce [animation-delay:-0.4s] h-4" />
-            <span className="w-1 bg-ember rounded-full animate-bounce [animation-delay:-0.2s] h-6" />
-            <span className="w-1 bg-ember/80 rounded-full animate-bounce [animation-delay:-0.35s] h-3.5" />
+          {/* Reactive Soundwave Bars Visualizer */}
+          <div className="flex items-center gap-1 px-2 h-6" aria-hidden="true">
+            {WAVE_WEIGHTS.map((weight, idx) => {
+              const level = Math.max(0.18, Math.min(1, micLevel * weight + (state.kind === "listening" ? 0.14 : 0.08)));
+              const heightPx = Math.round(6 + level * 18);
+              return (
+                <span
+                  key={idx}
+                  style={{ height: `${heightPx}px` }}
+                  className="w-1 bg-ember rounded-full transition-[height] duration-75"
+                />
+              );
+            })}
           </div>
 
           <button
@@ -105,11 +146,18 @@ export function VoiceListeningOverlay() {
             value={liveTranscript}
             onChange={(e) => {
               setIsEditing(true);
+              setTranscriptEditing(true);
               setLiveTranscript(e.target.value);
             }}
-            onFocus={() => setIsEditing(true)}
+            onFocus={() => {
+              setIsEditing(true);
+              setTranscriptEditing(true);
+            }}
+            onClick={() => {
+              cancelAutoSend();
+            }}
             onKeyDown={handleKeyDown}
-            placeholder="Listening... speak now. Words will appear simultaneously in real time..."
+            placeholder="Listening... speak now. Words will appear live here..."
             className="w-full resize-none bg-transparent text-xs text-ink placeholder:text-mute/60 focus:outline-none leading-relaxed"
           />
 
