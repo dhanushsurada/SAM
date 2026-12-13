@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
+import { createPortal } from "react-dom";
 import {
   FiZap,
   FiCheckCircle,
@@ -150,6 +151,19 @@ export function SkillsPage() {
   useEffect(() => {
     void fetchSkills();
   }, [fetchSkills]);
+
+  useEffect(() => {
+    if (!testExecutionResult && !activeDetailSkill && !isAddModalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      if (testExecutionResult) setTestExecutionResult(null);
+      else if (activeDetailSkill) setActiveDetailSkill(null);
+      else if (isAddModalOpen) setIsAddModalOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [testExecutionResult, activeDetailSkill, isAddModalOpen]);
 
   const showNotice = (msg: string) => {
     setStatusNotice(msg);
@@ -374,7 +388,7 @@ export function SkillsPage() {
 
       {/* Notice Banner */}
       {statusNotice && (
-        <div className="rounded-lg border border-ember/30 bg-ember/10 p-3 text-xs font-medium text-ink flex items-center justify-between animate-fadeIn">
+        <div className="rounded-lg border border-ember/30 bg-ember/10 p-3 text-xs font-medium text-ink flex items-center justify-between animate-sam-fade-in">
           <span>{statusNotice}</span>
           <button
             type="button"
@@ -587,335 +601,372 @@ export function SkillsPage() {
       )}
 
       {/* Test Execution Output Modal */}
-      {testExecutionResult && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-void/75 backdrop-blur-sm p-4 animate-fadeIn">
-          <div className="w-full max-w-lg rounded-xl border border-line bg-surface p-5 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div
-                  className={`p-2 rounded-lg border ${
-                    testExecutionResult.ok
-                      ? "bg-success/10 border-success/30 text-success"
-                      : "bg-danger/10 border-danger/30 text-danger"
-                  }`}
-                >
-                  <FiTerminal size={16} />
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-ink">
-                    Test Execution: {testExecutionResult.skillName}
-                  </h3>
-                  <p className="text-[11px] text-mute">
-                    Status: {testExecutionResult.ok ? "Success ✓" : "Failed ✕"}
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setTestExecutionResult(null)}
-                className="text-mute hover:text-ink text-sm p-1"
-              >
-                ✕
-              </button>
-            </div>
-
-            {testExecutionResult.message && (
-              <p className="text-xs text-ink/90 bg-surface-raised p-2.5 rounded border border-line">
-                {testExecutionResult.message}
-              </p>
-            )}
-
-            {testExecutionResult.stdout && (
-              <div className="space-y-1">
-                <span className="text-[10px] uppercase font-bold text-mute">STDOUT:</span>
-                <pre className="p-3 rounded-lg bg-void/90 text-emerald-400 font-mono text-xs overflow-x-auto max-h-48 border border-line">
-                  {testExecutionResult.stdout}
-                </pre>
-              </div>
-            )}
-
-            {testExecutionResult.stderr && (
-              <div className="space-y-1">
-                <span className="text-[10px] uppercase font-bold text-danger">STDERR:</span>
-                <pre className="p-3 rounded-lg bg-void/90 text-danger font-mono text-xs overflow-x-auto max-h-36 border border-line">
-                  {testExecutionResult.stderr}
-                </pre>
-              </div>
-            )}
-
-            {testExecutionResult.guidance_preview && (
-              <div className="space-y-1">
-                <span className="text-[10px] uppercase font-bold text-mute">Guidance Plan:</span>
-                <div className="p-3 rounded-lg bg-surface-raised font-sans text-xs text-ink/80 border border-line">
-                  {testExecutionResult.guidance_preview}
-                </div>
-              </div>
-            )}
-
-            <div className="flex justify-end pt-2">
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={() => setTestExecutionResult(null)}
-              >
-                Close
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Skill Detail View Modal */}
-      {activeDetailSkill && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-void/75 backdrop-blur-sm p-4 animate-fadeIn">
-          <div className="w-full max-w-xl max-h-[85vh] flex flex-col rounded-xl border border-line bg-surface p-5 space-y-4 shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between border-b border-line pb-3">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-lg bg-surface-raised border border-line">
-                  {getCategoryIcon(activeDetailSkill.category)}
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-semibold text-ink">
-                      {activeDetailSkill.title || activeDetailSkill.name}
+      {testExecutionResult &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) setTestExecutionResult(null);
+            }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-void/75 backdrop-blur-sm p-4 sm:p-6 animate-sam-fade-in"
+          >
+            <div className="w-full max-w-lg max-h-[88vh] flex flex-col overflow-hidden rounded-2xl border border-line/80 bg-surface p-4 sm:p-5 space-y-4 shadow-2xl animate-sam-scale-in">
+              <div className="shrink-0 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 min-w-0 flex-1">
+                  <div
+                    className={`shrink-0 p-2 rounded-lg border ${
+                      testExecutionResult.ok
+                        ? "bg-success/10 border-success/30 text-success"
+                        : "bg-danger/10 border-danger/30 text-danger"
+                    }`}
+                  >
+                    <FiTerminal size={16} />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-sm font-semibold text-ink truncate">
+                      Test Execution: {testExecutionResult.skillName}
                     </h3>
-                    {activeDetailSkill.builtin && (
-                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-emerald-500/10 border border-emerald-500/30 text-[9px] font-semibold text-emerald-400">
-                        <FiCheckCircle size={9} /> Inbuilt
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-[11px] font-mono text-mute">{activeDetailSkill.name}</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveDetailSkill(null)}
-                className="text-mute hover:text-ink text-sm p-1"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto space-y-3.5 pr-1">
-              <div>
-                <span className="text-[10px] uppercase font-bold text-mute">Description:</span>
-                <p className="text-xs text-ink mt-0.5 leading-relaxed">
-                  {activeDetailSkill.description}
-                </p>
-              </div>
-
-              {activeDetailSkill.triggers && activeDetailSkill.triggers.length > 0 && (
-                <div>
-                  <span className="text-[10px] uppercase font-bold text-mute">Triggers:</span>
-                  <div className="flex flex-wrap gap-1.5 mt-1">
-                    {activeDetailSkill.triggers.map((t) => (
-                      <span
-                        key={t}
-                        className="px-2 py-0.5 rounded bg-surface-raised border border-line text-xs font-mono text-ink"
-                      >
-                        {t}
-                      </span>
-                    ))}
+                    <p className="text-[11px] text-mute">
+                      Status: {testExecutionResult.ok ? "Success ✓" : "Failed ✕"}
+                    </p>
                   </div>
                 </div>
-              )}
-
-              {activeDetailSkill.source_path && (
-                <div>
-                  <span className="text-[10px] uppercase font-bold text-mute">Source Path:</span>
-                  <p className="text-[11px] font-mono text-mute bg-surface-raised p-2 rounded border border-line truncate">
-                    {activeDetailSkill.source_path}
-                  </p>
-                </div>
-              )}
-
-              {activeDetailSkill.content && (
-                <div>
-                  <span className="text-[10px] uppercase font-bold text-mute">Instructions &amp; Content:</span>
-                  <pre className="p-3.5 rounded-lg bg-void/90 text-ink/90 font-mono text-xs overflow-x-auto max-h-64 border border-line whitespace-pre-wrap">
-                    {activeDetailSkill.content}
-                  </pre>
-                </div>
-              )}
-            </div>
-
-            <div className="flex items-center justify-between border-t border-line pt-3">
-              <span className="text-[11px] font-mono text-mute">
-                Total executions: {activeDetailSkill.use_count}
-              </span>
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => {
-                    const sk = activeDetailSkill;
-                    setActiveDetailSkill(null);
-                    void handleTestRun(sk);
-                  }}
+                <button
+                  type="button"
+                  onClick={() => setTestExecutionResult(null)}
+                  className="shrink-0 text-mute hover:text-ink text-sm p-1 rounded-lg hover:bg-void transition-colors"
+                  aria-label="Close test execution modal"
                 >
-                  <FiPlay size={11} className="mr-1 text-ember" /> Run Test
-                </Button>
+                  ✕
+                </button>
+              </div>
+
+              <div className="flex-1 min-h-0 overflow-y-auto space-y-3 pr-1">
+                {testExecutionResult.message && (
+                  <p className="text-xs text-ink/90 bg-surface-raised p-2.5 rounded border border-line leading-relaxed">
+                    {testExecutionResult.message}
+                  </p>
+                )}
+
+                {testExecutionResult.stdout && (
+                  <div className="space-y-1">
+                    <span className="text-[10px] uppercase font-bold text-mute">STDOUT:</span>
+                    <pre className="p-3 rounded-lg bg-void/90 text-emerald-400 font-mono text-xs overflow-x-auto max-h-48 border border-line">
+                      {testExecutionResult.stdout}
+                    </pre>
+                  </div>
+                )}
+
+                {testExecutionResult.stderr && (
+                  <div className="space-y-1">
+                    <span className="text-[10px] uppercase font-bold text-danger">STDERR:</span>
+                    <pre className="p-3 rounded-lg bg-void/90 text-danger font-mono text-xs overflow-x-auto max-h-36 border border-line">
+                      {testExecutionResult.stderr}
+                    </pre>
+                  </div>
+                )}
+
+                {testExecutionResult.guidance_preview && (
+                  <div className="space-y-1">
+                    <span className="text-[10px] uppercase font-bold text-mute">Guidance Plan:</span>
+                    <div className="p-3 rounded-lg bg-surface-raised font-sans text-xs text-ink/80 border border-line leading-relaxed">
+                      {testExecutionResult.guidance_preview}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="shrink-0 flex justify-end pt-2 border-t border-line/60">
                 <Button
-                  variant="ghost"
+                  variant="primary"
                   size="sm"
-                  onClick={() => setActiveDetailSkill(null)}
+                  onClick={() => setTestExecutionResult(null)}
                 >
                   Close
                 </Button>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
 
-      {/* Add Custom Skill Modal */}
-      {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-void/75 backdrop-blur-sm p-4 animate-fadeIn">
-          <div className="w-full max-w-lg rounded-xl border border-line bg-surface p-5 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-line pb-3">
-              <div className="flex items-center gap-2">
-                <div className="p-2 rounded bg-surface-raised border border-line text-ember">
-                  <FiPlus size={16} />
+      {/* Skill Detail View Modal */}
+      {activeDetailSkill &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) setActiveDetailSkill(null);
+            }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-void/75 backdrop-blur-sm p-4 sm:p-6 animate-sam-fade-in"
+          >
+            <div className="w-full max-w-xl max-h-[88vh] flex flex-col rounded-2xl border border-line/80 bg-surface p-4 sm:p-5 space-y-4 shadow-2xl overflow-hidden animate-sam-scale-in">
+              <div className="shrink-0 flex items-center justify-between gap-3 border-b border-line pb-3">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <div className="shrink-0 p-2 rounded-lg bg-surface-raised border border-line">
+                    {getCategoryIcon(activeDetailSkill.category)}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-sm font-semibold text-ink truncate">
+                        {activeDetailSkill.title || activeDetailSkill.name}
+                      </h3>
+                      {activeDetailSkill.builtin && (
+                        <span className="shrink-0 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-[9px] font-semibold text-emerald-400">
+                          <FiCheckCircle size={9} /> Inbuilt
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[11px] font-mono text-mute truncate">{activeDetailSkill.name}</p>
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveDetailSkill(null)}
+                  className="shrink-0 text-mute hover:text-ink text-sm p-1 rounded-lg hover:bg-void transition-colors"
+                  aria-label="Close skill details"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="flex-1 min-h-0 overflow-y-auto space-y-3.5 pr-1">
                 <div>
-                  <h3 className="text-sm font-semibold text-ink">Create Custom Execution Skill</h3>
-                  <p className="text-xs text-mute">
-                    Define a deterministic script, terminal command, or agent execution plan.
+                  <span className="text-[10px] uppercase font-bold text-mute">Description:</span>
+                  <p className="text-xs text-ink mt-0.5 leading-relaxed">
+                    {activeDetailSkill.description}
                   </p>
                 </div>
+
+                {activeDetailSkill.triggers && activeDetailSkill.triggers.length > 0 && (
+                  <div>
+                    <span className="text-[10px] uppercase font-bold text-mute">Triggers:</span>
+                    <div className="flex flex-wrap gap-1.5 mt-1">
+                      {activeDetailSkill.triggers.map((t) => (
+                        <span
+                          key={t}
+                          className="px-2 py-0.5 rounded bg-surface-raised border border-line text-xs font-mono text-ink"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {activeDetailSkill.source_path && (
+                  <div>
+                    <span className="text-[10px] uppercase font-bold text-mute">Source Path:</span>
+                    <p className="text-[11px] font-mono text-mute bg-surface-raised p-2 rounded border border-line break-all">
+                      {activeDetailSkill.source_path}
+                    </p>
+                  </div>
+                )}
+
+                {activeDetailSkill.content && (
+                  <div>
+                    <span className="text-[10px] uppercase font-bold text-mute">Instructions &amp; Content:</span>
+                    <pre className="p-3.5 rounded-lg bg-void/90 text-ink/90 font-mono text-xs overflow-x-auto max-h-64 border border-line whitespace-pre-wrap">
+                      {activeDetailSkill.content}
+                    </pre>
+                  </div>
+                )}
               </div>
-              <button
-                type="button"
-                onClick={() => setIsAddModalOpen(false)}
-                className="text-mute hover:text-ink text-sm p-1"
-              >
-                ✕
-              </button>
+
+              <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+                <span className="text-[11px] font-mono text-mute">
+                  Total executions: {activeDetailSkill.use_count}
+                </span>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      const sk = activeDetailSkill;
+                      setActiveDetailSkill(null);
+                      void handleTestRun(sk);
+                    }}
+                  >
+                    <FiPlay size={11} className="mr-1 text-ember" /> Run Test
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setActiveDetailSkill(null)}
+                  >
+                    Close
+                  </Button>
+                </div>
+              </div>
             </div>
+          </div>,
+          document.body,
+        )}
 
-            <form onSubmit={handleCreateSkill} className="space-y-3.5">
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label className="text-xs font-medium text-ink">Skill Slug (ID) *</label>
-                  <input
-                    type="text"
-                    value={customName}
-                    onChange={(e) => setCustomName(e.target.value)}
-                    placeholder="e.g. run-e2e-suite"
-                    className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs text-ink placeholder:text-mute/60 focus:border-ember focus:outline-none"
-                    required
-                  />
+      {/* Add Custom Skill Modal */}
+      {isAddModalOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) setIsAddModalOpen(false);
+            }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-void/75 backdrop-blur-sm p-4 sm:p-6 animate-sam-fade-in"
+          >
+            <div className="w-full max-w-lg max-h-[88vh] flex flex-col overflow-hidden rounded-2xl border border-line/80 bg-surface p-4 sm:p-5 space-y-4 shadow-2xl animate-sam-scale-in">
+              <div className="shrink-0 flex items-center justify-between gap-3 border-b border-line pb-3">
+                <div className="flex items-center gap-2 min-w-0 flex-1">
+                  <div className="shrink-0 p-2 rounded bg-surface-raised border border-line text-ember">
+                    <FiPlus size={16} />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-sm font-semibold text-ink">Create Custom Execution Skill</h3>
+                    <p className="text-xs text-mute truncate">
+                      Define a deterministic script, terminal command, or agent execution plan.
+                    </p>
+                  </div>
                 </div>
-                <div className="space-y-1">
-                  <label className="text-xs font-medium text-ink">Display Title</label>
-                  <input
-                    type="text"
-                    value={customTitle}
-                    onChange={(e) => setCustomTitle(e.target.value)}
-                    placeholder="e.g. Run E2E Test Suite"
-                    className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs text-ink placeholder:text-mute/60 focus:border-ember focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-xs font-medium text-ink">Description *</label>
-                <textarea
-                  value={customDescription}
-                  onChange={(e) => setCustomDescription(e.target.value)}
-                  placeholder="Explain when SAM should use this skill..."
-                  rows={2}
-                  className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs text-ink placeholder:text-mute/60 focus:border-ember focus:outline-none"
-                  required
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label className="text-xs font-medium text-ink">Category</label>
-                  <select
-                    value={customCategory}
-                    onChange={(e) => setCustomCategory(e.target.value)}
-                    className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs text-ink focus:border-ember focus:outline-none"
-                  >
-                    <option value="custom">Custom</option>
-                    <option value="superpowers">Superpowers</option>
-                    <option value="automation">Automation</option>
-                    <option value="developer">Developer</option>
-                  </select>
-                </div>
-                <div className="space-y-1">
-                  <label className="text-xs font-medium text-ink">Execution Type</label>
-                  <select
-                    value={customExecType}
-                    onChange={(e) => setCustomExecType(e.target.value)}
-                    className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs text-ink focus:border-ember focus:outline-none"
-                  >
-                    <option value="system_command">Terminal / Shell Command</option>
-                    <option value="script">Script (Python / Node)</option>
-                    <option value="prompt_template">Prompt Guide / Agent Workflow</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="space-y-1">
-                <label className="text-xs font-medium text-ink">Trigger Keywords</label>
-                <input
-                  type="text"
-                  value={customTriggers}
-                  onChange={(e) => setCustomTriggers(e.target.value)}
-                  placeholder="Comma-separated (e.g. run tests, test suite, e2e)"
-                  className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs text-ink placeholder:text-mute/60 focus:border-ember focus:outline-none"
-                />
-              </div>
-
-              {customExecType !== "prompt_template" && (
-                <div className="space-y-1">
-                  <label className="text-xs font-medium text-ink">Command to Execute</label>
-                  <input
-                    type="text"
-                    value={customCommand}
-                    onChange={(e) => setCustomCommand(e.target.value)}
-                    placeholder="e.g. npm test -- --run"
-                    className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs font-mono text-ink placeholder:text-mute/60 focus:border-ember focus:outline-none"
-                  />
-                </div>
-              )}
-
-              <div className="space-y-1">
-                <label className="text-xs font-medium text-ink">Instructions / Guidance (Markdown)</label>
-                <textarea
-                  value={customContent}
-                  onChange={(e) => setCustomContent(e.target.value)}
-                  placeholder="Provide step-by-step instructions or rules for SAM..."
-                  rows={3}
-                  className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs font-mono text-ink placeholder:text-mute/60 focus:border-ember focus:outline-none"
-                />
-              </div>
-
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-line">
-                <Button
+                <button
                   type="button"
-                  variant="ghost"
-                  size="sm"
                   onClick={() => setIsAddModalOpen(false)}
+                  className="shrink-0 text-mute hover:text-ink text-sm p-1 rounded-lg hover:bg-void transition-colors"
+                  aria-label="Close create custom skill modal"
                 >
-                  Cancel
-                </Button>
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="sm"
-                  loading={isCreating}
-                >
-                  Save &amp; Compile Skill
-                </Button>
+                  ✕
+                </button>
               </div>
-            </form>
-          </div>
-        </div>
-      )}
+
+              <form onSubmit={handleCreateSkill} className="flex-1 min-h-0 flex flex-col">
+                <div className="flex-1 min-h-0 overflow-y-auto space-y-3.5 pr-1">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="space-y-1">
+                      <label className="text-xs font-medium text-ink">Skill Slug (ID) *</label>
+                      <input
+                        type="text"
+                        value={customName}
+                        onChange={(e) => setCustomName(e.target.value)}
+                        placeholder="e.g. run-e2e-suite"
+                        className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs text-ink placeholder:text-mute/60 focus:border-ember focus:outline-none"
+                        required
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-xs font-medium text-ink">Display Title</label>
+                      <input
+                        type="text"
+                        value={customTitle}
+                        onChange={(e) => setCustomTitle(e.target.value)}
+                        placeholder="e.g. Run E2E Test Suite"
+                        className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs text-ink placeholder:text-mute/60 focus:border-ember focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="text-xs font-medium text-ink">Description *</label>
+                    <textarea
+                      value={customDescription}
+                      onChange={(e) => setCustomDescription(e.target.value)}
+                      placeholder="Explain when SAM should use this skill..."
+                      rows={2}
+                      className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs text-ink placeholder:text-mute/60 focus:border-ember focus:outline-none"
+                      required
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="space-y-1">
+                      <label className="text-xs font-medium text-ink">Category</label>
+                      <select
+                        value={customCategory}
+                        onChange={(e) => setCustomCategory(e.target.value)}
+                        className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs text-ink focus:border-ember focus:outline-none"
+                      >
+                        <option value="custom">Custom</option>
+                        <option value="superpowers">Superpowers</option>
+                        <option value="automation">Automation</option>
+                        <option value="developer">Developer</option>
+                      </select>
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-xs font-medium text-ink">Execution Type</label>
+                      <select
+                        value={customExecType}
+                        onChange={(e) => setCustomExecType(e.target.value)}
+                        className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs text-ink focus:border-ember focus:outline-none"
+                      >
+                        <option value="system_command">Terminal / Shell Command</option>
+                        <option value="script">Script (Python / Node)</option>
+                        <option value="prompt_template">Prompt Guide / Agent Workflow</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="text-xs font-medium text-ink">Trigger Keywords</label>
+                    <input
+                      type="text"
+                      value={customTriggers}
+                      onChange={(e) => setCustomTriggers(e.target.value)}
+                      placeholder="Comma-separated (e.g. run tests, test suite, e2e)"
+                      className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs text-ink placeholder:text-mute/60 focus:border-ember focus:outline-none"
+                    />
+                  </div>
+
+                  {customExecType !== "prompt_template" && (
+                    <div className="space-y-1">
+                      <label className="text-xs font-medium text-ink">Command to Execute</label>
+                      <input
+                        type="text"
+                        value={customCommand}
+                        onChange={(e) => setCustomCommand(e.target.value)}
+                        placeholder="e.g. npm test -- --run"
+                        className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs font-mono text-ink placeholder:text-mute/60 focus:border-ember focus:outline-none"
+                      />
+                    </div>
+                  )}
+
+                  <div className="space-y-1">
+                    <label className="text-xs font-medium text-ink">Instructions / Guidance (Markdown)</label>
+                    <textarea
+                      value={customContent}
+                      onChange={(e) => setCustomContent(e.target.value)}
+                      placeholder="Provide step-by-step instructions or rules for SAM..."
+                      rows={3}
+                      className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs font-mono text-ink placeholder:text-mute/60 focus:border-ember focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="shrink-0 flex items-center justify-end gap-2 pt-3 mt-3 border-t border-line">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setIsAddModalOpen(false)}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="sm"
+                    loading={isCreating}
+                  >
+                    Save &amp; Compile Skill
+                  </Button>
+                </div>
+              </form>
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

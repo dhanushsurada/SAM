@@ -228,13 +228,13 @@ export function ThemePicker({ compact = false }: ThemePickerProps) {
               onChange={(e) => setHexInput(e.target.value)}
               placeholder="#3B82F6"
               maxLength={7}
-              className={`w-28 rounded-lg border bg-void px-2.5 py-1 text-xs font-mono text-ink placeholder:text-mute focus:outline-none ${
+              className={`h-8 w-28 rounded-lg border bg-void px-2.5 text-xs font-mono text-ink placeholder:text-mute focus:outline-none ${
                 hexError ? "border-danger ring-1 ring-danger/30" : "border-line focus:border-ember"
               }`}
             />
             <button
               type="submit"
-              className="rounded-lg border border-line bg-surface/80 px-3 py-1 text-xs font-medium text-ink hover:border-ember/50 hover:bg-surface transition-all shadow-sm active:scale-95"
+              className="h-8 rounded-lg border border-line bg-surface/80 px-3 text-xs font-medium text-ink hover:border-ember/50 hover:bg-surface transition-all shadow-sm active:scale-95"
             >
               Apply Color
             </button>

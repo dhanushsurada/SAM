@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
+import { createPortal } from "react-dom";
 import {
   FiBox,
   FiGithub,
@@ -77,6 +78,18 @@ export function PluginsPage() {
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  useEffect(() => {
+    if (!activeTemplate) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setActiveTemplate(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeTemplate]);
 
   const handleToggle = async (id: string, currentState: boolean) => {
     try {
@@ -207,7 +220,7 @@ export function PluginsPage() {
       </div>
 
       {pluginNotice && (
-        <div className="rounded-lg border border-ember/30 bg-ember/10 p-3 text-xs font-medium text-ink flex items-center justify-between animate-fadeIn">
+        <div className="rounded-lg border border-ember/30 bg-ember/10 p-3 text-xs font-medium text-ink flex items-center justify-between animate-sam-fade-in">
           <span>{pluginNotice}</span>
           <button
             type="button"
@@ -380,88 +393,105 @@ export function PluginsPage() {
       </div>
 
       {/* Connect / Configure Modal */}
-      {activeTemplate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-void/70 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-lg border border-line bg-surface p-5 space-y-4 shadow-xl">
-            <div className="flex items-start justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded bg-surface-raised border border-line">
-                  {getIcon(activeTemplate.id)}
+      {activeTemplate &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) setActiveTemplate(null);
+            }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-void/70 backdrop-blur-sm p-4 sm:p-6 animate-sam-fade-in"
+          >
+            <div className="w-full max-w-md max-h-[88vh] flex flex-col overflow-hidden rounded-2xl border border-line/80 bg-surface p-4 sm:p-5 space-y-4 shadow-2xl animate-sam-scale-in">
+              <div className="shrink-0 flex items-start justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <div className="shrink-0 p-2 rounded bg-surface-raised border border-line">
+                    {getIcon(activeTemplate.id)}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-sm font-semibold text-ink truncate">
+                      Connect {activeTemplate.name}
+                    </h3>
+                    <p className="text-xs text-mute truncate">Model Context Protocol Integration</p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-ink">Connect {activeTemplate.name}</h3>
-                  <p className="text-xs text-mute">Model Context Protocol Integration</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveTemplate(null)}
-                className="text-mute hover:text-ink text-sm p-1"
-              >
-                ✕
-              </button>
-            </div>
-
-            <p className="text-xs text-mute">{activeTemplate.description}</p>
-
-            <form onSubmit={handleSaveConnection} className="space-y-3.5">
-              {activeTemplate.auth_type !== "none" && (
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-ink flex items-center gap-1.5">
-                    <FiKey size={12} className="text-mute" />
-                    <span>{activeTemplate.token_label || "API Token / Key"}</span>
-                  </label>
-                  <input
-                    type="password"
-                    value={tokenInput}
-                    onChange={(e) => setTokenInput(e.target.value)}
-                    placeholder="Paste your token here..."
-                    className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs text-ink placeholder:text-mute/60 focus:border-ember focus:outline-none"
-                    required={activeTemplate.auth_type === "token"}
-                  />
-                  {activeTemplate.docs_url && (
-                    <p className="text-[11px] text-mute">
-                      Get your token from{" "}
-                      <a
-                        href={activeTemplate.docs_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-ember hover:underline"
-                      >
-                        {activeTemplate.name} Settings
-                      </a>
-                    </p>
-                  )}
-                </div>
-              )}
-
-              <div className="rounded bg-surface-raised border border-line p-2.5 text-[11px] font-mono-data text-mute space-y-1">
-                <p className="text-ink font-sans font-medium">Under the hood:</p>
-                <p>Command: {activeTemplate.command} {activeTemplate.args.join(" ")}</p>
-              </div>
-
-              <div className="flex items-center justify-end gap-2 pt-2">
-                <Button
+                <button
                   type="button"
-                  variant="ghost"
-                  size="sm"
                   onClick={() => setActiveTemplate(null)}
+                  className="shrink-0 text-mute hover:text-ink text-sm p-1 rounded-lg hover:bg-void transition-colors"
+                  aria-label="Close configure modal"
                 >
-                  Cancel
-                </Button>
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="sm"
-                  loading={saving}
-                >
-                  Save & Enable
-                </Button>
+                  ✕
+                </button>
               </div>
-            </form>
-          </div>
-        </div>
-      )}
+
+              <form onSubmit={handleSaveConnection} className="flex-1 min-h-0 flex flex-col">
+                <div className="flex-1 min-h-0 overflow-y-auto space-y-3.5 pr-1">
+                  <p className="text-xs text-mute leading-relaxed">{activeTemplate.description}</p>
+
+                  {activeTemplate.auth_type !== "none" && (
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium text-ink flex items-center gap-1.5">
+                        <FiKey size={12} className="text-mute" />
+                        <span>{activeTemplate.token_label || "API Token / Key"}</span>
+                      </label>
+                      <input
+                        type="password"
+                        value={tokenInput}
+                        onChange={(e) => setTokenInput(e.target.value)}
+                        placeholder="Paste your token here..."
+                        className="w-full rounded border border-line bg-surface-raised px-3 py-2 text-xs text-ink placeholder:text-mute/60 focus:border-ember focus:outline-none"
+                        required={activeTemplate.auth_type === "token"}
+                      />
+                      {activeTemplate.docs_url && (
+                        <p className="text-[11px] text-mute">
+                          Get your token from{" "}
+                          <a
+                            href={activeTemplate.docs_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-ember hover:underline"
+                          >
+                            {activeTemplate.name} Settings
+                          </a>
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="rounded bg-surface-raised border border-line p-2.5 text-[11px] font-mono-data text-mute space-y-1">
+                    <p className="text-ink font-sans font-medium">Under the hood:</p>
+                    <p className="break-all">
+                      Command: {activeTemplate.command} {activeTemplate.args.join(" ")}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="shrink-0 flex items-center justify-end gap-2 pt-3 mt-3 border-t border-line/60">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setActiveTemplate(null)}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="sm"
+                    loading={saving}
+                  >
+                    Save &amp; Enable
+                  </Button>
+                </div>
+              </form>
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

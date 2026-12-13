@@ -20,7 +20,7 @@ type FormState = Record<string, string | number | boolean>;
 // classifier model" etc.) side-by-side was tight against a fixed w-48
 // input. Found by re-reading the layout with a phone-width viewport in
 // mind, not by running one.
-const ROW = "flex flex-col gap-1 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3";
+const ROW = "flex flex-col gap-1.5 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4";
 
 function initialState(): FormState {
   const state: FormState = {};
@@ -42,8 +42,13 @@ function Field({
   if (field.type === "path") {
     return (
       <div className={ROW}>
-        <span className="text-sm text-mute">{field.label}</span>
-        <span className="truncate font-mono-data text-xs text-unverified">{String(value)}</span>
+        <span className="min-w-0 text-sm text-mute">{field.label}</span>
+        <span
+          className="min-w-0 max-w-full sm:max-w-[55%] truncate font-mono-data text-xs text-unverified sm:text-right"
+          title={String(value)}
+        >
+          {String(value)}
+        </span>
       </div>
     );
   }
@@ -51,23 +56,27 @@ function Field({
   if (field.type === "readonly") {
     return (
       <div className={ROW}>
-        <div>
+        <div className="min-w-0 flex-1">
           <p className="text-sm text-mute">{field.label}</p>
           {field.description && <p className="text-xs text-mute">{field.description}</p>}
         </div>
-        <span className="font-mono-data text-xs text-unverified">{String(value)}</span>
+        <span className="min-w-0 max-w-full sm:max-w-[55%] truncate font-mono-data text-xs text-unverified sm:text-right">
+          {String(value)}
+        </span>
       </div>
     );
   }
 
   if (field.type === "toggle") {
     return (
-      <div className={ROW}>
-        <div>
+      <div className="flex items-center justify-between gap-4 py-2.5">
+        <div className="min-w-0 flex-1">
           <p className="text-sm text-ink">{field.label}</p>
           {field.description && <p className="text-xs text-mute">{field.description}</p>}
         </div>
-        <Switch checked={Boolean(value)} onChange={onChange} label={field.label} />
+        <div className="shrink-0">
+          <Switch checked={Boolean(value)} onChange={onChange} label={field.label} />
+        </div>
       </div>
     );
   }
@@ -75,11 +84,11 @@ function Field({
   if (field.type === "select") {
     return (
       <div className={ROW}>
-        <span className="text-sm text-ink">{field.label}</span>
+        <span className="min-w-0 flex-1 text-sm text-ink">{field.label}</span>
         <select
           value={String(value)}
           onChange={(e: ChangeEvent<HTMLSelectElement>) => onChange(e.target.value)}
-          className="w-full rounded-md border border-line bg-void px-2 py-1 text-sm text-ink sm:w-auto"
+          className="h-8 w-full rounded-md border border-line bg-void px-2.5 text-sm text-ink sm:w-auto sm:min-w-[13rem]"
         >
           {field.options?.map((o) => (
             <option key={o} value={o}>
@@ -93,7 +102,7 @@ function Field({
 
   return (
     <div className={ROW}>
-      <div>
+      <div className="min-w-0 flex-1">
         <span className="text-sm text-ink">{field.label}</span>
         {field.description && <p className="text-xs text-mute">{field.description}</p>}
       </div>
@@ -103,7 +112,7 @@ function Field({
         onChange={(e: ChangeEvent<HTMLInputElement>) =>
           onChange(field.type === "number" ? Number(e.target.value) : e.target.value)
         }
-        className="w-full rounded-md border border-line bg-void px-2 py-1 text-sm text-ink sm:w-48 sm:text-right"
+        className="h-8 w-full rounded-md border border-line bg-void px-2.5 text-sm text-ink sm:w-56 sm:text-right"
       />
     </div>
   );
@@ -223,7 +232,7 @@ export function SettingsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
+    <div className="mx-auto max-w-3xl space-y-5 pb-12">
       <PageHeader
         title="Settings"
         mode="live"
@@ -232,9 +241,9 @@ export function SettingsPage() {
 
       {/* Operator Profile Section */}
       <Card as="section" className="space-y-3.5">
-        <div className="flex items-start justify-between">
-          <div className="flex items-center gap-3">
-            <div className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-void border border-ember/30 text-ink text-sm font-bold shadow-sm">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-void border border-ember/30 text-ink text-sm font-bold shadow-sm">
               <span>{profile.avatar}</span>
               <span
                 className={`absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface ${
@@ -242,25 +251,25 @@ export function SettingsPage() {
                 }`}
               />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-sm font-semibold text-ink">{profile.name}</h2>
-                <span className="rounded-md border border-line bg-void px-1.5 py-0.5 font-mono text-[10px] text-mute">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-sm font-semibold text-ink truncate">{profile.name}</h2>
+                <span className="shrink-0 rounded-md border border-line bg-void px-1.5 py-0.5 font-mono text-[10px] text-mute">
                   {profile.role}
                 </span>
                 {isSignedIn && (
-                  <span className="flex items-center gap-1 font-mono text-[10px] text-success">
+                  <span className="shrink-0 flex items-center gap-1 font-mono text-[10px] text-success">
                     <FiShield size={11} /> Verified
                   </span>
                 )}
               </div>
-              <p className="text-xs text-mute mt-0.5 font-mono">
+              <p className="text-xs text-mute mt-0.5 font-mono truncate">
                 {profile.handle} · {profile.nodeId}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Button
               variant="secondary"
               size="sm"
@@ -304,28 +313,28 @@ export function SettingsPage() {
         </div>
 
         {profile.bio && (
-          <p className="text-xs text-mute/90 italic border-t border-line/40 pt-2.5">
+          <p className="text-xs text-mute/90 italic border-t border-line/40 pt-2.5 leading-relaxed">
             "{profile.bio}"
           </p>
         )}
       </Card>
 
       {/* Voice Priority & Silent Mode Override Section */}
-      <Card as="section" className="p-4 sm:p-5 space-y-3.5">
-        <div className="flex items-start justify-between">
-          <div>
-            <div className="flex items-center gap-2">
+      <Card as="section" className="space-y-3.5">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-sm font-medium text-ink flex items-center gap-1.5">
-                <FiVolume2 size={16} className="text-ember" />
-                Voice Priority Audio & Silent Mode Override
+                <FiVolume2 size={16} className="text-ember shrink-0" />
+                <span>Voice Priority Audio & Silent Mode Override</span>
               </h2>
               {audioConfig.overrideSilentMode && (
-                <span className="rounded bg-ember/15 border border-ember/30 px-2 py-0.5 text-[10px] font-semibold text-ember-text uppercase tracking-wide">
+                <span className="shrink-0 rounded bg-ember/15 border border-ember/30 px-2 py-0.5 text-[10px] font-semibold text-ember-text uppercase tracking-wide">
                   Active
                 </span>
               )}
             </div>
-            <p className="text-xs text-mute mt-0.5">
+            <p className="text-xs text-mute mt-0.5 leading-relaxed">
               Allows SAM's voice to remain audible even when the system master or media volumes are kept low or silent.
             </p>
           </div>
@@ -341,7 +350,7 @@ export function SettingsPage() {
               }
             }}
             disabled={testingVoice}
-            className="flex items-center gap-1 text-xs"
+            className="shrink-0 self-start flex items-center gap-1 text-xs"
           >
             <FiPlay size={12} className="text-ember" />
             {testingVoice ? "Testing..." : "Test Voice"}
@@ -349,18 +358,20 @@ export function SettingsPage() {
         </div>
 
         <div className="rounded-xl border border-line/60 bg-void/50 p-3.5 space-y-3">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold text-ink">Audible in Silent / Low Volume Mode</p>
-              <p className="text-[11px] text-mute">
+          <div className="flex items-center justify-between gap-4">
+            <div className="min-w-0 flex-1">
+              <p className="text-sm text-ink">Audible in Silent / Low Volume Mode</p>
+              <p className="text-xs text-mute">
                 Boosts digital gain amplification node so speech cuts through low speaker levels.
               </p>
             </div>
-            <Switch
-              checked={audioConfig.overrideSilentMode}
-              onChange={(on) => setAudioConfig({ overrideSilentMode: on })}
-              label="Audible in Silent Mode"
-            />
+            <div className="shrink-0">
+              <Switch
+                checked={audioConfig.overrideSilentMode}
+                onChange={(on) => setAudioConfig({ overrideSilentMode: on })}
+                label="Audible in Silent Mode"
+              />
+            </div>
           </div>
 
           {audioConfig.overrideSilentMode && (
@@ -388,10 +399,10 @@ export function SettingsPage() {
             </div>
           )}
 
-          <div className="flex items-center justify-between gap-3 border-t border-line/40 pt-3">
-            <div>
-              <p className="text-xs font-semibold text-ink">SAM Voice Character</p>
-              <p className="text-[11px] text-mute">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 border-t border-line/40 pt-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-sm text-ink">SAM Voice Character</p>
+              <p className="text-xs text-mute">
                 Pick a neural Kokoro voice personality and click Test Voice above to audition it live.
               </p>
             </div>
@@ -412,7 +423,7 @@ export function SettingsPage() {
                   // user can still click Save settings
                 }
               }}
-              className="rounded-md border border-line bg-surface px-2.5 py-1.5 text-xs text-ink focus:border-ember focus:outline-none"
+              className="h-8 w-full sm:w-56 shrink-0 rounded-md border border-line bg-surface px-2.5 text-xs text-ink focus:border-ember focus:outline-none"
             >
               {(voicePresets.length > 0
                 ? voicePresets
@@ -433,34 +444,36 @@ export function SettingsPage() {
             </select>
           </div>
 
-          <div className="flex items-center justify-between gap-3 border-t border-line/40 pt-3">
-            <div>
-              <p className="text-xs font-semibold text-ink">Wake Word Activation ("Hey SAM")</p>
-              <p className="text-[11px] text-mute">
+          <div className="flex items-center justify-between gap-4 border-t border-line/40 pt-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-sm text-ink">Wake Word Activation ("Hey SAM")</p>
+              <p className="text-xs text-mute">
                 Passive listening for "Hey SAM" with floating animated HUD and real-time simultaneous transcription.
               </p>
             </div>
-            <Switch
-              checked={wakeWordEnabled}
-              onChange={(on) => setWakeWordEnabled(on)}
-              label="Wake Word Activation"
-            />
+            <div className="shrink-0">
+              <Switch
+                checked={wakeWordEnabled}
+                onChange={(on) => setWakeWordEnabled(on)}
+                label="Wake Word Activation"
+              />
+            </div>
           </div>
         </div>
       </Card>
 
       {/* Appearance & Color Presets Section */}
-      <Card as="section" className="p-4 sm:p-5">
+      <Card as="section">
         <ThemePicker />
       </Card>
 
-      <Card as="section" className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+      <Card as="section" className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0 flex-1">
           <p className="text-sm text-ink">{settingsLoading ? "Loading saved settings…" : dirty.size ? `${dirty.size} unsaved change${dirty.size === 1 ? "" : "s"}` : "Settings are up to date"}</p>
           {settingsMessage && <p role="status" className="mt-1 text-xs text-mute">{settingsMessage}</p>}
           <p className="mt-1 text-xs text-mute">Leave a password field blank to keep its saved value. API host and port are read-only here; incognito is session-only.</p>
         </div>
-        <Button variant="primary" size="sm" disabled={settingsLoading || settingsSaving || dirty.size === 0} onClick={() => void saveSettings()} loading={settingsSaving}>Save settings</Button>
+        <Button variant="primary" size="sm" className="shrink-0 self-start sm:self-center" disabled={settingsLoading || settingsSaving || dirty.size === 0} onClick={() => void saveSettings()} loading={settingsSaving}>Save settings</Button>
       </Card>
 
       {isNative() && <Card as="section" className="space-y-3">
@@ -483,36 +496,38 @@ export function SettingsPage() {
         {runtime.snapshot?.ollama.state === "NOT_INSTALLED" && <p className="text-xs text-mute">SAM does not bundle Ollama. Use Get Ollama for the supported installation route, then return and refresh. You can also configure a reachable Ollama endpoint in Brain settings.</p>}
         {runtime.snapshot?.ollama.state === "STOPPED" && <p className="text-xs text-mute">Ollama is installed but not responding. Start it here, open the Ollama app, or check the configured Ollama host.</p>}
         {ollamaActionMessage && <p role="status" className="text-xs text-mute">{ollamaActionMessage}</p>}
-        <div className="flex items-center justify-between border-t border-line pt-3">
-          <div>
+        <div className="flex items-center justify-between gap-4 border-t border-line/60 pt-3">
+          <div className="min-w-0 flex-1">
             <p className="text-sm text-ink">Open SAM at login</p>
             <p className="text-xs text-mute">SAM will start its backend when the desktop app opens.</p>
             {launchAtLoginError && <p className="text-xs text-danger">{launchAtLoginError}</p>}
           </div>
-          <Switch
-            checked={launchAtLogin ?? false}
-            disabled={launchAtLogin === null}
-            onChange={(enabled) => {
-              setLaunchAtLoginError(null);
-              void setLaunchAtLogin(enabled).then(setLaunchAtLoginValue).catch((error) => {
-                setLaunchAtLoginError(error instanceof Error ? error.message : "Could not update startup preference.");
-              });
-            }}
-            label="Open SAM at login"
-          />
+          <div className="shrink-0">
+            <Switch
+              checked={launchAtLogin ?? false}
+              disabled={launchAtLogin === null}
+              onChange={(enabled) => {
+                setLaunchAtLoginError(null);
+                void setLaunchAtLogin(enabled).then(setLaunchAtLoginValue).catch((error) => {
+                  setLaunchAtLoginError(error instanceof Error ? error.message : "Could not update startup preference.");
+                });
+              }}
+              label="Open SAM at login"
+            />
+          </div>
         </div>
         {runtime.models && <>
           <p className="text-xs text-mute">Selected: {runtime.models.selected_model} · Active: {runtime.models.active_model ?? "none"}</p>
           {runtime.models.models.length === 0 && <p className="text-xs text-warn">No model is installed. SAM's model-backed chat, planning, and other Brain features remain unavailable until you choose and download one.</p>}
           <div className="flex flex-wrap items-center gap-2">
-            <select aria-label="Select installed model" value={runtime.models.selected_model} onChange={(e) => void runtime.selectModel(e.target.value)} className="rounded-md border border-line bg-void px-2 py-1 text-sm text-ink">
+            <select aria-label="Select installed model" value={runtime.models.selected_model} onChange={(e) => void runtime.selectModel(e.target.value)} className="h-8 rounded-md border border-line bg-void px-2.5 text-sm text-ink">
               {runtime.models.models.filter((model) => model.compatibility !== "incompatible").map((model) => <option key={model.name} value={model.name}>{model.name}</option>)}
             </select>
             <Button variant="ghost" size="sm" onClick={() => void runtime.refreshModels()}>Refresh models</Button>
           </div>
         </>}
-        <div className="flex flex-wrap gap-2">
-          <input aria-label="Model to download" value={pullName} onChange={(e) => setPullName(e.target.value)} placeholder="Model name (downloads can be large)" className="min-w-0 flex-1 rounded-md border border-line bg-void px-2 py-1 text-sm text-ink" />
+        <div className="flex flex-wrap items-center gap-2">
+          <input aria-label="Model to download" value={pullName} onChange={(e) => setPullName(e.target.value)} placeholder="Model name (downloads can be large)" className="h-8 min-w-0 flex-1 rounded-md border border-line bg-void px-2.5 text-sm text-ink" />
           <Button variant="secondary" size="sm" disabled={!pullName || runtime.pulling || runtime.snapshot?.ollama.state !== "READY"} onClick={() => setConfirmPull(true)}>{runtime.pullError ? "Retry model download" : "Download model"}</Button>
           {runtime.pulling && <Button variant="ghost" size="sm" onClick={() => void runtime.cancelPull()}>Cancel download</Button>}
         </div>
@@ -530,20 +545,24 @@ export function SettingsPage() {
         onCancel={() => setConfirmPull(false)}
       />
 
-      <nav className="flex flex-wrap gap-x-3 gap-y-1 border-b border-line pb-3 text-xs text-mute">
+      <nav aria-label="Settings sections" className="flex flex-wrap gap-1.5 border-b border-line/60 pb-3 text-xs text-mute">
         {SETTINGS_SCHEMA.map((s) => (
-          <a key={s.id} href={`#${s.id}`} className="hover:text-ember-text">
+          <a
+            key={s.id}
+            href={`#${s.id}`}
+            className="rounded-full border border-line/60 bg-surface/80 px-2.5 py-1 hover:border-ember/40 hover:text-ember-text transition-colors"
+          >
             {s.title}
           </a>
         ))}
       </nav>
 
       {SETTINGS_SCHEMA.map((section) => (
-        <Card as="section" key={section.id} id={section.id} className="scroll-mt-4 space-y-1">
-          <h2 className="text-sm font-medium text-ink">{section.title}</h2>
+        <Card as="section" key={section.id} id={section.id} className="scroll-mt-4 space-y-2">
+          <h2 className="text-sm font-semibold text-ink">{section.title}</h2>
           {section.note && (
             <p
-              className={`rounded-md border px-3 py-2 text-xs ${
+              className={`rounded-md border px-3 py-2 text-xs leading-relaxed ${
                 section.note.tone === "danger"
                   ? "border-danger/25 bg-danger/5 text-danger"
                   : "border-warn/25 bg-warn/5 text-warn"
@@ -552,7 +571,7 @@ export function SettingsPage() {
               {section.note.text}
             </p>
           )}
-          <div className="divide-y divide-line">
+          <div className="divide-y divide-line/60">
             {section.fields.map((field) => (
               <Field key={field.key} field={field} value={values[field.key]} onChange={(v) => setField(field.key, v)} />
             ))}

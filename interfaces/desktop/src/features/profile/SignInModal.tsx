@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import {
   FiX,
   FiShield,
@@ -34,6 +35,18 @@ export function SignInModal() {
   const [passkeyInput, setPasskeyInput] = useState("");
 
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isSignInModalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeSignInModal();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isSignInModalOpen, closeSignInModal]);
 
   if (!isSignInModalOpen) return null;
 
@@ -121,7 +134,7 @@ export function SignInModal() {
     closeSignInModal();
   };
 
-  return (
+  const modal = (
     <div
       role="dialog"
       aria-modal="true"
@@ -136,23 +149,23 @@ export function SignInModal() {
       />
 
       {/* Surface */}
-      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-line/70 bg-surface/95 p-6 shadow-2xl backdrop-blur-2xl ring-1 ring-white/5 animate-sam-scale-in">
-        <div className="flex items-start justify-between border-b border-line/40 pb-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-void border border-ember/30 text-ink">
+      <div className="relative w-full max-w-md max-h-[88vh] flex flex-col overflow-hidden rounded-2xl border border-line/70 bg-surface/95 p-4 sm:p-6 shadow-2xl backdrop-blur-2xl ring-1 ring-white/5 animate-sam-scale-in">
+        <div className="shrink-0 flex items-start justify-between gap-3 border-b border-line/40 pb-4">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-void border border-ember/30 text-ink">
               <FiShield size={18} className="text-ember" />
             </div>
-            <div>
+            <div className="min-w-0 flex-1">
               <h2 id="signin-modal-title" className="text-sm font-semibold text-ink">
                 Sign In to SAM
               </h2>
-              <p className="text-xs text-mute">Verified sovereign authentication & ecosystem context</p>
+              <p className="text-xs text-mute truncate">Verified sovereign authentication & ecosystem context</p>
             </div>
           </div>
           <button
             type="button"
             onClick={closeSignInModal}
-            className="rounded-lg p-1 text-mute hover:bg-void hover:text-ink transition-colors"
+            className="shrink-0 rounded-lg p-1 text-mute hover:bg-void hover:text-ink transition-colors"
             aria-label="Close sign in dialog"
           >
             <FiX size={16} />
@@ -160,14 +173,14 @@ export function SignInModal() {
         </div>
 
         {/* Tab switchers */}
-        <div className="flex border-b border-line/40 pt-3 text-xs">
+        <div className="shrink-0 flex border-b border-line/40 pt-3 text-xs overflow-x-auto no-scrollbar">
           <button
             type="button"
             onClick={() => {
               setMode("email");
               setErrorMsg(null);
             }}
-            className={`flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors ${
+            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors ${
               mode === "email" ? "border-ember text-ink" : "border-transparent text-mute hover:text-ink"
             }`}
           >
@@ -180,7 +193,7 @@ export function SignInModal() {
               setMode("phone");
               setErrorMsg(null);
             }}
-            className={`flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors ${
+            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors ${
               mode === "phone" ? "border-ember text-ink" : "border-transparent text-mute hover:text-ink"
             }`}
           >
@@ -193,7 +206,7 @@ export function SignInModal() {
               setMode("founder");
               setErrorMsg(null);
             }}
-            className={`flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors ${
+            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors ${
               mode === "founder" ? "border-ember text-ink" : "border-transparent text-mute hover:text-ink"
             }`}
           >
@@ -206,7 +219,7 @@ export function SignInModal() {
               setMode("passkey");
               setErrorMsg(null);
             }}
-            className={`flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors ${
+            className={`shrink-0 whitespace-nowrap flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors ${
               mode === "passkey" ? "border-ember text-ink" : "border-transparent text-mute hover:text-ink"
             }`}
           >
@@ -215,7 +228,7 @@ export function SignInModal() {
           </button>
         </div>
 
-        <div className="py-4 space-y-3.5">
+        <div className="flex-1 min-h-0 overflow-y-auto pt-4 pb-1 space-y-3.5">
           {errorMsg && (
             <p className="rounded-lg bg-danger/10 border border-danger/30 px-3 py-1.5 text-xs text-danger">
               {errorMsg}
@@ -409,4 +422,6 @@ export function SignInModal() {
       </div>
     </div>
   );
+
+  return typeof document !== "undefined" ? createPortal(modal, document.body) : modal;
 }

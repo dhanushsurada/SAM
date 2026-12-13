@@ -73,8 +73,8 @@ export function CommandCenterPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-5 pb-12">
       {/* 1. Compact Header + Inline Status Pills */}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0 flex-1">
           <h1 className="text-lg font-semibold tracking-tight text-ink">
             What can SAM help you with, {firstName}?
           </h1>
@@ -86,18 +86,18 @@ export function CommandCenterPage() {
         <div className="flex flex-wrap items-center gap-2 shrink-0 text-xs">
           <Link
             to="/brain"
-            className="flex items-center gap-1.5 rounded-full border border-line/70 bg-surface px-2.5 py-1 text-[11px] text-ink hover:border-ember/40 transition-colors"
+            className="flex items-center gap-1.5 h-7 rounded-full border border-line/70 bg-surface px-2.5 text-[11px] text-ink hover:border-ember/40 transition-colors"
             title="Switch active AI model"
           >
-            <FiCpu size={12} className="text-ember" />
-            <span className="font-mono max-w-[140px] truncate">{activeModel}</span>
+            <FiCpu size={12} className="text-ember shrink-0" />
+            <span className="font-mono max-w-[160px] truncate">{activeModel}</span>
           </Link>
           <Link
             to="/connect"
-            className="flex items-center gap-1.5 rounded-full border border-line/70 bg-surface px-2.5 py-1 text-[11px] text-mute hover:text-ink hover:border-ember/40 transition-colors"
+            className="flex items-center gap-1.5 h-7 rounded-full border border-line/70 bg-surface px-2.5 text-[11px] text-mute hover:text-ink hover:border-ember/40 transition-colors"
             title="Manage phones, WhatsApp, Telegram & Siri"
           >
-            <FiWifi size={12} className={systemOnline ? "text-success" : "text-warn"} />
+            <FiWifi size={12} className={systemOnline ? "text-success shrink-0" : "text-warn shrink-0"} />
             <span>Connect &amp; Bridges</span>
           </Link>
         </div>
@@ -160,12 +160,12 @@ export function CommandCenterPage() {
       )}
 
       {/* 5. Secondary Overview Grid Below */}
-      <div className="grid gap-4 grid-cols-1 md:grid-cols-2">
+      <div className="grid gap-4 grid-cols-1 md:grid-cols-2 md:items-stretch">
         <RecentTasks tasks={sessionTasks} onSelect={selectTask} />
         <ExecutiveBriefingCard onRunTask={(prompt) => setPresetText(prompt)} />
       </div>
 
-      <div className="grid gap-4 grid-cols-1 md:grid-cols-2">
+      <div className="grid gap-4 grid-cols-1 md:grid-cols-2 md:items-stretch">
         <SystemPulse health={health} loading={healthLoading} error={healthError} />
         <BrainCard />
       </div>

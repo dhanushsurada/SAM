@@ -81,10 +81,10 @@ export function VoiceListeningOverlay() {
         )}
 
         {/* Top Header Bar */}
-        <div className="flex items-center justify-between border-b border-line/40 pb-2.5 mb-2.5">
-          <div className="flex items-center gap-2.5">
+        <div className="flex items-center justify-between gap-2 border-b border-line/40 pb-2.5 mb-2.5">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
             {/* Animated Pulsing Soundwave / Mic Badge */}
-            <div className="relative flex h-8 w-8 items-center justify-center rounded-xl bg-ember/15 border border-ember/40 text-ember-text">
+            <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-ember/15 border border-ember/40 text-ember-text">
               <span
                 className={`absolute -inset-1 rounded-xl bg-ember/35 ${
                   wakeWordDetected ? "animate-ping opacity-80" : "animate-ping opacity-45"
@@ -93,18 +93,20 @@ export function VoiceListeningOverlay() {
               <FiMic size={15} className="relative z-10 animate-pulse" />
             </div>
 
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-ink flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-ember animate-pulse shadow-[0_0_8px_rgb(var(--sam-ember)/0.8)]" />
-                  {wakeWordDetected ? "Hey SAM Activated · Listening" : "SAM is Listening..."}
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold text-ink flex items-center gap-1.5 truncate">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-ember animate-pulse shadow-[0_0_8px_rgb(var(--sam-ember)/0.8)]" />
+                  <span className="truncate">
+                    {wakeWordDetected ? "Hey SAM Activated · Listening" : "SAM is Listening..."}
+                  </span>
                 </span>
-                <span className="rounded bg-ember/10 border border-ember/20 px-1.5 py-0.5 text-[9px] font-mono text-ember-text uppercase tracking-wider flex items-center gap-1">
+                <span className="shrink-0 rounded bg-ember/10 border border-ember/20 px-1.5 py-0.5 text-[9px] font-mono text-ember-text uppercase tracking-wider flex items-center gap-1">
                   {transcribingLive && <span className="h-1.5 w-1.5 rounded-full bg-ember animate-ping" />}
                   Live STT
                 </span>
               </div>
-              <p className="text-[11px] text-mute">
+              <p className="text-[11px] text-mute truncate">
                 {countdownSec
                   ? `Auto-sending in ${countdownSec}s — click below to edit or pause`
                   : "Transcribing simultaneously. Click below anytime to rectify."}
@@ -113,7 +115,7 @@ export function VoiceListeningOverlay() {
           </div>
 
           {/* Reactive Soundwave Bars Visualizer */}
-          <div className="flex items-center gap-1 px-2 h-6" aria-hidden="true">
+          <div className="hidden sm:flex shrink-0 items-center gap-1 px-2 h-6" aria-hidden="true">
             {WAVE_WEIGHTS.map((weight, idx) => {
               const level = Math.max(0.18, Math.min(1, micLevel * weight + (state.kind === "listening" ? 0.14 : 0.08)));
               const heightPx = Math.round(6 + level * 18);
@@ -130,7 +132,7 @@ export function VoiceListeningOverlay() {
           <button
             type="button"
             onClick={stop}
-            className="rounded-lg p-1 text-mute hover:bg-void hover:text-ink transition-colors ml-2"
+            className="shrink-0 rounded-lg p-1 text-mute hover:bg-void hover:text-ink transition-colors"
             aria-label="Cancel listening"
             title="Cancel (Esc)"
           >
@@ -142,7 +144,7 @@ export function VoiceListeningOverlay() {
         <div className="relative rounded-xl border border-line/60 bg-void/70 p-2.5 transition-all focus-within:border-ember focus-within:ring-1 focus-within:ring-ember/30">
           <textarea
             ref={inputRef}
-            rows={2}
+            rows={3}
             value={liveTranscript}
             onChange={(e) => {
               setIsEditing(true);
@@ -158,7 +160,7 @@ export function VoiceListeningOverlay() {
             }}
             onKeyDown={handleKeyDown}
             placeholder="Listening... speak now. Words will appear live here..."
-            className="w-full resize-none bg-transparent text-xs text-ink placeholder:text-mute/60 focus:outline-none leading-relaxed"
+            className="w-full min-h-[60px] max-h-36 overflow-y-auto resize-none bg-transparent text-sm text-ink placeholder:text-mute/60 focus:outline-none leading-relaxed"
           />
 
           {isEditing && (
@@ -169,7 +171,7 @@ export function VoiceListeningOverlay() {
         </div>
 
         {/* Bottom Actions & Shortcuts */}
-        <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-line/30">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 mt-2 border-t border-line/30">
           <div className="flex items-center gap-2 text-[10px] text-mute font-mono">
             <span>↵ Enter to send</span>
             <span>·</span>

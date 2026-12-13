@@ -1,4 +1,5 @@
 import { useState, useEffect, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import {
   FiX,
   FiUser,
@@ -104,7 +105,7 @@ export function ProfileModal() {
 
   const connectedCount = profile.connectedPlatforms?.filter((p) => p.connected).length || 0;
 
-  return (
+  const modal = (
     <div
       role="dialog"
       aria-modal="true"
@@ -119,11 +120,11 @@ export function ProfileModal() {
       />
 
       {/* Modal Surface */}
-      <div className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-line/70 bg-surface/95 p-6 shadow-2xl backdrop-blur-2xl ring-1 ring-white/5 animate-sam-scale-in">
+      <div className="relative w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden rounded-2xl border border-line/70 bg-surface/95 p-4 sm:p-6 shadow-2xl backdrop-blur-2xl ring-1 ring-white/5 animate-sam-scale-in">
         {/* Top Header */}
-        <div className="flex items-start justify-between border-b border-line/50 pb-4">
-          <div className="flex items-center gap-3.5">
-            <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-void border border-ember/30 text-ink text-base font-bold shadow-md">
+        <div className="shrink-0 flex items-start justify-between gap-3 border-b border-line/50 pb-4">
+          <div className="flex items-center gap-3.5 min-w-0 flex-1">
+            <div className="relative flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl bg-void border border-ember/30 text-ink text-base font-bold shadow-md">
               <span>{profile.avatar}</span>
               <span
                 className={`absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-surface ${
@@ -131,16 +132,16 @@ export function ProfileModal() {
                 }`}
               />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 id="profile-modal-title" className="text-base font-semibold text-ink">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 id="profile-modal-title" className="text-base font-semibold text-ink truncate">
                   {profile.name}
                 </h2>
-                <span className="rounded-md border border-line/60 bg-void/80 px-2 py-0.5 font-mono text-[10px] text-mute">
+                <span className="shrink-0 rounded-md border border-line/60 bg-void/80 px-2 py-0.5 font-mono text-[10px] text-mute">
                   {profile.role}
                 </span>
               </div>
-              <p className="text-xs text-mute mt-0.5">
+              <p className="text-xs text-mute mt-0.5 truncate">
                 {profile.handle} · {profile.email} · {isSignedIn ? "Sovereign Session" : "Guest Mode"}
               </p>
             </div>
@@ -148,7 +149,7 @@ export function ProfileModal() {
           <button
             type="button"
             onClick={closeProfileModal}
-            className="rounded-lg p-1 text-mute hover:bg-void hover:text-ink transition-colors"
+            className="shrink-0 rounded-lg p-1 text-mute hover:bg-void hover:text-ink transition-colors"
             aria-label="Close profile modal"
           >
             <FiX size={18} />
@@ -156,11 +157,11 @@ export function ProfileModal() {
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex border-b border-line/40 pt-3 text-xs overflow-x-auto">
+        <div className="shrink-0 flex border-b border-line/40 pt-3 text-xs overflow-x-auto no-scrollbar">
           <button
             type="button"
             onClick={() => setActiveTab("overview")}
-            className={`flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors shrink-0 ${
+            className={`flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors shrink-0 whitespace-nowrap ${
               activeTab === "overview"
                 ? "border-ember text-ink"
                 : "border-transparent text-mute hover:text-ink"
@@ -172,7 +173,7 @@ export function ProfileModal() {
           <button
             type="button"
             onClick={() => setActiveTab("ecosystem")}
-            className={`flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors shrink-0 ${
+            className={`flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors shrink-0 whitespace-nowrap ${
               activeTab === "ecosystem"
                 ? "border-ember text-ink"
                 : "border-transparent text-mute hover:text-ink"
@@ -184,7 +185,7 @@ export function ProfileModal() {
           <button
             type="button"
             onClick={() => setActiveTab("edit")}
-            className={`flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors shrink-0 ${
+            className={`flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors shrink-0 whitespace-nowrap ${
               activeTab === "edit"
                 ? "border-ember text-ink"
                 : "border-transparent text-mute hover:text-ink"
@@ -196,7 +197,7 @@ export function ProfileModal() {
           <button
             type="button"
             onClick={() => setActiveTab("appearance")}
-            className={`flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors shrink-0 ${
+            className={`flex items-center gap-1.5 px-3 py-2 font-medium border-b-2 transition-colors shrink-0 whitespace-nowrap ${
               activeTab === "appearance"
                 ? "border-ember text-ink"
                 : "border-transparent text-mute hover:text-ink"
@@ -208,16 +209,16 @@ export function ProfileModal() {
         </div>
 
         {/* Tab Body */}
-        <div className="py-4 max-h-[62vh] overflow-y-auto space-y-4 pr-1">
+        <div className="flex-1 min-h-0 overflow-y-auto pt-4 pb-1 space-y-4 pr-1">
           {activeTab === "overview" && (
             <div className="space-y-4">
               {/* Account & Verification Badges */}
               <div className="rounded-xl border border-line/60 bg-void/60 p-3.5 space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-semibold uppercase tracking-wider text-mute">
                     Verified Sovereign Credentials
                   </span>
-                  <span className="flex items-center gap-1 text-[11px] font-mono text-success">
+                  <span className="flex items-center gap-1 text-[11px] font-mono text-success shrink-0">
                     <FiShield size={12} />
                     Cryptographically Anchored
                   </span>
@@ -225,18 +226,18 @@ export function ProfileModal() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   {/* Email Verification Card */}
-                  <div className="rounded-lg border border-line/50 bg-surface/50 p-2.5 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <FiMail size={14} className="text-mute" />
-                      <div>
-                        <p className="font-mono text-ink text-[11px] truncate max-w-[140px]">
+                  <div className="rounded-lg border border-line/50 bg-surface/50 p-2.5 flex items-center justify-between gap-2.5">
+                    <div className="flex items-center gap-2 min-w-0 flex-1">
+                      <FiMail size={14} className="text-mute shrink-0" />
+                      <div className="min-w-0 flex-1">
+                        <p className="font-mono text-ink text-[11px] truncate">
                           {profile.email}
                         </p>
                         <span className="text-[10px] text-mute block">Email Verification</span>
                       </div>
                     </div>
                     {profile.isEmailVerified ? (
-                      <span className="flex items-center gap-1 text-[11px] font-medium text-success bg-success/10 px-2 py-0.5 rounded-md">
+                      <span className="shrink-0 whitespace-nowrap flex items-center gap-1 text-[11px] font-medium text-success bg-success/10 px-2 py-0.5 rounded-md">
                         <FiCheckCircle size={11} /> Verified
                       </span>
                     ) : (
@@ -244,7 +245,7 @@ export function ProfileModal() {
                         size="sm"
                         variant="ghost"
                         onClick={() => setVerifyingEmail(true)}
-                        className="text-[11px] text-ember-text border border-ember/30"
+                        className="shrink-0 whitespace-nowrap text-[11px] text-ember-text border border-ember/30"
                       >
                         Verify Now
                       </Button>
@@ -252,18 +253,18 @@ export function ProfileModal() {
                   </div>
 
                   {/* Phone Verification Card */}
-                  <div className="rounded-lg border border-line/50 bg-surface/50 p-2.5 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <FiPhone size={14} className="text-mute" />
-                      <div>
-                        <p className="font-mono text-ink text-[11px] truncate max-w-[140px]">
+                  <div className="rounded-lg border border-line/50 bg-surface/50 p-2.5 flex items-center justify-between gap-2.5">
+                    <div className="flex items-center gap-2 min-w-0 flex-1">
+                      <FiPhone size={14} className="text-mute shrink-0" />
+                      <div className="min-w-0 flex-1">
+                        <p className="font-mono text-ink text-[11px] truncate">
                           {profile.phone || "Not linked"}
                         </p>
                         <span className="text-[10px] text-mute block">Mobile SMS Verification</span>
                       </div>
                     </div>
                     {profile.isPhoneVerified ? (
-                      <span className="flex items-center gap-1 text-[11px] font-medium text-success bg-success/10 px-2 py-0.5 rounded-md">
+                      <span className="shrink-0 whitespace-nowrap flex items-center gap-1 text-[11px] font-medium text-success bg-success/10 px-2 py-0.5 rounded-md">
                         <FiCheckCircle size={11} /> Verified
                       </span>
                     ) : (
@@ -271,7 +272,7 @@ export function ProfileModal() {
                         size="sm"
                         variant="ghost"
                         onClick={() => setVerifyingPhone(true)}
-                        className="text-[11px] text-ember-text border border-ember/30"
+                        className="shrink-0 whitespace-nowrap text-[11px] text-ember-text border border-ember/30"
                       >
                         {profile.phone ? "Verify" : "Link Mobile"}
                       </Button>
@@ -286,7 +287,7 @@ export function ProfileModal() {
                     <p className="text-[11px] text-mute">
                       Enter the 6-digit verification code sent to your email.
                     </p>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <input
                         type="text"
                         value={emailOtp}
@@ -312,7 +313,7 @@ export function ProfileModal() {
                     <p className="text-[11px] text-mute">
                       Enter the SMS OTP verification code.
                     </p>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <input
                         type="text"
                         value={phoneOtp}
@@ -336,7 +337,7 @@ export function ProfileModal() {
                 <span className="text-xs font-semibold uppercase tracking-wider text-mute block">
                   Node & Cryptographic Fingerprint
                 </span>
-                <div className="grid grid-cols-2 gap-2 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div>
                     <span className="text-mute block text-[10px] uppercase">Node Identifier</span>
                     <span className="font-mono text-ink text-[11px]">{profile.nodeId}</span>
@@ -387,7 +388,7 @@ export function ProfileModal() {
               </div>
 
               {/* Sign In / Sign Out Actions */}
-              <div className="border-t border-line/50 pt-3 flex items-center justify-between">
+              <div className="border-t border-line/50 pt-3 flex flex-wrap items-center justify-between gap-2">
                 {isSignedIn ? (
                   <>
                     <p className="text-xs text-mute">
@@ -441,7 +442,7 @@ export function ProfileModal() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-ink mb-1">Handle</label>
                   <input
@@ -464,7 +465,7 @@ export function ProfileModal() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-medium text-ink mb-1">Email Address</label>
                   <input
@@ -518,7 +519,7 @@ export function ProfileModal() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-line/50 pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/50 pt-3">
                 {savedNotice ? (
                   <span className="flex items-center gap-1 text-xs text-success font-medium">
                     <FiCheck size={13} />
@@ -543,4 +544,6 @@ export function ProfileModal() {
       </div>
     </div>
   );
+
+  return typeof document !== "undefined" ? createPortal(modal, document.body) : modal;
 }

@@ -166,7 +166,7 @@ export function TaskComposer({ onSubmit, submitting, presetText, onClearPreset }
           <VoiceSpeakToggle />
           <VoiceAudioPriorityControl />
           {projects.length > 0 && (
-            <label className="ml-1 inline-flex items-center gap-1.5 rounded-lg border border-line/60 bg-void/60 px-2 py-1 text-[11px] text-mute hover:border-ember/40">
+            <label className="ml-1 inline-flex h-8 items-center gap-1.5 rounded-lg border border-line/60 bg-void/60 px-2.5 text-xs text-mute hover:border-ember/40 transition-colors">
               <FiFolder size={12} className="text-ember shrink-0" />
               <select
                 aria-label="Scope task to project"
@@ -181,7 +181,7 @@ export function TaskComposer({ onSubmit, submitting, presetText, onClearPreset }
                     window.localStorage.removeItem("sam.desktop.active_project");
                   }
                 }}
-                className="bg-transparent text-xs text-ink focus:outline-none max-w-[140px]"
+                className="bg-transparent text-xs text-ink focus:outline-none max-w-[140px] truncate cursor-pointer"
               >
                 <option value="">All workspaces</option>
                 {projects.map((p) => (

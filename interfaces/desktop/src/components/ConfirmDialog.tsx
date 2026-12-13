@@ -82,16 +82,19 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
         aria-describedby="confirm-dialog-description"
-        className="animate-sam-scale-in w-full max-w-sm"
+        className="animate-sam-scale-in w-full max-w-md"
       >
-        <Card padding="md" className="w-full outline-none shadow-2xl">
-          <h2 id="confirm-dialog-title" className="text-sm font-semibold text-ink">
+        <Card padding="md" className="w-full max-h-[85vh] flex flex-col overflow-hidden outline-none shadow-2xl">
+          <h2 id="confirm-dialog-title" className="shrink-0 text-sm font-semibold text-ink">
             {title}
           </h2>
-          <p id="confirm-dialog-description" className="mt-2 text-sm text-mute">
+          <p
+            id="confirm-dialog-description"
+            className="mt-2 flex-1 min-h-0 overflow-y-auto text-sm leading-relaxed text-mute pr-1"
+          >
             {description}
           </p>
-          <div className="mt-5 flex justify-end gap-2">
+          <div className="mt-5 shrink-0 flex justify-end gap-2">
             <Button variant="secondary" size="sm" onClick={onCancel} disabled={confirming}>
               {cancelLabel}
             </Button>

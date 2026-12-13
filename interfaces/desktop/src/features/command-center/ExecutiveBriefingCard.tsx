@@ -44,22 +44,22 @@ export function ExecutiveBriefingCard({ onRunTask }: { onRunTask?: (prompt: stri
   }, []);
 
   return (
-    <Card className="space-y-3 border-line/80 bg-surface/90">
+    <Card className="h-full flex flex-col space-y-3 border-line/80 bg-surface/90">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-line/40 pb-2.5">
-        <div className="flex items-center gap-2">
-          <div className="flex h-6 w-6 items-center justify-center rounded-md bg-amber-500/10 text-amber-500">
+      <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-line/40 pb-2.5">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-amber-500/10 text-amber-500">
             <FiSun size={13} />
           </div>
-          <div>
-            <h2 className="text-xs font-semibold text-ink">Daily Briefing</h2>
-            <span className="text-[11px] text-mute">
+          <div className="min-w-0">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-mute">Daily Briefing</h2>
+            <span className="text-[11px] text-ink/80 block truncate">
               {briefing?.date || new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" })}
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-1 rounded-lg bg-void/60 p-0.5 border border-line/50 text-xs">
+        <div className="shrink-0 flex items-center gap-1 rounded-lg bg-void/60 p-0.5 border border-line/50 text-xs">
           <button
             type="button"
             onClick={() => setActiveTab("briefing")}
@@ -110,12 +110,12 @@ export function ExecutiveBriefingCard({ onRunTask }: { onRunTask?: (prompt: stri
               {briefing.events.map((ev, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between rounded-lg border border-line/40 bg-void/40 px-2.5 py-1.5 text-xs"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-line/40 bg-void/40 px-2.5 py-1.5 text-xs"
                 >
-                  <div className="flex items-center gap-2 truncate">
+                  <div className="flex items-center gap-2 min-w-0 flex-1">
                     <FiClock size={11} className="text-mute shrink-0" />
-                    <span className="font-mono text-[11px] text-ink font-medium">{ev.start}</span>
-                    <span className="truncate text-ink">{ev.title}</span>
+                    <span className="shrink-0 font-mono text-[11px] text-ink font-medium">{ev.start}</span>
+                    <span className="min-w-0 flex-1 truncate text-ink">{ev.title}</span>
                   </div>
                   {ev.is_virtual && (
                     <span className="rounded bg-sky-500/10 px-1.5 py-0.5 text-[10px] text-sky-400 shrink-0">
@@ -133,12 +133,12 @@ export function ExecutiveBriefingCard({ onRunTask }: { onRunTask?: (prompt: stri
               {briefing.urgent_emails.map((m, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between rounded-lg border border-line/40 bg-void/40 px-2.5 py-1.5 text-xs"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-line/40 bg-void/40 px-2.5 py-1.5 text-xs"
                 >
-                  <div className="flex items-center gap-2 truncate">
+                  <div className="flex items-center gap-2 min-w-0 flex-1">
                     <FiMail size={11} className="text-amber-500 shrink-0" />
-                    <span className="font-medium text-ink truncate">{m.sender}</span>
-                    <span className="text-mute truncate">{m.subject}</span>
+                    <span className="shrink-0 max-w-[110px] font-medium text-ink truncate">{m.sender}</span>
+                    <span className="min-w-0 flex-1 text-mute truncate">{m.subject}</span>
                   </div>
                   {m.is_urgent && (
                     <span className="rounded bg-rose-500/10 px-1.5 py-0.5 text-[10px] text-rose-400 shrink-0">
