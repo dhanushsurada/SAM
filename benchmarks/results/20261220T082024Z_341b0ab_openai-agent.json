@@ -1,0 +1,3797 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-20T08:20:24.424802+00:00",
+    "git_commit": "341b0ab",
+    "git_branch": "main",
+    "git_dirty": true,
+    "adapter": "OpenAI-Agent",
+    "execution_mode": "local-stack",
+    "model": "gpt-4o-mini",
+    "model_version": "gpt-4o-mini",
+    "os": "Darwin",
+    "os_version": "27.3",
+    "architecture": "arm64",
+    "python_version": "3.11.18",
+    "hardware": {
+      "cpu": "Apple M5",
+      "logical_cores": 10,
+      "ram_gb": 16.0
+    },
+    "dataset_version": "1.0.0",
+    "dataset_sha256_prefix": "668c4f1c0dda62fa",
+    "repetitions": 1,
+    "healthcheck": {
+      "available": false,
+      "status": "not_configured",
+      "model": "gpt-4o-mini",
+      "detail": "OPENAI_API_KEY is not configured."
+    }
+  },
+  "reliability": {
+    "total_tasks": 0,
+    "passed_tasks": 0,
+    "failed_tasks": 0,
+    "success_rate": 0.0,
+    "by_category": {},
+    "failure_taxonomy": {},
+    "missing_required_categories": [
+      "reasoning",
+      "coding",
+      "desktop_automation",
+      "browser_automation",
+      "system_operations",
+      "memory",
+      "cross_device",
+      "recovery"
+    ],
+    "skipped_tasks": 0,
+    "unexecuted_tasks": 105,
+    "unexecuted_breakdown": {
+      "not_configured": 105
+    },
+    "scheduled_total_tasks": 105
+  },
+  "latency": {
+    "ttft_ms": {
+      "count": 0,
+      "min_ms": null,
+      "median_ms": null,
+      "mean_ms": null,
+      "p95_ms": null,
+      "max_ms": null
+    },
+    "model_inference_ms": {
+      "count": 0,
+      "min_ms": null,
+      "median_ms": null,
+      "mean_ms": null,
+      "p95_ms": null,
+      "max_ms": null
+    },
+    "routing_ms": {
+      "count": 0,
+      "min_ms": null,
+      "median_ms": null,
+      "mean_ms": null,
+      "p95_ms": null,
+      "max_ms": null
+    },
+    "tool_execution_ms": {
+      "count": 0,
+      "min_ms": null,
+      "median_ms": null,
+      "mean_ms": null,
+      "p95_ms": null,
+      "max_ms": null
+    },
+    "cross_device_comm_ms": {
+      "count": 0,
+      "min_ms": null,
+      "median_ms": null,
+      "mean_ms": null,
+      "p95_ms": null,
+      "max_ms": null
+    },
+    "total_ms": {
+      "count": 0,
+      "min_ms": null,
+      "median_ms": null,
+      "mean_ms": null,
+      "p95_ms": null,
+      "max_ms": null
+    },
+    "integrity_warnings": []
+  },
+  "cost": {
+    "total_tasks": 0,
+    "successful_tasks": 0,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "avg_input_tokens": 0.0,
+    "avg_output_tokens": 0.0,
+    "total_api_cost_usd": 0.0,
+    "total_local_energy_cost_usd": 0.0,
+    "total_local_hardware_cost_usd": 0.0,
+    "total_cost_usd": 0.0,
+    "cost_per_task_usd": 0.0,
+    "cost_per_successful_task_usd": null
+  },
+  "compatibility": null,
+  "raw_results": [
+    {
+      "task_id": "reason_001",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_002",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_003",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_004",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_005",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_006",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_007",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_008",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_009",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_010",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_011",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_012",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_013",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_014",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_015",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_016",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_017",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_018",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_019",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "reason_020",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_001",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_002",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_003",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_004",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_005",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_006",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_007",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_008",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_009",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_010",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_011",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_012",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_013",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_014",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_015",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_016",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_017",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_018",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_019",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "code_020",
+      "category": "coding",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_desk_001",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_desk_002",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_desk_003",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_desk_004",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_desk_005",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_desk_006",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_desk_007",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_desk_008",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_desk_009",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_desk_010",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_web_001",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_web_002",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_web_003",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_web_004",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_web_005",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_web_006",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_web_007",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_web_008",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_web_009",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_web_010",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_sys_001",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_sys_002",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_sys_003",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_sys_004",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_sys_005",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_sys_006",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_sys_007",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_sys_008",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_sys_009",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "auto_sys_010",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "mem_001",
+      "category": "memory",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "mem_002",
+      "category": "memory",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "mem_003",
+      "category": "memory",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "mem_004",
+      "category": "memory",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "mem_005",
+      "category": "memory",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "mem_006",
+      "category": "memory",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "mem_007",
+      "category": "memory",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "mem_008",
+      "category": "memory",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "mem_009",
+      "category": "memory",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "mem_010",
+      "category": "memory",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "mem_011",
+      "category": "memory",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "mem_012",
+      "category": "memory",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "mem_013",
+      "category": "memory",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "mem_014",
+      "category": "memory",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "mem_015",
+      "category": "memory",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "xdev_001",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "xdev_002",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "xdev_003",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "xdev_004",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "xdev_005",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "xdev_006",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "xdev_007",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "xdev_008",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "xdev_009",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "xdev_010",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "xdev_011",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "xdev_012",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "rec_001",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "rec_002",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "rec_003",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "rec_004",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "rec_005",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "rec_006",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "rec_007",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    },
+    {
+      "task_id": "rec_008",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "not_configured",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.0,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.0
+      },
+      "cost": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "OPENAI_API_KEY is not set; skipped live OpenAI comparison.",
+        "failure_type": "not_configured",
+        "details": null
+      },
+      "error": "OPENAI_API_KEY is not set; skipped live OpenAI comparison."
+    }
+  ]
+}

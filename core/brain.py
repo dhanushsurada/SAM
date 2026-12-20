@@ -239,6 +239,7 @@ class Brain:
 
                 full_content = []
                 full_thinking = []
+                last_usage = {}
                 for line in response.iter_lines():
                     if line:
                         chunk = json.loads(line.decode("utf-8"))
@@ -250,9 +251,20 @@ class Brain:
                         think_chunk = msg.get("thinking", "")
                         if think_chunk:
                             full_thinking.append(think_chunk)
+                        if chunk.get("done"):
+                            for k in (
+                                "prompt_eval_count",
+                                "eval_count",
+                                "total_duration",
+                                "load_duration",
+                                "prompt_eval_duration",
+                                "eval_duration",
+                            ):
+                                if k in chunk:
+                                    last_usage[k] = chunk[k]
                 content = "".join(full_content)
                 thinking = "".join(full_thinking)
-                raw = {"message": {"content": content, "thinking": thinking}}
+                raw = {"message": {"content": content, "thinking": thinking}, **last_usage}
                 if not content.strip():
                     content = extract_ollama_message_text(raw, "")
             else:

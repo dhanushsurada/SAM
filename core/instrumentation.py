@@ -40,7 +40,12 @@ class TurnMetrics:
     device_comm_ms: float = 0.0
     total_latency_ms: float = 0.0
     
-    # Execution counts
+    # Execution & cost telemetry
+    provider: str = "ollama"
+    model: str = ""
+    input_tokens: int = 0
+    output_tokens: int = 0
+    estimated_cost_usd: float = 0.0
     model_call_count: int = 0
     tool_call_count: int = 0
     retry_count: int = 0
@@ -85,23 +90,39 @@ class PerformanceProfiler:
             return {"total_tasks": 0}
         total = len(self._history)
         successful = sum(1 for m in self._history if m.success)
-        avg_total_ms = sum(m.total_latency_ms for m in self._history) / total
+        totals = sorted(m.total_latency_ms for m in self._history)
+        avg_total_ms = sum(totals) / total
         avg_ttft_ms = sum(m.time_to_first_token_ms for m in self._history) / total
         avg_llm_ms = sum(m.model_inference_ms for m in self._history) / total
         total_retries = sum(m.retry_count for m in self._history)
-        
+        total_input_tokens = sum(m.input_tokens for m in self._history)
+        total_output_tokens = sum(m.output_tokens for m in self._history)
+        total_cost_usd = sum(m.estimated_cost_usd for m in self._history)
+        p50_ms = totals[len(totals) // 2]
+        p95_idx = min(len(totals) - 1, max(0, int((len(totals) * 0.95) - 1e-9)))
+        p95_ms = totals[p95_idx]
+
         tier_counts = {}
         for m in self._history:
             tier_counts[m.tier] = tier_counts.get(m.tier, 0) + 1
 
         return {
             "total_tasks": total,
+            "successful_tasks": successful,
             "success_rate": successful / total,
             "avg_total_latency_ms": round(avg_total_ms, 2),
+            "p50_total_latency_ms": round(p50_ms, 2),
+            "p95_total_latency_ms": round(p95_ms, 2),
             "avg_time_to_first_token_ms": round(avg_ttft_ms, 2),
             "avg_model_inference_ms": round(avg_llm_ms, 2),
+            "total_input_tokens": total_input_tokens,
+            "total_output_tokens": total_output_tokens,
+            "total_cost_usd": round(total_cost_usd, 6),
+            "cost_per_successful_task_usd": (
+                round(total_cost_usd / successful, 6) if successful > 0 else None
+            ),
             "total_retries": total_retries,
-            "tier_distribution": tier_counts
+            "tier_distribution": tier_counts,
         }
 
 
@@ -135,6 +156,22 @@ class TurnContext:
     def record_model_inference(self, elapsed_ms: float):
         self.metrics.model_inference_ms += elapsed_ms
         self.metrics.model_call_count += 1
+
+    def record_usage(
+        self,
+        input_tokens: int = 0,
+        output_tokens: int = 0,
+        estimated_cost_usd: float = 0.0,
+        provider: Optional[str] = None,
+        model: Optional[str] = None,
+    ):
+        self.metrics.input_tokens += max(0, int(input_tokens))
+        self.metrics.output_tokens += max(0, int(output_tokens))
+        self.metrics.estimated_cost_usd += max(0.0, float(estimated_cost_usd))
+        if provider:
+            self.metrics.provider = provider
+        if model:
+            self.metrics.model = model
 
     def record_tool_call(self, action: str, elapsed_ms: float, success: bool, retry: bool = False):
         self.metrics.tool_execution_ms += elapsed_ms

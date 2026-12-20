@@ -1,0 +1,226 @@
+{
+  "dataset_version": "1.0.0",
+  "suite": "automation",
+  "tasks": [
+    {
+      "id": "auto_desk_001",
+      "category": "desktop_automation",
+      "requires_llm": false,
+      "prompt": "open Chrome",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "control", "target_device": "desktop", "payload_subset": {"type": "open_app", "app": "Google Chrome"}}
+    },
+    {
+      "id": "auto_desk_002",
+      "category": "desktop_automation",
+      "requires_llm": false,
+      "prompt": "launch VS Code",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "control", "target_device": "desktop", "payload_subset": {"type": "open_app", "app": "Visual Studio Code"}}
+    },
+    {
+      "id": "auto_desk_003",
+      "category": "desktop_automation",
+      "requires_llm": false,
+      "prompt": "close Safari",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "control", "target_device": "desktop", "payload_subset": {"type": "close_app", "app": "Safari"}}
+    },
+    {
+      "id": "auto_desk_004",
+      "category": "desktop_automation",
+      "requires_llm": false,
+      "prompt": "take a screenshot and save to desktop",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "control", "target_device": "desktop", "payload_subset": {"type": "screenshot", "destination": "desktop"}}
+    },
+    {
+      "id": "auto_desk_005",
+      "category": "desktop_automation",
+      "requires_llm": false,
+      "prompt": "capture screenshot",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "control", "target_device": "desktop", "payload_subset": {"type": "screenshot"}}
+    },
+    {
+      "id": "auto_desk_006",
+      "category": "desktop_automation",
+      "requires_llm": false,
+      "prompt": "open Terminal",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "control", "target_device": "desktop", "payload_subset": {"type": "open_app", "app": "Terminal"}}
+    },
+    {
+      "id": "auto_desk_007",
+      "category": "desktop_automation",
+      "requires_llm": false,
+      "prompt": "open Finder",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "control", "target_device": "desktop", "payload_subset": {"type": "open_app", "app": "Finder"}}
+    },
+    {
+      "id": "auto_desk_008",
+      "category": "desktop_automation",
+      "requires_llm": false,
+      "prompt": "quit Spotify",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "control", "target_device": "desktop", "payload_subset": {"type": "close_app", "app": "Spotify"}}
+    },
+    {
+      "id": "auto_desk_009",
+      "category": "desktop_automation",
+      "requires_llm": false,
+      "prompt": "text \"Deployment finished\" to Alice on WhatsApp",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "control", "target_device": "desktop", "payload_subset": {"type": "send_message", "app": "WhatsApp", "recipient": "Alice", "message": "Deployment finished"}}
+    },
+    {
+      "id": "auto_desk_010",
+      "category": "desktop_automation",
+      "requires_llm": false,
+      "prompt": "on my computer: open Notes",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "control", "target_device": "desktop", "payload_subset": {"type": "open_app", "app": "Notes"}}
+    },
+
+    {
+      "id": "auto_web_001",
+      "category": "browser_automation",
+      "requires_llm": false,
+      "prompt": "open https://github.com/dhanushsurada/SAM",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "browser", "target_device": "desktop", "payload_subset": {"url": "https://github.com/dhanushsurada/SAM"}}
+    },
+    {
+      "id": "auto_web_002",
+      "category": "browser_automation",
+      "requires_llm": false,
+      "prompt": "visit docs.python.org",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "browser", "target_device": "desktop", "payload_subset": {"url": "https://docs.python.org"}}
+    },
+    {
+      "id": "auto_web_003",
+      "category": "browser_automation",
+      "requires_llm": false,
+      "prompt": "what tabs are open in Chrome",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "control", "target_device": "desktop", "payload_subset": {"type": "browser_tabs", "app": "Google Chrome"}}
+    },
+    {
+      "id": "auto_web_004",
+      "category": "browser_automation",
+      "requires_llm": false,
+      "prompt": "list open tabs in Safari",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "control", "target_device": "desktop", "payload_subset": {"type": "browser_tabs", "app": "Safari"}}
+    },
+    {
+      "id": "auto_web_005",
+      "category": "browser_automation",
+      "requires_llm": false,
+      "prompt": "show open tabs in Arc",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "control", "target_device": "desktop", "payload_subset": {"type": "browser_tabs", "app": "Arc"}}
+    },
+    {
+      "id": "auto_web_006",
+      "category": "browser_automation",
+      "requires_llm": false,
+      "prompt": "go to example.org/status",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "browser", "target_device": "desktop", "payload_subset": {"url": "https://example.org/status"}}
+    },
+    {
+      "id": "auto_web_007",
+      "category": "browser_automation",
+      "requires_llm": false,
+      "prompt": "browse to https://arxiv.org/list/cs.AI/recent",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "browser", "target_device": "desktop", "payload_subset": {"url": "https://arxiv.org/list/cs.AI/recent"}}
+    },
+    {
+      "id": "auto_web_008",
+      "category": "browser_automation",
+      "requires_llm": false,
+      "prompt": "check tabs in Firefox",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "control", "target_device": "desktop", "payload_subset": {"type": "browser_tabs", "app": "Firefox"}}
+    },
+    {
+      "id": "auto_web_009",
+      "category": "browser_automation",
+      "requires_llm": false,
+      "prompt": "open ollama.com",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "browser", "target_device": "desktop", "payload_subset": {"url": "https://ollama.com"}}
+    },
+    {
+      "id": "auto_web_010",
+      "category": "browser_automation",
+      "requires_llm": false,
+      "prompt": "open browser and then extract pricing table from example.com",
+      "expected": {"type": "route_and_payload", "tier": "tier_3_advanced"}
+    },
+
+    {
+      "id": "auto_sys_001",
+      "category": "system_operations",
+      "requires_llm": false,
+      "prompt": "calculate 125 * 8 + 42",
+      "expected": {"type": "numeric", "value": 1042, "tolerance": 0}
+    },
+    {
+      "id": "auto_sys_002",
+      "category": "system_operations",
+      "requires_llm": false,
+      "prompt": "compute (144 / 12) ** 2",
+      "expected": {"type": "numeric", "value": 144, "tolerance": 0}
+    },
+    {
+      "id": "auto_sys_003",
+      "category": "system_operations",
+      "requires_llm": false,
+      "prompt": "what is 9876 - 4321",
+      "expected": {"type": "numeric", "value": 5555, "tolerance": 0}
+    },
+    {
+      "id": "auto_sys_004",
+      "category": "system_operations",
+      "requires_llm": false,
+      "prompt": "calculate (25 + 15) * (60 / 4)",
+      "expected": {"type": "numeric", "value": 600, "tolerance": 0}
+    },
+    {
+      "id": "auto_sys_005",
+      "category": "system_operations",
+      "requires_llm": false,
+      "prompt": "run system check echo sam_sys_ok",
+      "execute_sandboxed_cmd": true,
+      "sandboxed_cmd": "echo sam_sys_ok",
+      "expected": {"type": "contains_all", "tokens": ["sam_sys_ok"]}
+    },
+    {
+      "id": "auto_sys_006",
+      "category": "system_operations",
+      "requires_llm": false,
+      "prompt": "check python runtime version",
+      "execute_sandboxed_cmd": true,
+      "sandboxed_cmd": "python3 --version",
+      "expected": {"type": "contains_all", "tokens": ["Python 3"]}
+    },
+    {
+      "id": "auto_sys_007",
+      "category": "system_operations",
+      "requires_llm": false,
+      "prompt": "check current kernel platform",
+      "execute_sandboxed_cmd": true,
+      "sandboxed_cmd": "uname -s",
+      "expected": {"type": "contains_all", "tokens": ["a"]}
+    },
+    {
+      "id": "auto_sys_008",
+      "category": "system_operations",
+      "requires_llm": false,
+      "prompt": "verify local environment JSON serialization via python",
+      "execute_sandboxed_cmd": true,
+      "sandboxed_cmd": "python3 -c \"import json; print(json.dumps({'sam_status': 'healthy'}))\"",
+      "expected": {"type": "contains_all", "tokens": ["sam_status", "healthy"]}
+    },
+    {
+      "id": "auto_sys_009",
+      "category": "system_operations",
+      "requires_llm": false,
+      "prompt": "compute 1024 * 1024",
+      "expected": {"type": "numeric", "value": 1048576, "tolerance": 0}
+    },
+    {
+      "id": "auto_sys_010",
+      "category": "system_operations",
+      "requires_llm": false,
+      "prompt": "calculate 3600 / 24",
+      "expected": {"type": "numeric", "value": 150, "tolerance": 0}
+    }
+  ]
+}

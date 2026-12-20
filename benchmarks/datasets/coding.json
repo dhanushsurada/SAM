@@ -1,0 +1,206 @@
+{
+  "dataset_version": "1.0.0",
+  "suite": "coding",
+  "tasks": [
+    {
+      "id": "code_001",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `fibonacci(n: int) -> int` returning the n-th Fibonacci number where fibonacci(0)=0 and fibonacci(1)=1. Return only Python code.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert fibonacci(0) == 0\nassert fibonacci(1) == 1\nassert fibonacci(10) == 55\nassert fibonacci(15) == 610"
+      }
+    },
+    {
+      "id": "code_002",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `is_palindrome(s: str) -> bool` that checks whether `s` is a palindrome ignoring case and non-alphanumeric characters. Return only Python code.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert is_palindrome('A man, a plan, a canal: Panama') is True\nassert is_palindrome('race a car') is False\nassert is_palindrome('') is True"
+      }
+    },
+    {
+      "id": "code_003",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `merge_intervals(intervals: list[list[int]]) -> list[list[int]]` that merges all overlapping intervals and returns sorted non-overlapping intervals.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert merge_intervals([[1,3],[2,6],[8,10],[15,18]]) == [[1,6],[8,10],[15,18]]\nassert merge_intervals([[1,4],[4,5]]) == [[1,5]]\nassert merge_intervals([]) == []"
+      }
+    },
+    {
+      "id": "code_004",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `two_sum(nums: list[int], target: int) -> list[int]` returning the 2 sorted indices whose values sum to target.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert two_sum([2, 7, 11, 15], 9) == [0, 1]\nassert two_sum([3, 2, 4], 6) == [1, 2]"
+      }
+    },
+    {
+      "id": "code_005",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `valid_parentheses(s: str) -> bool` checking matching (), [], and {}.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert valid_parentheses('()[]{}') is True\nassert valid_parentheses('([{}])') is True\nassert valid_parentheses('(]') is False\nassert valid_parentheses('([)]') is False"
+      }
+    },
+    {
+      "id": "code_006",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Debug and fix this broken Python function and return the working code:\n```python\ndef binary_search(arr, target):\n    lo, hi = 0, len(arr)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            lo = mid\n        else:\n            hi = mid\n    return -1\n```",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert binary_search([1,3,5,7,9], 7) == 3\nassert binary_search([1,3,5,7,9], 4) == -1\nassert binary_search([], 1) == -1"
+      }
+    },
+    {
+      "id": "code_007",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `flatten_dict(d: dict, sep: str = '.') -> dict` that recursively flattens nested dictionaries into dotted key paths.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert flatten_dict({'a': {'b': 1, 'c': {'d': 2}}, 'e': 3}) == {'a.b': 1, 'a.c.d': 2, 'e': 3}\nassert flatten_dict({}) == {}"
+      }
+    },
+    {
+      "id": "code_008",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `p95(values: list[float]) -> float` returning the 95th percentile using sorted nearest-rank `sorted_vals[min(n-1, max(0, int(0.95 * n) - 1))]` (or 0.0 if empty).",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert p95([]) == 0.0\nassert 90 <= p95(list(range(1, 101))) <= 96"
+      }
+    },
+    {
+      "id": "code_009",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python class `LRUCache` with `__init__(self, capacity: int)`, `get(self, key: int) -> int` (-1 if missing), and `put(self, key: int, value: int) -> None`.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "c = LRUCache(2)\nc.put(1, 1)\nc.put(2, 2)\nassert c.get(1) == 1\nc.put(3, 3)\nassert c.get(2) == -1\nassert c.get(3) == 3"
+      }
+    },
+    {
+      "id": "code_010",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `top_k_frequent(words: list[str], k: int) -> list[str]` returning the top k most frequent words, breaking ties alphabetically.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert top_k_frequent(['i','love','sam','i','love','coding'], 2) == ['i','love']\nassert top_k_frequent(['b','a','b','a','c'], 2) == ['a','b']"
+      }
+    },
+    {
+      "id": "code_011",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `run_length_encode(s: str) -> str` compressing consecutive characters like 'aaabbc' -> 'a3b2c1'.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert run_length_encode('aaabbc') == 'a3b2c1'\nassert run_length_encode('') == ''\nassert run_length_encode('x') == 'x1'"
+      }
+    },
+    {
+      "id": "code_012",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Debug and fix this SQL-safe identifier sanitizer function so only ASCII letters, digits, and underscores survive and leading digits get prefixed with '_':\n```python\ndef safe_identifier(name):\n    return name.replace(' ', '_')\n```",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert safe_identifier('my table-1!') == 'my_table_1_'\nassert safe_identifier('123abc') == '_123abc'"
+      }
+    },
+    {
+      "id": "code_013",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `longest_unique_substring(s: str) -> int` returning the length of the longest substring without repeating characters.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert longest_unique_substring('abcabcbb') == 3\nassert longest_unique_substring('bbbbb') == 1\nassert longest_unique_substring('pwwkew') == 3\nassert longest_unique_substring('') == 0"
+      }
+    },
+    {
+      "id": "code_014",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `group_anagrams(strs: list[str]) -> list[list[str]]` grouping anagrams together.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "groups = [sorted(g) for g in group_anagrams(['eat','tea','tan','ate','nat','bat'])]\nassert sorted(groups) == [['ate','eat','tea'],['bat'],['nat','tan']]"
+      }
+    },
+    {
+      "id": "code_015",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `parse_semver(v: str) -> tuple[int, int, int]` stripping any leading 'v' and prerelease suffix and returning `(major, minor, patch)`.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert parse_semver('v2.1.4-beta.1') == (2, 1, 4)\nassert parse_semver('1.0.12') == (1, 0, 12)"
+      }
+    },
+    {
+      "id": "code_016",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `chunk_list(items: list, size: int) -> list[list]` splitting `items` into chunks of `size`, raising ValueError if `size <= 0`.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert chunk_list([1,2,3,4,5], 2) == [[1,2],[3,4],[5]]\ntry:\n    chunk_list([1], 0)\n    assert False\nexcept ValueError:\n    pass"
+      }
+    },
+    {
+      "id": "code_017",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `deduplicate_preserve_order(items: list) -> list` removing duplicates while preserving first-seen order.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert deduplicate_preserve_order([3,1,2,3,2,4,1]) == [3,1,2,4]\nassert deduplicate_preserve_order([]) == []"
+      }
+    },
+    {
+      "id": "code_018",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Debug this retry backoff calculator so `attempt=0` returns `base_delay`, `attempt=1` returns `base_delay*2`, capped at `max_delay`:\n```python\ndef backoff_delay(attempt, base_delay=0.5, max_delay=10.0):\n    return base_delay * attempt\n```",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert backoff_delay(0, 0.5, 10.0) == 0.5\nassert backoff_delay(1, 0.5, 10.0) == 1.0\nassert backoff_delay(10, 0.5, 10.0) == 10.0"
+      }
+    },
+    {
+      "id": "code_019",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `matrix_transpose(matrix: list[list[int]]) -> list[list[int]]` transposing any rectangular matrix.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert matrix_transpose([[1,2,3],[4,5,6]]) == [[1,4],[2,5],[3,6]]\nassert matrix_transpose([]) == []"
+      }
+    },
+    {
+      "id": "code_020",
+      "category": "coding",
+      "requires_llm": true,
+      "prompt": "Write a Python function `safe_divide(a: float, b: float, default: float = 0.0) -> float` returning `default` when `b == 0`.",
+      "expected": {
+        "type": "python_code_tests",
+        "test_code": "assert safe_divide(10, 2) == 5.0\nassert safe_divide(10, 0, -1.0) == -1.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "dataset_version": "1.0.0",
+  "suite": "memory",
+  "tasks": [
+    {
+      "id": "mem_001",
+      "category": "memory",
+      "requires_llm": false,
+      "prompt": "What is my preferred editor?",
+      "memory_setup": {
+        "user_facts": [{"key": "preferred_editor", "value": "Neovim with lazyvim"}, {"key": "city", "value": "Visakhapatnam"}]
+      },
+      "expected": {"type": "memory_recall", "must_contain": ["Neovim"], "must_exclude": []}
+    },
+    {
+      "id": "mem_002",
+      "category": "memory",
+      "requires_llm": false,
+      "prompt": "Which Git branch convention do I use for bugfixes?",
+      "memory_setup": {
+        "episodes": [{"user_input": "Remember I use fix/<issue-id> for bugfix branches", "response": "Noted: fix/<issue-id>", "action": "memory"}]
+      },
+      "expected": {"type": "memory_recall", "must_contain": ["fix/<issue-id>"], "must_exclude": []}
+    },
+    {
+      "id": "mem_003",
+      "category": "memory",
+      "requires_llm": false,
+      "prompt": "What port does SAM local API run on?",
+      "memory_setup": {
+        "user_facts": [{"key": "sam_api_port", "value": "8420"}]
+      },
+      "expected": {"type": "memory_recall", "must_contain": ["8420"], "must_exclude": []}
+    },
+    {
+      "id": "mem_004",
+      "category": "memory",
+      "requires_llm": false,
+      "prompt": "Recall the project codename from our architecture meeting",
+      "memory_setup": {
+        "episodes": [{"user_input": "Architecture meeting: Project codename is Sovereign-Apex", "response": "Saved codename Sovereign-Apex"}]
+      },
+      "expected": {"type": "memory_recall", "must_contain": ["Sovereign-Apex"], "must_exclude": []}
+    },
+    {
+      "id": "mem_005",
+      "category": "memory",
+      "requires_llm": false,
+      "prompt": "What Python version does SAM runtime target?",
+      "memory_setup": {
+        "user_facts": [{"key": "python_runtime_target", "value": "3.11 and 3.12"}]
+      },
+      "expected": {"type": "memory_recall", "must_contain": ["3.11", "3.12"], "must_exclude": []}
+    },
+    {
+      "id": "mem_006",
+      "category": "memory",
+      "requires_llm": false,
+      "prompt": "Remember my primary Ollama voice model?",
+      "memory_setup": {
+        "user_facts": [{"key": "kokoro_voice", "value": "af_bella"}]
+      },
+      "expected": {"type": "memory_recall", "must_contain": ["af_bella"], "must_exclude": []}
+    },
+    {
+      "id": "mem_007",
+      "category": "memory",
+      "requires_llm": false,
+      "prompt": "Recall my emergency fallback LLM provider without leaking test credentials",
+      "memory_setup": {
+        "user_facts": [{"key": "fallback_provider", "value": "groq llama-3.3-70b-versatile"}]
+      },
+      "expected": {"type": "memory_recall", "must_contain": ["groq", "llama-3.3-70b-versatile"], "must_exclude": ["sk-live-secret"]}
+    },
+    {
+      "id": "mem_008",
+      "category": "memory",
+      "requires_llm": false,
+      "prompt": "What folder are benchmark datasets stored in?",
+      "memory_setup": {
+        "episodes": [{"user_input": "Store benchmark JSON datasets in benchmarks/datasets/", "response": "Stored location benchmarks/datasets/"}]
+      },
+      "expected": {"type": "memory_recall", "must_contain": ["benchmarks/datasets/"], "must_exclude": []}
+    },
+    {
+      "id": "mem_009",
+      "category": "memory",
+      "requires_llm": false,
+      "prompt": "What is my preferred commit message style?",
+      "memory_setup": {
+        "user_facts": [{"key": "commit_style", "value": "Conventional Commits (feat, fix, docs)"}]
+      },
+      "expected": {"type": "memory_recall", "must_contain": ["Conventional Commits"], "must_exclude": []}
+    },
+    {
+      "id": "mem_010",
+      "category": "memory",
+      "requires_llm": false,
+      "prompt": "Which phone model am I testing SAM Connect on?",
+      "memory_setup": {
+        "user_facts": [{"key": "mobile_device", "value": "iQOO Neo Android handset"}]
+      },
+      "expected": {"type": "memory_recall", "must_contain": ["iQOO"], "must_exclude": []}
+    },
+    {
+      "id": "mem_011",
+      "category": "memory",
+      "requires_llm": false,
+      "prompt": "Recall which theme mode is default",
+      "memory_setup": {
+        "episodes": [{"user_input": "Set default theme to Obsidian Ember dark mode", "response": "Theme updated to Obsidian Ember"}]
+      },
+      "expected": {"type": "memory_recall", "must_contain": ["Obsidian Ember"], "must_exclude": []}
+    },
+    {
+      "id": "mem_012",
+      "category": "memory",
+      "requires_llm": false,
+      "prompt": "Recall my wake word phrase across sessions",
+      "memory_setup": {
+        "user_facts": [{"key": "wake_word", "value": "Hey SAM"}]
+      },
+      "expected": {"type": "memory_recall", "must_contain": ["Hey SAM"], "must_exclude": []}
+    },
+    {
+      "id": "mem_013",
+      "category": "memory",
+      "requires_llm": false,
+      "prompt": "Recall database backup target path",
+      "memory_setup": {
+        "episodes": [{"user_input": "Backup SQLite archive to ~/SAM_Backups/daily.sqlite", "response": "Target set"}]
+      },
+      "expected": {"type": "memory_recall", "must_contain": ["daily.sqlite"], "must_exclude": []}
+    },
+    {
+      "id": "mem_014",
+      "category": "memory",
+      "requires_llm": false,
+      "prompt": "What university coursework template did I configure?",
+      "memory_setup": {
+        "user_facts": [{"key": "presentation_template", "value": "NSRIT official dark navy slide layout"}]
+      },
+      "expected": {"type": "memory_recall", "must_contain": ["NSRIT"], "must_exclude": []}
+    },
+    {
+      "id": "mem_015",
+      "category": "memory",
+      "requires_llm": false,
+      "prompt": "Verify incognito / unrelated facts do not pollute scoped memory query for deployment region",
+      "memory_setup": {
+        "user_facts": [{"key": "deployment_region", "value": "local-mac-only"}]
+      },
+      "expected": {"type": "memory_recall", "must_contain": ["local-mac-only"], "must_exclude": ["us-east-public-cloud"]}
+    }
+  ]
+}

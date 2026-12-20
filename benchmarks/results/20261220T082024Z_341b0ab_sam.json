@@ -1,0 +1,4057 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-20T08:20:22.375495+00:00",
+    "git_commit": "341b0ab",
+    "git_branch": "main",
+    "git_dirty": true,
+    "adapter": "SAM",
+    "execution_mode": "local-stack",
+    "model": "local-stack-no-llm",
+    "model_version": "local-stack-no-llm",
+    "os": "Darwin",
+    "os_version": "27.3",
+    "architecture": "arm64",
+    "python_version": "3.11.18",
+    "hardware": {
+      "cpu": "Apple M5",
+      "logical_cores": 10,
+      "ram_gb": 16.0
+    },
+    "dataset_version": "1.0.0",
+    "dataset_sha256_prefix": "668c4f1c0dda62fa",
+    "repetitions": 1,
+    "healthcheck": {
+      "available": true,
+      "status": "ok",
+      "model": "local-stack-no-llm",
+      "detail": "SAM local deterministic stack ready (router, memory, coordinator, recovery)."
+    }
+  },
+  "reliability": {
+    "total_tasks": 65,
+    "passed_tasks": 65,
+    "failed_tasks": 0,
+    "success_rate": 1.0,
+    "by_category": {
+      "browser_automation": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "success_rate": 1.0
+      },
+      "cross_device": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "success_rate": 1.0
+      },
+      "desktop_automation": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "success_rate": 1.0
+      },
+      "memory": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "success_rate": 1.0
+      },
+      "recovery": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "success_rate": 1.0
+      },
+      "system_operations": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "success_rate": 1.0
+      }
+    },
+    "failure_taxonomy": {},
+    "missing_required_categories": [
+      "reasoning",
+      "coding"
+    ],
+    "skipped_tasks": 40,
+    "unexecuted_tasks": 40,
+    "unexecuted_breakdown": {
+      "skipped": 40
+    },
+    "scheduled_total_tasks": 105
+  },
+  "latency": {
+    "ttft_ms": {
+      "count": 65,
+      "min_ms": 0.012,
+      "median_ms": 6.848,
+      "mean_ms": 26.958,
+      "p95_ms": 30.301,
+      "max_ms": 1106.485
+    },
+    "model_inference_ms": {
+      "count": 65,
+      "min_ms": 0.0,
+      "median_ms": 0.0,
+      "mean_ms": 0.0,
+      "p95_ms": 0.0,
+      "max_ms": 0.0
+    },
+    "routing_ms": {
+      "count": 65,
+      "min_ms": 0.008,
+      "median_ms": 0.071,
+      "mean_ms": 0.08,
+      "p95_ms": 0.187,
+      "max_ms": 0.367
+    },
+    "tool_execution_ms": {
+      "count": 65,
+      "min_ms": 0.0,
+      "median_ms": 0.01,
+      "mean_ms": 24.705,
+      "p95_ms": 30.166,
+      "max_ms": 1106.397
+    },
+    "cross_device_comm_ms": {
+      "count": 65,
+      "min_ms": 0.0,
+      "median_ms": 0.0,
+      "mean_ms": 2.173,
+      "p95_ms": 10.231,
+      "max_ms": 21.438
+    },
+    "total_ms": {
+      "count": 65,
+      "min_ms": 0.013,
+      "median_ms": 6.901,
+      "mean_ms": 26.987,
+      "p95_ms": 30.363,
+      "max_ms": 1106.546
+    },
+    "integrity_warnings": []
+  },
+  "cost": {
+    "total_tasks": 65,
+    "successful_tasks": 65,
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "avg_input_tokens": 0.0,
+    "avg_output_tokens": 0.0,
+    "total_api_cost_usd": 0.0,
+    "total_local_energy_cost_usd": 2e-06,
+    "total_local_hardware_cost_usd": 6.7e-05,
+    "total_cost_usd": 6.9e-05,
+    "cost_per_task_usd": 1.06e-06,
+    "cost_per_successful_task_usd": 1.06e-06
+  },
+  "compatibility": {
+    "summary_counts": {
+      "verified": 7,
+      "configured": 14,
+      "not_configured": 3
+    },
+    "checks": [
+      {
+        "dimension": "desktop_os",
+        "target": "macos",
+        "status": "verified",
+        "detail": "Live host (arm64, Python 3.11.18); min=14.0, arches=['arm64', 'x86_64']",
+        "metrics": null
+      },
+      {
+        "dimension": "desktop_os",
+        "target": "windows",
+        "status": "configured",
+        "detail": "Manifest policy verified; min=10, arches=['x86_64', 'arm64']",
+        "metrics": null
+      },
+      {
+        "dimension": "desktop_os",
+        "target": "linux",
+        "status": "configured",
+        "detail": "Manifest policy verified; min=unspecified, arches=['x86_64', 'arm64']",
+        "metrics": null
+      },
+      {
+        "dimension": "android_tier",
+        "target": "low_ram (API>=26, 3GB RAM)",
+        "status": "configured",
+        "detail": "Client profile: remote-gateway-client (sam-android build manifest found)",
+        "metrics": null
+      },
+      {
+        "dimension": "android_tier",
+        "target": "mid_range (API>=29, 6GB RAM)",
+        "status": "configured",
+        "detail": "Client profile: voice-and-camera-client (sam-android build manifest found)",
+        "metrics": null
+      },
+      {
+        "dimension": "android_tier",
+        "target": "flagship (API>=33, 12GB RAM)",
+        "status": "configured",
+        "detail": "Client profile: full-multimodal-and-local-stt (sam-android build manifest found)",
+        "metrics": null
+      },
+      {
+        "dimension": "provider",
+        "target": "ollama (local)",
+        "status": "verified",
+        "detail": "Reachable with 3 model(s): qwen3.8:27b, moondream:latest, SparkLLM/Spark-X2.6-4B:latest",
+        "metrics": {
+          "installed_models": [
+            "qwen3.8:27b",
+            "moondream:latest",
+            "SparkLLM/Spark-X2.6-4B:latest"
+          ]
+        }
+      },
+      {
+        "dimension": "provider",
+        "target": "groq (cloud)",
+        "status": "not_configured",
+        "detail": "Groq default=llama-3.3-70b-versatile (no API key configured)",
+        "metrics": null
+      },
+      {
+        "dimension": "provider",
+        "target": "gemini (cloud)",
+        "status": "configured",
+        "detail": "Google Gemini default=gemini-2.0-flash (key configured)",
+        "metrics": null
+      },
+      {
+        "dimension": "provider",
+        "target": "openai (cloud)",
+        "status": "not_configured",
+        "detail": "OpenAI default=gpt-4o-mini (no API key configured)",
+        "metrics": null
+      },
+      {
+        "dimension": "provider",
+        "target": "anthropic (cloud)",
+        "status": "not_configured",
+        "detail": "Anthropic Claude default=claude-3-5-haiku-20241022 (no API key configured)",
+        "metrics": null
+      },
+      {
+        "dimension": "provider",
+        "target": "openrouter (cloud)",
+        "status": "configured",
+        "detail": "OpenRouter default=meta-llama/llama-3.3-70b-instruct (key configured)",
+        "metrics": null
+      },
+      {
+        "dimension": "model_family",
+        "target": "qwen",
+        "status": "verified",
+        "detail": "Installed locally in Ollama",
+        "metrics": null
+      },
+      {
+        "dimension": "model_family",
+        "target": "spark",
+        "status": "verified",
+        "detail": "Installed locally in Ollama",
+        "metrics": null
+      },
+      {
+        "dimension": "model_family",
+        "target": "llama",
+        "status": "configured",
+        "detail": "Supported via Ollama pull or cloud adapter",
+        "metrics": null
+      },
+      {
+        "dimension": "model_family",
+        "target": "moondream",
+        "status": "verified",
+        "detail": "Installed locally in Ollama",
+        "metrics": null
+      },
+      {
+        "dimension": "model_family",
+        "target": "phi",
+        "status": "configured",
+        "detail": "Supported via Ollama pull or cloud adapter",
+        "metrics": null
+      },
+      {
+        "dimension": "model_family",
+        "target": "mistral",
+        "status": "configured",
+        "detail": "Supported via Ollama pull or cloud adapter",
+        "metrics": null
+      },
+      {
+        "dimension": "model_family",
+        "target": "deepseek",
+        "status": "configured",
+        "detail": "Supported via Ollama pull or cloud adapter",
+        "metrics": null
+      },
+      {
+        "dimension": "model_family",
+        "target": "gpt",
+        "status": "configured",
+        "detail": "Supported via Ollama pull or cloud adapter",
+        "metrics": null
+      },
+      {
+        "dimension": "model_family",
+        "target": "claude",
+        "status": "configured",
+        "detail": "Supported via Ollama pull or cloud adapter",
+        "metrics": null
+      },
+      {
+        "dimension": "model_family",
+        "target": "gemini",
+        "status": "configured",
+        "detail": "Supported via Ollama pull or cloud adapter",
+        "metrics": null
+      },
+      {
+        "dimension": "operation_mode",
+        "target": "offline_deterministic",
+        "status": "verified",
+        "detail": "TieredExecutionRouter routed offline math in 0.07ms",
+        "metrics": {
+          "latency_ms": 0.074
+        }
+      },
+      {
+        "dimension": "network_recovery",
+        "target": "coordinator_lease_and_idempotency",
+        "status": "verified",
+        "detail": "Idempotent reconnect & cross-device lease handoff succeeded without duplicate execution",
+        "metrics": null
+      }
+    ]
+  },
+  "raw_results": [
+    {
+      "task_id": "reason_001",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.696,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.71
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_002",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.04,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.043
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_003",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.064,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.066
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_004",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.092,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.093
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_005",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.013,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.017
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_006",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.077,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.078
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_007",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.137,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.143
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_008",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.047,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.054
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_009",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.125,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.129
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_010",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.127,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.13
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_011",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.141,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.143
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_012",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.107,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.11
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_013",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.15,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.152
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_014",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.085,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.087
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_015",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.111,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.114
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_016",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.133,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.136
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_017",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.119,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.122
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_018",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.232,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.234
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_019",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.115,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.117
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "reason_020",
+      "category": "reasoning",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.106,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.108
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_001",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.108,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.111
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_002",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.112,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.114
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_003",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.134,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.136
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_004",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.106,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.108
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_005",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.074,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.077
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_006",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.189,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.197
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_007",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.098,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.101
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_008",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.136,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.144
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_009",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.122,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.125
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_010",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.126,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.131
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_011",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.042,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.044
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_012",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.069,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.074
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_013",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.045,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.047
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_014",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.041,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.043
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_015",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.053,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.054
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_016",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.057,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.058
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_017",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.045,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.047
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_018",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.067,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.068
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_019",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.045,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.046
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "code_020",
+      "category": "coding",
+      "repetition": 1,
+      "status": "skipped",
+      "passed": false,
+      "latencies": {
+        "ttft_ms": null,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.044,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.045
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "local-stack-no-llm",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 0.0,
+        "total_cost_usd": 0.0,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": false,
+        "evaluator": "adapter_availability",
+        "reason": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference).",
+        "failure_type": "skipped",
+        "details": null
+      },
+      "error": "Skipped LLM generation in local-stack mode (run with --mode live to benchmark model inference)."
+    },
+    {
+      "task_id": "auto_desk_001",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.059,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.028,
+        "tool_execution_ms": 0.032,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.064
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1e-10,
+        "local_hardware_amortization_usd": 2.4e-09,
+        "total_cost_usd": 2.5e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_desk_002",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.024,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.018,
+        "tool_execution_ms": 0.006,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.025
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 1e-09,
+        "total_cost_usd": 1e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_desk_003",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.02,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.016,
+        "tool_execution_ms": 0.005,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.022
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 8e-10,
+        "total_cost_usd": 9e-10,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_desk_004",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.029,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.021,
+        "tool_execution_ms": 0.008,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.03
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 1.2e-09,
+        "total_cost_usd": 1.2e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_desk_005",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.02,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.015,
+        "tool_execution_ms": 0.004,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.021
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 8e-10,
+        "total_cost_usd": 8e-10,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_desk_006",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.021,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.017,
+        "tool_execution_ms": 0.004,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.022
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 8e-10,
+        "total_cost_usd": 9e-10,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_desk_007",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.023,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.019,
+        "tool_execution_ms": 0.004,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.024
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 9e-10,
+        "total_cost_usd": 9e-10,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_desk_008",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.025,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.015,
+        "tool_execution_ms": 0.01,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.026
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 1e-09,
+        "total_cost_usd": 1e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_desk_009",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.07,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.057,
+        "tool_execution_ms": 0.014,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.073
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1e-10,
+        "local_hardware_amortization_usd": 2.8e-09,
+        "total_cost_usd": 2.9e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_desk_010",
+      "category": "desktop_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.051,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.041,
+        "tool_execution_ms": 0.01,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.054
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1e-10,
+        "local_hardware_amortization_usd": 2e-09,
+        "total_cost_usd": 2.1e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_web_001",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.386,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.367,
+        "tool_execution_ms": 0.019,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.389
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 4e-10,
+        "local_hardware_amortization_usd": 1.48e-08,
+        "total_cost_usd": 1.53e-08,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_web_002",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.06,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.049,
+        "tool_execution_ms": 0.011,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.063
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1e-10,
+        "local_hardware_amortization_usd": 2.4e-09,
+        "total_cost_usd": 2.5e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_web_003",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.1,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.09,
+        "tool_execution_ms": 0.01,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.103
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1e-10,
+        "local_hardware_amortization_usd": 3.9e-09,
+        "total_cost_usd": 4e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_web_004",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.086,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.077,
+        "tool_execution_ms": 0.009,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.089
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1e-10,
+        "local_hardware_amortization_usd": 3.4e-09,
+        "total_cost_usd": 3.5e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_web_005",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.078,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.074,
+        "tool_execution_ms": 0.004,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.079
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1e-10,
+        "local_hardware_amortization_usd": 3e-09,
+        "total_cost_usd": 3.1e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_web_006",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.024,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.02,
+        "tool_execution_ms": 0.004,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.025
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 1e-09,
+        "total_cost_usd": 1e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_web_007",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.028,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.024,
+        "tool_execution_ms": 0.004,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.029
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 1.1e-09,
+        "total_cost_usd": 1.1e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_web_008",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.082,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.079,
+        "tool_execution_ms": 0.004,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.084
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1e-10,
+        "local_hardware_amortization_usd": 3.2e-09,
+        "total_cost_usd": 3.3e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_web_009",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.022,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.017,
+        "tool_execution_ms": 0.005,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.024
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 9e-10,
+        "total_cost_usd": 9e-10,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_web_010",
+      "category": "browser_automation",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.012,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.008,
+        "tool_execution_ms": 0.004,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.013
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 5e-10,
+        "total_cost_usd": 5e-10,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_sys_001",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.084,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.025,
+        "tool_execution_ms": 0.059,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.085
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1e-10,
+        "local_hardware_amortization_usd": 3.2e-09,
+        "total_cost_usd": 3.3e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "numeric",
+        "reason": "Matched 1042.0 within tol=0.0",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_sys_002",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.038,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.023,
+        "tool_execution_ms": 0.016,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.041
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 1.5e-09,
+        "total_cost_usd": 1.6e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "numeric",
+        "reason": "Matched 144.0 within tol=0.0",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_sys_003",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.028,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.02,
+        "tool_execution_ms": 0.008,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.029
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 1.1e-09,
+        "total_cost_usd": 1.2e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "numeric",
+        "reason": "Matched 5555.0 within tol=0.0",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_sys_004",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.033,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.021,
+        "tool_execution_ms": 0.012,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.034
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 1.3e-09,
+        "total_cost_usd": 1.3e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "numeric",
+        "reason": "Matched 600.0 within tol=0.0",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_sys_005",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 16.639,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.022,
+        "tool_execution_ms": 16.617,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 16.641
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1.87e-08,
+        "local_hardware_amortization_usd": 6.332e-07,
+        "total_cost_usd": 6.519e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "contains_all",
+        "reason": "All expected tokens matched",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_sys_006",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 22.332,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.091,
+        "tool_execution_ms": 22.241,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 22.344
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 2.51e-08,
+        "local_hardware_amortization_usd": 8.502e-07,
+        "total_cost_usd": 8.754e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "contains_all",
+        "reason": "All expected tokens matched",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_sys_007",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 15.133,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.078,
+        "tool_execution_ms": 15.055,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 15.146
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1.7e-08,
+        "local_hardware_amortization_usd": 5.763e-07,
+        "total_cost_usd": 5.934e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "contains_all",
+        "reason": "All expected tokens matched",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_sys_008",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 54.757,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.188,
+        "tool_execution_ms": 54.568,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 54.782
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 6.16e-08,
+        "local_hardware_amortization_usd": 2.0846e-06,
+        "total_cost_usd": 2.1462e-06,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "contains_all",
+        "reason": "All expected tokens matched",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_sys_009",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.235,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.16,
+        "tool_execution_ms": 0.075,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.261
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 3e-10,
+        "local_hardware_amortization_usd": 9.9e-09,
+        "total_cost_usd": 1.02e-08,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "numeric",
+        "reason": "Matched 1048576.0 within tol=0.0",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "auto_sys_010",
+      "category": "system_operations",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.077,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.047,
+        "tool_execution_ms": 0.029,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.081
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1e-10,
+        "local_hardware_amortization_usd": 3.1e-09,
+        "total_cost_usd": 3.2e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "numeric",
+        "reason": "Matched 150.0 within tol=0.0",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "mem_001",
+      "category": "memory",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 1106.485,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.088,
+        "tool_execution_ms": 1106.397,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 1106.546
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1.2449e-06,
+        "local_hardware_amortization_usd": 4.2106e-05,
+        "total_cost_usd": 4.33509e-05,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "memory_recall",
+        "reason": "Memory recall verified",
+        "failure_type": null,
+        "details": {
+          "missing": [],
+          "leaked": []
+        }
+      },
+      "error": null
+    },
+    {
+      "task_id": "mem_002",
+      "category": "memory",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 29.189,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.041,
+        "tool_execution_ms": 29.148,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 29.232
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 3.29e-08,
+        "local_hardware_amortization_usd": 1.1123e-06,
+        "total_cost_usd": 1.1452e-06,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "memory_recall",
+        "reason": "Memory recall verified",
+        "failure_type": null,
+        "details": {
+          "missing": [],
+          "leaked": []
+        }
+      },
+      "error": null
+    },
+    {
+      "task_id": "mem_003",
+      "category": "memory",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 25.679,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.166,
+        "tool_execution_ms": 25.514,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 25.721
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 2.89e-08,
+        "local_hardware_amortization_usd": 9.787e-07,
+        "total_cost_usd": 1.0077e-06,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "memory_recall",
+        "reason": "Memory recall verified",
+        "failure_type": null,
+        "details": {
+          "missing": [],
+          "leaked": []
+        }
+      },
+      "error": null
+    },
+    {
+      "task_id": "mem_004",
+      "category": "memory",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 28.146,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.085,
+        "tool_execution_ms": 28.061,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 28.185
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 3.17e-08,
+        "local_hardware_amortization_usd": 1.0725e-06,
+        "total_cost_usd": 1.1042e-06,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "memory_recall",
+        "reason": "Memory recall verified",
+        "failure_type": null,
+        "details": {
+          "missing": [],
+          "leaked": []
+        }
+      },
+      "error": null
+    },
+    {
+      "task_id": "mem_005",
+      "category": "memory",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 30.579,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.159,
+        "tool_execution_ms": 30.42,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 30.646
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 3.45e-08,
+        "local_hardware_amortization_usd": 1.1661e-06,
+        "total_cost_usd": 1.2006e-06,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "memory_recall",
+        "reason": "Memory recall verified",
+        "failure_type": null,
+        "details": {
+          "missing": [],
+          "leaked": []
+        }
+      },
+      "error": null
+    },
+    {
+      "task_id": "mem_006",
+      "category": "memory",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 48.684,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.171,
+        "tool_execution_ms": 48.513,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 48.759
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 5.49e-08,
+        "local_hardware_amortization_usd": 1.8554e-06,
+        "total_cost_usd": 1.9102e-06,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "memory_recall",
+        "reason": "Memory recall verified",
+        "failure_type": null,
+        "details": {
+          "missing": [],
+          "leaked": []
+        }
+      },
+      "error": null
+    },
+    {
+      "task_id": "mem_007",
+      "category": "memory",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 24.158,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.251,
+        "tool_execution_ms": 23.907,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 24.24
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 2.73e-08,
+        "local_hardware_amortization_usd": 9.224e-07,
+        "total_cost_usd": 9.497e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "memory_recall",
+        "reason": "Memory recall verified",
+        "failure_type": null,
+        "details": {
+          "missing": [],
+          "leaked": []
+        }
+      },
+      "error": null
+    },
+    {
+      "task_id": "mem_008",
+      "category": "memory",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 25.834,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.067,
+        "tool_execution_ms": 25.767,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 25.883
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 2.91e-08,
+        "local_hardware_amortization_usd": 9.849e-07,
+        "total_cost_usd": 1.014e-06,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "memory_recall",
+        "reason": "Memory recall verified",
+        "failure_type": null,
+        "details": {
+          "missing": [],
+          "leaked": []
+        }
+      },
+      "error": null
+    },
+    {
+      "task_id": "mem_009",
+      "category": "memory",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 24.133,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.159,
+        "tool_execution_ms": 23.974,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 24.181
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 2.72e-08,
+        "local_hardware_amortization_usd": 9.201e-07,
+        "total_cost_usd": 9.473e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "memory_recall",
+        "reason": "Memory recall verified",
+        "failure_type": null,
+        "details": {
+          "missing": [],
+          "leaked": []
+        }
+      },
+      "error": null
+    },
+    {
+      "task_id": "mem_010",
+      "category": "memory",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 27.099,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.11,
+        "tool_execution_ms": 26.989,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 27.128
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 3.05e-08,
+        "local_hardware_amortization_usd": 1.0323e-06,
+        "total_cost_usd": 1.0628e-06,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "memory_recall",
+        "reason": "Memory recall verified",
+        "failure_type": null,
+        "details": {
+          "missing": [],
+          "leaked": []
+        }
+      },
+      "error": null
+    },
+    {
+      "task_id": "mem_011",
+      "category": "memory",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 23.046,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.085,
+        "tool_execution_ms": 22.962,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 23.072
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 2.6e-08,
+        "local_hardware_amortization_usd": 8.779e-07,
+        "total_cost_usd": 9.039e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "memory_recall",
+        "reason": "Memory recall verified",
+        "failure_type": null,
+        "details": {
+          "missing": [],
+          "leaked": []
+        }
+      },
+      "error": null
+    },
+    {
+      "task_id": "mem_012",
+      "category": "memory",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 27.297,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.073,
+        "tool_execution_ms": 27.223,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 27.335
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 3.08e-08,
+        "local_hardware_amortization_usd": 1.0401e-06,
+        "total_cost_usd": 1.0709e-06,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "memory_recall",
+        "reason": "Memory recall verified",
+        "failure_type": null,
+        "details": {
+          "missing": [],
+          "leaked": []
+        }
+      },
+      "error": null
+    },
+    {
+      "task_id": "mem_013",
+      "category": "memory",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 25.585,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.179,
+        "tool_execution_ms": 25.407,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 25.643
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 2.88e-08,
+        "local_hardware_amortization_usd": 9.757e-07,
+        "total_cost_usd": 1.0046e-06,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "memory_recall",
+        "reason": "Memory recall verified",
+        "failure_type": null,
+        "details": {
+          "missing": [],
+          "leaked": []
+        }
+      },
+      "error": null
+    },
+    {
+      "task_id": "mem_014",
+      "category": "memory",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 25.782,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.181,
+        "tool_execution_ms": 25.6,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 25.829
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 2.91e-08,
+        "local_hardware_amortization_usd": 9.828e-07,
+        "total_cost_usd": 1.0119e-06,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "memory_recall",
+        "reason": "Memory recall verified",
+        "failure_type": null,
+        "details": {
+          "missing": [],
+          "leaked": []
+        }
+      },
+      "error": null
+    },
+    {
+      "task_id": "mem_015",
+      "category": "memory",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 27.105,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.12,
+        "tool_execution_ms": 26.985,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 27.177
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 3.06e-08,
+        "local_hardware_amortization_usd": 1.0341e-06,
+        "total_cost_usd": 1.0647e-06,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "memory_recall",
+        "reason": "Memory recall verified",
+        "failure_type": null,
+        "details": {
+          "missing": [],
+          "leaked": []
+        }
+      },
+      "error": null
+    },
+    {
+      "task_id": "xdev_001",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.212,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.193,
+        "tool_execution_ms": 0.019,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.235
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 3e-10,
+        "local_hardware_amortization_usd": 8.9e-09,
+        "total_cost_usd": 9.2e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "xdev_002",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.096,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.074,
+        "tool_execution_ms": 0.022,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.131
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1e-10,
+        "local_hardware_amortization_usd": 5e-09,
+        "total_cost_usd": 5.1e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "xdev_003",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.083,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.071,
+        "tool_execution_ms": 0.012,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.09
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1e-10,
+        "local_hardware_amortization_usd": 3.4e-09,
+        "total_cost_usd": 3.5e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "xdev_004",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 21.524,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.087,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 21.438,
+        "total_ms": 21.646
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 2.44e-08,
+        "local_hardware_amortization_usd": 8.237e-07,
+        "total_cost_usd": 8.48e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "recovery_no_duplicate",
+        "reason": "Recovered without duplication",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "xdev_005",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 9.258,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.047,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 9.211,
+        "total_ms": 9.32
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1.05e-08,
+        "local_hardware_amortization_usd": 3.546e-07,
+        "total_cost_usd": 3.651e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "recovery_no_duplicate",
+        "reason": "Recovered without duplication",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "xdev_006",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 8.749,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.108,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 8.641,
+        "total_ms": 8.805
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 9.9e-09,
+        "local_hardware_amortization_usd": 3.35e-07,
+        "total_cost_usd": 3.449e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "recovery_no_duplicate",
+        "reason": "Recovered without duplication",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "xdev_007",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 10.725,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.046,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 10.68,
+        "total_ms": 10.783
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1.21e-08,
+        "local_hardware_amortization_usd": 4.103e-07,
+        "total_cost_usd": 4.224e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "recovery_no_duplicate",
+        "reason": "Recovered without duplication",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "xdev_008",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.099,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.088,
+        "tool_execution_ms": 0.011,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.107
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1e-10,
+        "local_hardware_amortization_usd": 4.1e-09,
+        "total_cost_usd": 4.2e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "xdev_009",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.036,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.028,
+        "tool_execution_ms": 0.008,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.04
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 0.0,
+        "local_hardware_amortization_usd": 1.5e-09,
+        "total_cost_usd": 1.5e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "xdev_010",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 12.754,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.03,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 12.724,
+        "total_ms": 12.846
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1.45e-08,
+        "local_hardware_amortization_usd": 4.888e-07,
+        "total_cost_usd": 5.033e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "recovery_no_duplicate",
+        "reason": "Recovered without duplication",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "xdev_011",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 8.616,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.13,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 8.486,
+        "total_ms": 8.68
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 9.8e-09,
+        "local_hardware_amortization_usd": 3.303e-07,
+        "total_cost_usd": 3.4e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "recovery_no_duplicate",
+        "reason": "Recovered without duplication",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "xdev_012",
+      "category": "cross_device",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 0.049,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.044,
+        "tool_execution_ms": 0.005,
+        "cross_device_comm_ms": 0.0,
+        "total_ms": 0.053
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1e-10,
+        "local_hardware_amortization_usd": 2e-09,
+        "total_cost_usd": 2.1e-09,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "route_and_payload",
+        "reason": "Verified route/action/payload",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "rec_001",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 8.867,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.027,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 8.84,
+        "total_ms": 8.906
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1e-08,
+        "local_hardware_amortization_usd": 3.389e-07,
+        "total_cost_usd": 3.489e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "recovery_no_duplicate",
+        "reason": "Recovered without duplication",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "rec_002",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 7.29,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.115,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 7.175,
+        "total_ms": 7.346
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 8.3e-09,
+        "local_hardware_amortization_usd": 2.795e-07,
+        "total_cost_usd": 2.878e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "recovery_no_duplicate",
+        "reason": "Recovered without duplication",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "rec_003",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 8.931,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.066,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 8.864,
+        "total_ms": 8.972
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1.01e-08,
+        "local_hardware_amortization_usd": 3.414e-07,
+        "total_cost_usd": 3.515e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "recovery_no_duplicate",
+        "reason": "Recovered without duplication",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "rec_004",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 10.32,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.054,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 10.266,
+        "total_ms": 10.367
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1.17e-08,
+        "local_hardware_amortization_usd": 3.945e-07,
+        "total_cost_usd": 4.061e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "recovery_no_duplicate",
+        "reason": "Recovered without duplication",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "rec_005",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 9.653,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.076,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 9.576,
+        "total_ms": 9.708
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1.09e-08,
+        "local_hardware_amortization_usd": 3.694e-07,
+        "total_cost_usd": 3.803e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "recovery_no_duplicate",
+        "reason": "Recovered without duplication",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "rec_006",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 6.848,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.058,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 6.79,
+        "total_ms": 6.901
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 7.8e-09,
+        "local_hardware_amortization_usd": 2.626e-07,
+        "total_cost_usd": 2.703e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "recovery_no_duplicate",
+        "reason": "Recovered without duplication",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "rec_007",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 10.187,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.097,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 10.091,
+        "total_ms": 10.242
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 1.15e-08,
+        "local_hardware_amortization_usd": 3.897e-07,
+        "total_cost_usd": 4.013e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "recovery_no_duplicate",
+        "reason": "Recovered without duplication",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    },
+    {
+      "task_id": "rec_008",
+      "category": "recovery",
+      "repetition": 1,
+      "status": "ok",
+      "passed": true,
+      "latencies": {
+        "ttft_ms": 8.606,
+        "model_inference_ms": 0.0,
+        "routing_ms": 0.113,
+        "tool_execution_ms": 0.0,
+        "cross_device_comm_ms": 8.494,
+        "total_ms": 8.667
+      },
+      "cost": {
+        "provider": "ollama",
+        "model": "SparkLLM/Spark-X2.6-4B:latest",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "api_cost_usd": 0.0,
+        "local_energy_cost_usd": 9.8e-09,
+        "local_hardware_amortization_usd": 3.298e-07,
+        "total_cost_usd": 3.395e-07,
+        "cpu_utilization_pct": null,
+        "memory_rss_mb": null
+      },
+      "verification": {
+        "passed": true,
+        "evaluator": "recovery_no_duplicate",
+        "reason": "Recovered without duplication",
+        "failure_type": null,
+        "details": null
+      },
+      "error": null
+    }
+  ]
+}

@@ -141,9 +141,9 @@ YOUTUBE_PLAY_PATTERN = re.compile(
     re.IGNORECASE
 )
 
-# Browse URL pattern
+# Browse URL pattern (supports subdomains like docs.python.org or api.github.com)
 URL_PATTERN = re.compile(
-    r"^(?:open|go to|browse to|visit)\s+(https?://[^\s]+|[a-zA-Z0-9\-]+\.(?:com|org|net|io|dev|edu|gov|app)[^\s]*)$",
+    r"^(?:open|go to|browse to|visit)\s+(https?://[^\s]+|[a-zA-Z0-9\-]+(?:\.[a-zA-Z0-9\-]+)*\.(?:com|org|net|io|dev|edu|gov|app)[^\s]*)$",
     re.IGNORECASE
 )
 
@@ -414,7 +414,13 @@ class TieredExecutionRouter:
                 )
 
         # 1c. Opening one or more connected social/dev platforms directly in the browser
-        if matched_plats and re.match(r"^(?:open|visit|go to|show)\b", lower_body) and not re.search(r"\bapp(?:lication)?\b", lower_body):
+        # Do not intercept explicit URLs like "open https://github.com/org/repo".
+        if (
+            matched_plats
+            and re.match(r"^(?:open|visit|go to|show)\b", lower_body)
+            and not re.search(r"\bapp(?:lication)?\b", lower_body)
+            and not URL_PATTERN.match(command_body)
+        ):
             from memory.identity import Identity
             urls, names = self._resolve_connected_urls(Identity().load(), matched_plats)
             if urls:

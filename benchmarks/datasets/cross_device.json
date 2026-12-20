@@ -1,0 +1,247 @@
+{
+  "dataset_version": "1.0.0",
+  "suite": "cross_device_and_recovery",
+  "tasks": [
+    {
+      "id": "xdev_001",
+      "category": "cross_device",
+      "requires_llm": false,
+      "prompt": "on my phone: open WhatsApp",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "app_launch", "target_device": "android", "payload_subset": {"app": "WhatsApp"}}
+    },
+    {
+      "id": "xdev_002",
+      "category": "cross_device",
+      "requires_llm": false,
+      "prompt": "on my phone: open Telegram",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "app_launch", "target_device": "android", "payload_subset": {"app": "Telegram"}}
+    },
+    {
+      "id": "xdev_003",
+      "category": "cross_device",
+      "requires_llm": false,
+      "prompt": "check notifications on my phone",
+      "expected": {"type": "route_and_payload", "tier": "tier_2_fast", "action": "get_notifications", "target_device": "android"}
+    },
+    {
+      "id": "xdev_004",
+      "category": "cross_device",
+      "requires_llm": false,
+      "prompt": "Route browser research request submitted from Android onto Desktop",
+      "coordinator_spec": {
+        "origin_device": "android_01",
+        "required_capabilities": ["browser"],
+        "final_result": "desktop_browser_done"
+      },
+      "expected": {"type": "recovery_no_duplicate", "final_status": "completed", "execution_count": 1}
+    },
+    {
+      "id": "xdev_005",
+      "category": "cross_device",
+      "requires_llm": false,
+      "prompt": "Route terminal test execution from Android onto Desktop",
+      "coordinator_spec": {
+        "origin_device": "android_01",
+        "required_capabilities": ["terminal"],
+        "final_result": "pytest_passed"
+      },
+      "expected": {"type": "recovery_no_duplicate", "final_status": "completed", "execution_count": 1}
+    },
+    {
+      "id": "xdev_006",
+      "category": "cross_device",
+      "requires_llm": false,
+      "prompt": "Handoff generated PDF from Desktop back to Android phone",
+      "coordinator_spec": {
+        "origin_device": "desktop_01",
+        "target_device": "desktop_01",
+        "required_capabilities": ["documents"],
+        "handoffs": [{"to_device": "android_01", "step_result": "pdf_built"}],
+        "final_result": "delivered_to_phone"
+      },
+      "expected": {"type": "recovery_no_duplicate", "final_status": "completed", "execution_count": 1, "min_handoffs": 1}
+    },
+    {
+      "id": "xdev_007",
+      "category": "cross_device",
+      "requires_llm": false,
+      "prompt": "Android camera photo upload to Desktop OCR & summary back to Android",
+      "coordinator_spec": {
+        "origin_device": "android_01",
+        "target_device": "android_01",
+        "required_capabilities": ["camera"],
+        "handoffs": [
+          {"to_device": "desktop_01", "step_result": "photo_uploaded"},
+          {"to_device": "android_01", "step_result": "ocr_complete"}
+        ],
+        "final_result": "summary_notified"
+      },
+      "expected": {"type": "recovery_no_duplicate", "final_status": "completed", "execution_count": 1, "min_handoffs": 2}
+    },
+    {
+      "id": "xdev_008",
+      "category": "cross_device",
+      "requires_llm": false,
+      "prompt": "on my phone: open Spotify",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "app_launch", "target_device": "android", "payload_subset": {"app": "Spotify"}}
+    },
+    {
+      "id": "xdev_009",
+      "category": "cross_device",
+      "requires_llm": false,
+      "prompt": "on my phone: open Settings",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "app_launch", "target_device": "android", "payload_subset": {"app": "System Settings"}}
+    },
+    {
+      "id": "xdev_010",
+      "category": "cross_device",
+      "requires_llm": false,
+      "prompt": "Route heavy local model inference submitted from mobile to Desktop GPU",
+      "coordinator_spec": {
+        "origin_device": "android_01",
+        "required_capabilities": ["model_inference"],
+        "final_result": "inference_done"
+      },
+      "expected": {"type": "recovery_no_duplicate", "final_status": "completed", "execution_count": 1}
+    },
+    {
+      "id": "xdev_011",
+      "category": "cross_device",
+      "requires_llm": false,
+      "prompt": "Route Android voice capture to Desktop workspace synthesis and send notification back",
+      "coordinator_spec": {
+        "origin_device": "android_01",
+        "target_device": "desktop_01",
+        "required_capabilities": ["documents"],
+        "handoffs": [{"to_device": "android_01", "step_result": "notes_created"}],
+        "final_result": "notified"
+      },
+      "expected": {"type": "recovery_no_duplicate", "final_status": "completed", "execution_count": 1, "min_handoffs": 1}
+    },
+    {
+      "id": "xdev_012",
+      "category": "cross_device",
+      "requires_llm": false,
+      "prompt": "open Calendar on my phone",
+      "expected": {"type": "route_and_payload", "tier": "tier_1_direct", "action": "app_launch", "target_device": "android", "payload_subset": {"app": "Calendar"}}
+    },
+
+    {
+      "id": "rec_001",
+      "category": "recovery",
+      "requires_llm": false,
+      "prompt": "Resume interrupted desktop file sync without duplicate execution",
+      "coordinator_spec": {
+        "origin_device": "android_01",
+        "target_device": "desktop_01",
+        "required_capabilities": ["file_transfer"],
+        "idempotency_key": "idem-rec-001",
+        "simulate_interrupt_retry": true
+      },
+      "expected": {"type": "recovery_no_duplicate", "final_status": "completed", "execution_count": 1, "single_task_id": true}
+    },
+    {
+      "id": "rec_002",
+      "category": "recovery",
+      "requires_llm": false,
+      "prompt": "Recover dropped Wi-Fi handoff from Desktop to Android with identical idempotency key",
+      "coordinator_spec": {
+        "origin_device": "desktop_01",
+        "target_device": "desktop_01",
+        "required_capabilities": ["documents"],
+        "idempotency_key": "idem-rec-002",
+        "simulate_interrupt_retry": true,
+        "handoffs": [{"to_device": "android_01", "step_result": "resumed_transfer"}]
+      },
+      "expected": {"type": "recovery_no_duplicate", "final_status": "completed", "execution_count": 1, "single_task_id": true, "min_handoffs": 1}
+    },
+    {
+      "id": "rec_003",
+      "category": "recovery",
+      "requires_llm": false,
+      "prompt": "Idempotent retry of interrupted terminal build trigger from mobile",
+      "coordinator_spec": {
+        "origin_device": "android_01",
+        "target_device": "desktop_01",
+        "required_capabilities": ["terminal"],
+        "idempotency_key": "idem-rec-003",
+        "simulate_interrupt_retry": true
+      },
+      "expected": {"type": "recovery_no_duplicate", "final_status": "completed", "execution_count": 1, "single_task_id": true}
+    },
+    {
+      "id": "rec_004",
+      "category": "recovery",
+      "requires_llm": false,
+      "prompt": "Resume interrupted browser screenshot task after socket reconnect",
+      "coordinator_spec": {
+        "origin_device": "android_01",
+        "target_device": "desktop_01",
+        "required_capabilities": ["browser"],
+        "idempotency_key": "idem-rec-004",
+        "simulate_interrupt_retry": true
+      },
+      "expected": {"type": "recovery_no_duplicate", "final_status": "completed", "execution_count": 1, "single_task_id": true}
+    },
+    {
+      "id": "rec_005",
+      "category": "recovery",
+      "requires_llm": false,
+      "prompt": "Prevent double WhatsApp dispatch when phone retries unacknowledged submit",
+      "coordinator_spec": {
+        "origin_device": "android_01",
+        "target_device": "android_01",
+        "required_capabilities": ["notifications"],
+        "idempotency_key": "idem-rec-005",
+        "simulate_interrupt_retry": true
+      },
+      "expected": {"type": "recovery_no_duplicate", "final_status": "completed", "execution_count": 1, "single_task_id": true}
+    },
+    {
+      "id": "rec_006",
+      "category": "recovery",
+      "requires_llm": false,
+      "prompt": "Revoke lease cleanly after recovered cross-device completion",
+      "coordinator_spec": {
+        "origin_device": "desktop_01",
+        "target_device": "android_01",
+        "required_capabilities": ["device_control"],
+        "idempotency_key": "idem-rec-006",
+        "simulate_interrupt_retry": true
+      },
+      "expected": {"type": "recovery_no_duplicate", "final_status": "completed", "execution_count": 1, "single_task_id": true}
+    },
+    {
+      "id": "rec_007",
+      "category": "recovery",
+      "requires_llm": false,
+      "prompt": "Recover multi-hop workflow desktop -> android -> desktop without duplicate run",
+      "coordinator_spec": {
+        "origin_device": "desktop_01",
+        "target_device": "desktop_01",
+        "required_capabilities": ["terminal"],
+        "idempotency_key": "idem-rec-007",
+        "simulate_interrupt_retry": true,
+        "handoffs": [
+          {"to_device": "android_01", "step_result": "approved"},
+          {"to_device": "desktop_01", "step_result": "deployed"}
+        ]
+      },
+      "expected": {"type": "recovery_no_duplicate", "final_status": "completed", "execution_count": 1, "single_task_id": true, "min_handoffs": 2}
+    },
+    {
+      "id": "rec_008",
+      "category": "recovery",
+      "requires_llm": false,
+      "prompt": "Ensure deduplication across repeated submission of document creation task",
+      "coordinator_spec": {
+        "origin_device": "android_01",
+        "target_device": "desktop_01",
+        "required_capabilities": ["documents"],
+        "idempotency_key": "idem-rec-008",
+        "simulate_interrupt_retry": true
+      },
+      "expected": {"type": "recovery_no_duplicate", "final_status": "completed", "execution_count": 1, "single_task_id": true}
+    }
+  ]
+}
